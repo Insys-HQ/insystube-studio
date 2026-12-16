@@ -195,7 +195,7 @@
     <div class="card max-w-xl w-full p-6 space-y-4 shadow-2xl">
       <div class="flex items-center justify-between border-b border-slate-700 pb-3">
         <h3 class="text-lg font-bold text-white">⚙ API 키 및 YouTube OAuth 연동 설정 (v2.2)</h3>
-        <button onclick="closeSettings()" class="text-slate-400 hover:text-white text-xl">×</button>
+        <button onclick="closeSettings()" class="text-slate-400 hover:text-white text-xl">&times;</button>
       </div>
 
       <div class="space-y-3 text-sm">
@@ -245,7 +245,8 @@
     function log(msg) {
       const box = document.getElementById('logBox');
       const time = new Date().toLocaleTimeString('ko-KR', { hour12: false });
-      box.textContent += `\n[${time}] ${msg}`;
+      box.textContent += `
+[${time}] ${msg}`;
       box.scrollTop = box.scrollHeight;
     }
 
@@ -380,4 +381,260 @@
       ctx.strokeRect(60, 60, 1800, 960);
 
       ctx.fillStyle = '#2563eb';
-      ctx.fillRect(
+      ctx.fillRect(120, 120, 260, 64);
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 34px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(badgeText, 250, 164);
+
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = 'bold 32px sans-serif';
+      ctx.textAlign = 'right';
+      ctx.fillText('InsysTube Studio', 1780, 164);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 84px sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(headline, 960, 500);
+
+      ctx.fillStyle = '#38bdf8';
+      ctx.font = '46px sans-serif';
+      ctx.fillText(subtext, 960, 620);
+
+      ctx.fillStyle = '#64748b';
+      ctx.font = '30px sans-serif';
+      ctx.fillText('FHD 1920×1080 · 자동 생성 콘텐츠', 960, 940);
+    }
+
+    async function renderFhdVideo(scenes) {
+      const canvas = document.getElementById('videoCanvas');
+      const stream = canvas.captureStream(30);
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const dest = audioCtx.createMediaStreamDestination();
+      const combinedStream = new MediaStream([
+        ...stream.getVideoTracks(),
+        ...dest.stream.getAudioTracks()
+      ]);
+
+      const recorder = new MediaRecorder(combinedStream, { mimeType: 'video/webm;codecs=vp9,opus' });
+      const chunks = [];
+      recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
+
+      const stopped = new Promise(resolve => {
+        recorder.onstop = () => {
+          generatedVideoBlob = new Blob(chunks, { type: 'video/webm' });
+          resolve();
+        };
+      });
+
+      recorder.start();
+
+      for (let i = 0; i < scenes.length; i++) {
+        const sc = scenes[i];
+        log(`장면 ${i + 1}/5 성우 합성 및 녹화 중...`);
+        const b64 = await synthesizeSpeech(sc.narration);
+        const binary = atob(b64);
+        const bytes = new Uint8Array(binary.length);
+        for (let j = 0; j < binary.length; j++) bytes[j] = binary.charCodeAt(j);
+        const audioBuffer = await audioCtx.decodeAudioData(bytes.buffer);
+
+        const source = audioCtx.createBufferSource();
+        source.buffer = audioBuffer;
+        source.connect(dest);
+
+        const durationMs = (audioBuffer.duration + 0.5) * 1000;
+        const startTime = performance.now();
+        source.start();
+
+        await new Promise(resolve => {
+          function frame() {
+            drawPreviewFrame(sc.headline, sc.subtext, `SCENE 0${i + 1} / 05`);
+            if (performance.now() - startTime < durationMs) {
+              requestAnimationFrame(frame);
+            } else {
+              resolve();
+            }
+          }
+          frame();
+        });
+      }
+
+      recorder.stop();
+      await stopped;
+      await audioCtx.close();
+    }
+
+    async function runFullPipeline() {
+      const topic = document.getElementById('topicInput').value.trim();
+      if (!topic) return alert('주제를 입력하세요.');
+      const btn = document.getElementById('runBtn');
+      btn.disabled = true;
+
+      try {
+        setProgress(20, '1~3단계: Gemini가 5장면 대본과 유튜브 SEO 메타데이터를 생성하는 중...', 2);
+        log(`주제 "${topic}" 기획 및 대본 생성 시작...`);
+        const plan = await generateScriptWithGemini(topic);
+
+        document.getElementById('videoTitle').value = plan.title || topic;
+        document.getElementById('videoDesc').value = plan.description || '';
+        document.getElementById('videoTags').value = (plan.tags || []).join(', ');
+        generatedScenes = plan.scenes || [];
+
+        const container = document.getElementById('scenesContainer');
+        container.innerHTML = generatedScenes.map((s, idx) => `
+          <div class="p-4 rounded-lg bg-slate-900 border border-slate-700 space-y-1">
+            <div class="text-xs font-bold text-blue-400">${s.step} — ${s.headline}</div>
+            <div class="text-xs text-slate-400">${s.subtext}</div>
+            <div class="text-sm text-slate-200 pt-1">${s.narration}</div>
+          </div>
+        `).join('');
+
+        setProgress(55, '4단계: Google Cloud TTS 성우 음성 및 FHD(1920×1080) 영상 합성 중...', 4);
+        await renderFhdVideo(generatedScenes);
+
+        document.getElementById('dlVideoBtn').disabled = false;
+        document.getElementById('ytUploadBtn').disabled = false;
+        setProgress(100, '완료 — FHD 동영상 저장 또는 InsysTube 채널 직접 업로드가 가능합니다.', 5);
+        log('FHD 영상 합성 완료! 저장하거나 YouTube 직접 업로드를 진행하세요.');
+      } catch (e) {
+        alert('실행 오류: ' + e.message);
+        log('오류 발생: ' + e.message);
+        setProgress(0, '오류 발생 — 로그와 설정값을 확인하세요.', 1);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function downloadVideo() {
+      if (!generatedVideoBlob) return;
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(generatedVideoBlob);
+      a.download = `InsysTube_${Date.now()}.webm`;
+      a.click();
+    }
+
+    function downloadThumbnail() {
+      const canvas = document.getElementById('videoCanvas');
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = `InsysTube_Thumb_${Date.now()}.png`;
+      a.click();
+    }
+
+    function downloadSrt() {
+      if (!generatedScenes.length) return alert('먼저 대본을 생성하세요.');
+      let srt = '';
+      generatedScenes.forEach((s, i) => {
+        const start = String(i * 10).padStart(2, '0');
+        const end = String((i + 1) * 10).padStart(2, '0');
+        srt += `${i + 1}
+00:00:${start},000 --> 00:00:${end},000
+${s.narration}
+
+`;
+      });
+      const blob = new Blob([srt], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `InsysTube_${Date.now()}.srt`;
+      a.click();
+    }
+
+    function copyMetadata() {
+      const title = document.getElementById('videoTitle').value;
+      const desc = document.getElementById('videoDesc').value;
+      const tags = document.getElementById('videoTags').value;
+      navigator.clipboard.writeText(`제목: ${title}
+
+설명:
+${desc}
+
+태그: ${tags}`);
+      log('제목·설명·태그가 클립보드에 복사되었습니다.');
+    }
+
+    function connectYouTube() {
+      const clientId = localStorage.getItem(STORAGE_KEYS.oauth);
+      if (!clientId) {
+        alert('먼저 상단 ⚙ [설정]에서 YouTube OAuth 클라이언트 ID를 저장하세요.');
+        return openSettings();
+      }
+      tokenClient = google.accounts.oauth2.initTokenClient({
+        client_id: clientId,
+        scope: 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly',
+        callback: (resp) => {
+          if (resp.error) {
+            log('YouTube 로그인 오류: ' + resp.error);
+            return alert('로그인 오류: ' + resp.error);
+          }
+          youtubeAccessToken = resp.access_token;
+          const btn = document.getElementById('ytAuthBtn');
+          btn.innerText = '✓ InsysTube 연결됨';
+          btn.className = 'bg-emerald-600 text-white text-sm font-semibold px-3.5 py-2 rounded-lg';
+          log('YouTube 계정 인증 완료! InsysTube 채널로 직접 업로드할 수 있습니다.');
+        }
+      });
+      tokenClient.requestAccessToken({ prompt: 'consent' });
+    }
+
+    async function uploadToYouTube() {
+      if (!generatedVideoBlob) return alert('먼저 FHD 영상을 생성하세요.');
+      if (!youtubeAccessToken) {
+        alert('먼저 상단 [YouTube 계정 연결] 버튼을 눌러 채널을 인증하세요.');
+        return connectYouTube();
+      }
+
+      const btn = document.getElementById('ytUploadBtn');
+      btn.disabled = true;
+      btn.innerText = '⏳ InsysTube 채널로 업로드 중...';
+      log('YouTube Data API v3로 영상 업로드를 시작합니다...');
+
+      try {
+        const metadata = {
+          snippet: {
+            title: document.getElementById('videoTitle').value || 'InsysTube 자동 생성 영상',
+            description: document.getElementById('videoDesc').value || '',
+            tags: document.getElementById('videoTags').value.split(',').map(t => t.trim()).filter(Boolean),
+            categoryId: '28'
+          },
+          status: {
+            privacyStatus: document.getElementById('privacySelect').value
+          }
+        };
+
+        const form = new FormData();
+        form.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
+        form.append('file', generatedVideoBlob);
+
+        const res = await fetch('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=multipart&part=snippet,status', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${youtubeAccessToken}` },
+          body: form
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error?.message || 'YouTube 업로드 실패');
+
+        log(`업로드 완료! 영상 ID: ${data.id} (https://youtu.be/${data.id})`);
+        alert(`InsysTube 업로드 완료!
+영상 주소: https://youtu.be/${data.id}`);
+      } catch (e) {
+        log('YouTube 업로드 오류: ' + e.message);
+        alert('업로드 오류: ' + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = '🚀 InsysTube 채널로 즉시 직접 업로드 (YouTube Data API v3)';
+      }
+    }
+
+    function downloadSelfHtml() {
+      const html = '<!DOCTYPE html>
+' + document.documentElement.outerHTML;
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'index.html';
+      a.click();
+    }
+  </script>
+</body>
+</html>
