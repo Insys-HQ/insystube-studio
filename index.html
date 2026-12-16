@@ -12,72 +12,65 @@
     }
   });
 </script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
-</script><script data-bard-client-injected="true">(function() {
-  const SCROLL_KEYS = new Set([
-    'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
-    ' ', 'Spacebar', 'PageUp', 'PageDown', 'Home', 'End',
-  ]);
-  const HORIZONTAL_KEYS = new Set(['ArrowLeft', 'ArrowRight']);
+</script><script data-bard-client-injected="true">(function(){'use strict';var k=typeof Object.defineProperties=="function"?Object.defineProperty:function(a,b,d){if(a==Array.prototype||a==Object.prototype)return a;a[b]=d.value;return a};function m(a){a=["object"==typeof globalThis&&globalThis,a,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var b=0;b<a.length;++b){var d=a[b];if(d&&d.Math==Math)return d}throw Error("Cannot find global object");}var q=m(this);
+function r(a,b){if(b)a:{var d=q;a=a.split(".");for(var c=0;c<a.length-1;c++){var e=a[c];if(!(e in d))break a;d=d[e]}a=a[a.length-1];c=d[a];b=b(c);b!=c&&b!=null&&k(d,a,{configurable:!0,writable:!0,value:b})}}function t(a){function b(c){return a.next(c)}function d(c){return a.throw(c)}return new Promise(function(c,e){function f(g){g.done?c(g.value):Promise.resolve(g.value).then(b,d).then(f,e)}f(a.next())})}function u(a){return t(a())}
+r("Object.values",function(a){return a?a:function(b){var d=[],c;for(c in b)Object.prototype.hasOwnProperty.call(b,c)&&d.push(b[c]);return d}});r("Array.prototype.includes",function(a){return a?a:function(b,d){var c=this;c instanceof String&&(c=String(c));var e=c.length;d=d||0;for(d<0&&(d=Math.max(d+e,0));d<e;d++){var f=c[d];if(f===b||Object.is(f,b))return!0}return!1}});/*
 
-  function isTextEntryTarget(target) {
-    if (!target) return false;
-    const tagName = target.tagName;
-    return tagName === 'INPUT' || tagName === 'TEXTAREA' ||
-        tagName === 'SELECT' || target.isContentEditable === true;
-  }
+ MIT License
 
-  // An element absorbs the key only if it both overflows on the axis being
-  // scrolled and is configured to scroll on that axis. The cheap dimension
-  // test runs first because getComputedStyle forces a style recalc, and this
-  // runs on every keypress. Each axis is read from its own longhand: the
-  // 'overflow' shorthand serializes as two values when the axes differ, which
-  // is the common 'overflow-x: hidden; overflow-y: auto' pane.
-  function canScroll(node, horizontal) {
-    const overflows = horizontal ? node.scrollWidth > node.clientWidth
-                                 : node.scrollHeight > node.clientHeight;
-    if (!overflows) return false;
-    const style = window.getComputedStyle(node);
-    const overflow = horizontal ? style.overflowX : style.overflowY;
-    return overflow === 'auto' || overflow === 'scroll';
-  }
+ Copyright (c) 2017-2023 W.Y.
 
-  // Walks up from the event target so nested scrollers keep their behavior.
-  // <body> is included because pages that pin the root height make it the
-  // scroll container.
-  function hasScrollableAncestor(target, horizontal) {
-    let node = target;
-    while (node && node !== document.documentElement) {
-      if (canScroll(node, horizontal)) return true;
-      node = node.parentElement;
-    }
-    return false;
-  }
+ Permission is hereby granted, free of charge, to any person obtaining a copy
+ of this software and associated documentation files (the "Software"), to deal
+ in the Software without restriction, including without limitation the rights
+ to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ copies of the Software, and to permit persons to whom the Software is
+ furnished to do so, subject to the following conditions:
 
-  function rootCanScroll(horizontal) {
-    const scroller = document.scrollingElement || document.documentElement;
-    if (!scroller) return false;
-    // Tolerate a pixel of rounding so subpixel layouts do not look scrollable.
-    return horizontal ? scroller.scrollWidth > window.innerWidth + 1
-                      : scroller.scrollHeight > window.innerHeight + 1;
-  }
+ The above copyright notice and this permission notice shall be included in
+ all copies or substantial portions of the Software.
 
-  window.addEventListener('keydown', function(event) {
-    if (!SCROLL_KEYS.has(event.key)) return;
-    if (event.defaultPrevented) return;
-    // Alt and Meta turn arrows into browser history navigation, and Ctrl is
-    // reserved for shortcuts, so none of them are scroll intent.
-    if (event.altKey || event.metaKey || event.ctrlKey) return;
+ THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ SOFTWARE.
 
-    const target = event.target;
-    if (isTextEntryTarget(target)) return;
-
-    // Anything that can still absorb the scroll gets to keep it.
-    const horizontal = HORIZONTAL_KEYS.has(event.key);
-    if (rootCanScroll(horizontal)) return;
-    if (hasScrollableAncestor(target, horizontal)) return;
-
-    event.preventDefault();
-  }, {capture: true, passive: false});
+*/
+function v(a,b){var d=a.style;b.backgroundColor&&(d.backgroundColor=b.backgroundColor);b.width&&(d.width=`${b.width}px`);b.height&&(d.height=`${b.height}px`);var c=b.style;c!=null&&Object.keys(c).forEach(e=>{d[e]=c[e]})};var aa=(()=>{var a=0;return()=>{a+=1;return`u${`0000${(Math.random()*1679616<<0).toString(36)}`.slice(-4)}${a}`}})();function w(a){var b=[];for(let d=0,c=a.length;d<c;d++)b.push(a[d]);return b}let y=null;function z(a={}){return y?y:a.u?y=a.u:y=w(window.getComputedStyle(document.documentElement))}function A(a,b){return(a=(a.ownerDocument.defaultView||window).getComputedStyle(a).getPropertyValue(b))?parseFloat(a.replace("px","")):0}
+function B(a,b={}){var d;if(!(d=b.width)){d=A(a,"border-left-width");var c=A(a,"border-right-width");d=a.clientWidth+d+c}(b=b.height)||(b=A(a,"border-top-width"),c=A(a,"border-bottom-width"),b=a.clientHeight+b+c);return{width:d,height:b}}function C(a){return new Promise((b,d)=>{var c=new Image;c.onload=()=>{c.decode().then(()=>{requestAnimationFrame(()=>b(c))})};c.onerror=d;c.crossOrigin="anonymous";c.decoding="async";c.src=a})}
+function ba(a){return u(function*(){return Promise.resolve().then(()=>(new XMLSerializer).serializeToString(a)).then(encodeURIComponent).then(b=>`data:image/svg+xml;charset=utf-8,${b}`)})}
+function ca(a,b,d){return u(function*(){var c=document.createElementNS("http://www.w3.org/2000/svg","svg"),e=document.createElementNS("http://www.w3.org/2000/svg","foreignObject");c.setAttribute("width",`${b}`);c.setAttribute("height",`${d}`);c.setAttribute("viewBox",`0 0 ${b} ${d}`);e.setAttribute("width","100%");e.setAttribute("height","100%");e.setAttribute("x","0");e.setAttribute("y","0");e.setAttribute("externalResourcesRequired","true");c.appendChild(e);e.appendChild(a);return ba(c)})}
+var D=(a,b)=>{if(a instanceof b)return!0;a=Object.getPrototypeOf(a);return a===null?!1:a.constructor.name===b.name||D(a,b)};function da(a,b){return z(b).map(d=>{var c=a.getPropertyValue(d),e=a.getPropertyPriority(d);return`${d}: ${c}${e?" !important":""};`}).join(" ")}
+function E(a,b,d,c){a=window.getComputedStyle(a,d);var e=a.getPropertyValue("content");if(e!==""&&e!=="none"){var f=aa();try{b.className=`${b.className} ${f}`}catch(h){return}e=document.createElement("style");var g=e.appendChild;d=`.${f}:${d}`;a.cssText?(c=a.getPropertyValue("content"),c=`${a.cssText} content: '${c.replace(/'|"/g,"")}';`):c=da(a,c);g.call(e,document.createTextNode(`${d}{${c}}`));b.appendChild(e)}};function F(a){return a.search(/^(data:)/)!==-1}function G(a,b,d){return u(function*(){var c=yield fetch(a,b);if(c.status===404)throw Error(`Resource "${c.url}" not found`);var e=yield c.blob();return new Promise((f,g)=>{var h=new FileReader;h.onerror=g;h.onloadend=()=>{try{f(d({v:c,result:h.result}))}catch(l){g(l)}};h.readAsDataURL(e)})})}const H={};function ea(a,b,d){var c=a.replace(/\?.*/,"");d&&(c=a);/ttf|otf|eot|woff2?/i.test(c)&&(c=c.replace(/.*\//,""));return b?`[${b}]${c}`:c}
+function I(a,b,d){return u(function*(){var c=ea(a,b,d.F);if(H[c]!=null)return H[c];d.B&&(a+=(/\?/.test(a)?"&":"?")+(new Date).getTime());try{let f=yield G(a,d.l,({v:g,result:h})=>{b||(b=g.headers.get("Content-Type")||"");return h.split(/,/)[1]});var e=`data:${b};base64,${f}`}catch(f){e=d.o||""}return H[c]=e})};const J={R:"application/font-woff",S:"application/font-woff",O:"application/font-truetype",C:"application/vnd.ms-fontobject",J:"image/png",H:"image/jpeg",G:"image/jpeg",D:"image/gif",N:"image/tiff",M:"image/svg+xml",P:"image/webp"};function K(a){return(a=/\.([^./]*?)$/g.exec(a))?a[1]:""};function fa(a){return u(function*(){var b=a.toDataURL();return b==="data:,"?a.cloneNode(!1):C(b)})}function ha(a,b){return u(function*(){if(a.currentSrc){var d=document.createElement("canvas");let c=d.getContext("2d");d.width=a.clientWidth;d.height=a.clientHeight;c==null||c.drawImage(a,0,0,d.width,d.height);d=d.toDataURL();return C(d)}d=a.poster;d=yield I(d,J[K(d).toLowerCase()]||"",b);return C(d)})}
+function ia(a,b){return u(function*(){try{let d;if(a==null?0:(d=a.contentDocument)==null?0:d.body)return yield L(a.contentDocument.body,b,!0)}catch(d){}return a.cloneNode(!1)})}function ja(a,b){return u(function*(){return D(a,HTMLCanvasElement)?fa(a):D(a,HTMLVideoElement)?ha(a,b):D(a,HTMLIFrameElement)?ia(a,b):a.cloneNode(a.tagName!=null&&a.tagName.toUpperCase()==="SVG")})}
+function ka(a,b,d){return u(function*(){if(b.tagName!=null&&b.tagName.toUpperCase()==="SVG")return b;var c=[];if(a.tagName!=null&&a.tagName.toUpperCase()==="SLOT"&&a.assignedNodes)c=w(a.assignedNodes());else{let e;if(D(a,HTMLIFrameElement)&&((e=a.contentDocument)==null?0:e.body))c=w(a.contentDocument.body.childNodes);else{let f;c=w(((f=a.shadowRoot)!=null?f:a).childNodes)}}if(c.length===0||D(a,HTMLVideoElement))return b;yield c.reduce((e,f)=>e.then(()=>L(f,d)).then(g=>{g&&b.appendChild(g)}),Promise.resolve());
+return b})}function la(a,b,d){var c=b.style;if(c){var e=window.getComputedStyle(a);e.cssText?(c.cssText=e.cssText,c.transformOrigin=e.transformOrigin):z(d).forEach(f=>{var g=e.getPropertyValue(f);f==="font-size"&&g.endsWith("px")&&(g=`${Math.floor(parseFloat(g.substring(0,g.length-2)))-.1}px`);D(a,HTMLIFrameElement)&&f==="display"&&g==="inline"&&(g="block");f==="d"&&b.getAttribute("d")&&(g=`path(${b.getAttribute("d")})`);c.setProperty(f,g,e.getPropertyPriority(f))})}}
+function ma(a,b){D(a,HTMLSelectElement)&&(b=Array.from(b.children).find(d=>a.value===d.getAttribute("value")))&&b.setAttribute("selected","")}
+function na(a,b){return u(function*(){var d=a.querySelectorAll?a.querySelectorAll("use"):[];if(d.length===0)return a;var c={};for(var e=0;e<d.length;e++){var f=d[e].getAttribute("xlink:href");if(f){let g=document.querySelector(f);a.querySelector(f)||!g||c[f]||(c[f]=yield L(g,b,!0))}}d=Object.values(c);if(d.length){c=document.createElementNS("http://www.w3.org/1999/xhtml","svg");c.setAttribute("xmlns","http://www.w3.org/1999/xhtml");c.style.position="absolute";c.style.width="0";c.style.height="0";
+c.style.overflow="hidden";c.style.display="none";e=document.createElementNS("http://www.w3.org/1999/xhtml","defs");c.appendChild(e);for(f=0;f<d.length;f++)e.appendChild(d[f]);a.appendChild(c)}return a})}
+function L(a,b,d){return u(function*(){return d||!b.filter||b.filter(a)?Promise.resolve(a).then(c=>ja(c,b)).then(c=>ka(a,c,b)).then(c=>{D(c,Element)&&(la(a,c,b),E(a,c,":before",b),E(a,c,":after",b),D(a,HTMLTextAreaElement)&&(c.textContent=a.value),D(a,HTMLInputElement)&&c.setAttribute("value",a.value),ma(a,c));return c}).then(c=>na(c,b)):null})};const M=/url\((['"]?)([^'"]+?)\1\)/g,oa=/url\([^)]+\)\s*format\((["']?)([^"']+)\1\)/g,pa=/src:\s*(?:url\([^)]+\)\s*format\([^)]+\)[,;]\s*)+/g;function qa(a){var b=[];a.replace(M,(d,c,e)=>{b.push(e);return d});return b.filter(d=>!F(d))}
+function ra(a,b,d,c){return u(function*(){try{let e=d?(new URL(b,d||void 0)).toString():b,f;f=yield I(e,J[K(b).toLowerCase()]||"",c);return a.replace(new RegExp(`(url\\(['"]?)(${b.replace(/([.*+?^${}()|\[\]\/\\])/g,"\\$1")})(['"]?\\))`,"g"),`$1${f}$3`)}catch(e){}return a})}function sa(a,{K:b}){return b?a.replace(pa,d=>{for(;;){let [c,,e]=oa.exec(d)||[];if(!e)return"";if(e===b)return`src: ${c};`}}):a}
+function N(a,b,d){return u(function*(){if(a.search(M)===-1)return a;var c=sa(a,d);return qa(c).reduce((e,f)=>e.then(g=>ra(g,f,b,d)),Promise.resolve(c))})};function O(a,b,d){return u(function*(){var c,e=(c=b.style)==null?void 0:c.getPropertyValue(a);return e?(c=yield N(e,null,d),b.style.setProperty(a,c,b.style.getPropertyPriority(a)),!0):!1})}function ta(a,b){return u(function*(){(yield O("background",a,b))||(yield O("background-image",a,b));(yield O("mask",a,b))||(yield O("-webkit-mask",a,b))||(yield O("mask-image",a,b))||(yield O("-webkit-mask-image",a,b))})}
+function ua(a,b){return u(function*(){var d=D(a,HTMLImageElement);if(d&&!F(a.src)||D(a,SVGImageElement)&&!F(a.href.baseVal)){var c=d?a.src:a.href.baseVal,e=yield I(c,J[K(c).toLowerCase()]||"",b);yield new Promise((f,g)=>{a.onload=f;a.onerror=b.h?(...h)=>{try{f(b.h(...h))}catch(l){g(l)}}:g;a.decode&&(a.decode=f);a.loading==="lazy"&&(a.loading="eager");d?(a.srcset="",a.src=e):a.href.baseVal=e})}})}
+function va(a,b){return u(function*(){var d=w(a.childNodes).map(c=>P(c,b));yield Promise.all(d).then(()=>a)})}function P(a,b){return u(function*(){D(a,Element)&&(yield ta(a,b),yield ua(a,b),yield va(a,b))})};const Q={};function R(a){return u(function*(){var b=Q[a];if(b!=null)return b;b=yield(yield fetch(a)).text();b={url:a,cssText:b};return Q[a]=b})}function S(a,b){return u(function*(){var d=a.cssText,c=/url\(["']?([^"')]+)["']?\)/g,e=(d.match(/url\([^)]+\)/g)||[]).map(f=>u(function*(){var g=f.replace(c,"$1");g.startsWith("https://")||(g=(new URL(g,a.url)).href);return G(g,b.l,({result:h})=>{d=d.replace(f,`url(${h})`);return[f,h]})}));return Promise.all(e).then(()=>d)})}
+function T(a){if(a==null)return[];var b=[];a=a.replace(/(\/\*[\s\S]*?\*\/)/gi,"");for(var d=RegExp("((@.*?keyframes [\\s\\S]*?){([\\s\\S]*?}\\s*?)})","gi");;){var c=d.exec(a);if(c===null)break;b.push(c[0])}a=a.replace(d,"");d=/@import[\s\S]*?url\([^)]*\)[\s\S]*?;/gi;for(c=RegExp("((\\s*?(?:\\/\\*[\\s\\S]*?\\*\\/)?\\s*?@media[\\s\\S]*?){([\\s\\S]*?)}\\s*?})|(([\\s\\S]*?){([\\s\\S]*?)})","gi");;){let e=d.exec(a);if(e===null)if(e=c.exec(a),e===null)break;else d.lastIndex=c.lastIndex;else c.lastIndex=
+d.lastIndex;b.push(e[0])}return b}
+function wa(a,b){return u(function*(){var d=[],c=[];a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach((f,g)=>{if(f.type===CSSRule.IMPORT_RULE){let h=g+1;f=R(f.href).then(l=>S(l,b)).then(l=>T(l).forEach(p=>{try{e.insertRule(p,p.startsWith("@import")?h+=1:e.cssRules.length)}catch(x){}})).catch(()=>{});c.push(f)}})}catch(f){let g=a.find(h=>h.href==null)||document.styleSheets[0];e.href!=null&&c.push(R(e.href).then(h=>S(h,b)).then(h=>T(h).forEach(l=>{g.insertRule(l,g.cssRules.length)})).catch(()=>
+{}))}});return Promise.all(c).then(()=>{a.forEach(e=>{if("cssRules"in e)try{w(e.cssRules||[]).forEach(f=>{d.push(f)})}catch(f){}});return d})})}function xa(a){return a.filter(b=>b.type===CSSRule.FONT_FACE_RULE).filter(b=>b.style.getPropertyValue("src").search(M)!==-1)}function ya(a,b){return u(function*(){if(a.ownerDocument==null)throw Error("Provided element is not within a Document");var d=yield wa(w(a.ownerDocument.styleSheets),b);return xa(d)})}
+function za(a){function b(c){(c.style.fontFamily||getComputedStyle(c).fontFamily).split(",").forEach(e=>{d.add(e.trim().replace(/["']/g,""))});Array.from(c.children).forEach(e=>{e instanceof HTMLElement&&b(e)})}var d=new Set;b(a);return d}function Aa(a,b){return u(function*(){var d=yield ya(a,b),c=za(a);return(yield Promise.all(d.filter(e=>c.has(e.style.fontFamily.trim().replace(/["']/g,""))).map(e=>N(e.cssText,e.parentStyleSheet?e.parentStyleSheet.href:null,b)))).join("\n")})}
+function Ba(a,b){return u(function*(){var d=b.m!=null?b.m:b.A?null:yield Aa(a,b);if(d){let c=document.createElement("style");c.appendChild(document.createTextNode(d));a.firstChild?a.insertBefore(c,a.firstChild):a.appendChild(c)}})};function Ca(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield L(a,b,!0);yield Ba(e,b);yield P(e,b);v(e,b);return yield ca(e,d,c)})}
+function Da(a,b={}){return u(function*(){var {width:d,height:c}=B(a,b),e=yield Ca(a,b);e=yield C(e);var f=document.createElement("canvas"),g=f.getContext("2d"),h=b.I||window.devicePixelRatio||1,l=b.j||d,p=b.i||c;f.width=l*h;f.height=p*h;!b.L&&(f.width>16384||f.height>16384)&&(f.width>16384&&f.height>16384?f.width>f.height?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384):f.width>16384?(f.height*=16384/f.width,f.width=16384):(f.width*=16384/f.height,f.height=16384));
+f.style.width=`${l}`;f.style.height=`${p}`;b.backgroundColor&&(g.fillStyle=b.backgroundColor,g.fillRect(0,0,f.width,f.height));g.drawImage(e,0,0,f.width,f.height);return f})}function Ea(a,b={}){return u(function*(){return(yield Da(a,b)).toDataURL()})};const Fa=["gemini.google.com","corp.google.com","proxy.googlers.com"];function V(a){a=Number(a.replace(/px$/,""));return Number.isFinite(a)?a:0}function W(){return document.body.querySelectorAll('[class*="animate"]').length>0}function X(a,b){var d=document.createElement("canvas");d.width=a;d.height=b;return d.toDataURL("image/png")}const Y=X(1,1);
+function Z(a,b){return u(function*(){var d=Math.max(b?b.width:a.offsetWidth,1),c=Math.max(b?b.height:a.offsetHeight,1),e=HTMLCanvasElement.prototype.toDataURL;b&&(HTMLCanvasElement.prototype.toDataURL=function(f,g){var h;if(h=this.isConnected&&a.contains(this)){{let n=this.getBoundingClientRect();if(n.width===0||n.height===0)h=!1;else if(window.getComputedStyle(this).position==="fixed")h=n.bottom>0&&n.top<b.height&&n.right>0&&n.left<b.width;else{h=a.getBoundingClientRect();var l=n.top-h.top,p=n.left-
+h.left,x=n.right-h.left;h=n.bottom-h.top>b.scrollTop&&l<b.scrollTop+b.height&&x>b.scrollLeft&&p<b.scrollLeft+b.width}}h=!h}return h?"data:,":e.call(this,f,g)});try{let f=window.getComputedStyle(a),g=b?`${V(f.marginTop)-b.scrollTop}px`:void 0,h=b?`${V(f.marginLeft)-b.scrollLeft}px`:void 0,l=`${Math.max(a.offsetWidth,d)}px`,p,x=`${Math.max(a.offsetHeight,c+((p=b==null?void 0:b.scrollTop)!=null?p:0))}px`;return yield Ea(a,Object.assign({},{width:d,height:c,j:d,i:c},b?{style:{width:l,height:x,marginTop:g,
+marginLeft:h,marginBlockStart:g,marginInlineStart:h}}:{},{A:!0,filter:n=>{if(n.tagName==="IMG"){let U=n.getAttribute("src");if(!U||U.trim()===""||n.style.display==="none")return!1}return!0},o:Y,h:()=>Y}))}catch(f){return X(d,c)}finally{HTMLCanvasElement.prototype.toDataURL=e}})}
+function Ga(){return u(function*(){var a=document.body.offsetWidth,b=document.body.offsetHeight,d=document.body.cloneNode(!0);d.querySelectorAll('[class*="animate"]').forEach(c=>{c.classList.remove(...Array.from(c.classList).filter(e=>e.startsWith("animate")))});d.style.width=`${a}px`;d.style.height=`${b}px`;return d})}
+function Ha(a){return u(function*(){var b={width:window.innerWidth||document.documentElement.clientWidth||document.body.offsetWidth,height:window.innerHeight||document.documentElement.clientHeight||document.body.offsetHeight,scrollTop:window.scrollY||document.documentElement.scrollTop||document.body.scrollTop||0,scrollLeft:window.scrollX||document.documentElement.scrollLeft||document.body.scrollLeft||0},d=document.body;if(W()){let c=yield Ga();d=c;document.body.appendChild(c)}b=yield Z(d,b);W()&&
+document.body.removeChild(d);window.parent.postMessage({type:"SEND_SCREENSHOT",image:b,topOffset:0},a.origin)})}function Ia(a){return u(function*(){var b={type:"SEND_SCREENSHOT_FOR_DATA_VISUALIZATION",image:yield Z(document.body),topOffset:0};window.parent.postMessage(b,a.origin)})}window.addEventListener("message",a=>u(function*(){if(Fa.some(d=>a.origin.includes(d))){var b=a.data;b&&(b.type==="MAKE_SCREENSHOT"&&(yield Ha(a)),b.type==="MAKE_SCREENSHOT_FOR_DATA_VISUALIZATION"&&(yield Ia(a)))}}));
 })();</script><script data-bard-client-injected="true">
 let realOriginalGetUserMedia = null;
 if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
@@ -766,7 +759,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 })();</script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>InsysTube AI 자율 영상 제작 &amp; 업로드 에이전트</title>
+  <title>InsysTube AI 자율 제작 에이전트 v2.0</title>
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Noto Sans KR & Inter -->
@@ -789,51 +782,53 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       font-family: 'Noto Sans KR', 'Inter', sans-serif;
       background-color: #f1f5f9;
       color: #0f172a;
+      font-size: 15px;
     }
     ::-webkit-scrollbar {
-      width: 7px;
-      height: 7px;
+      width: 6px;
+      height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #e2e8f0;
+      background: #1e293b;
     }
     ::-webkit-scrollbar-thumb {
-      background: #94a3b8;
+      background: #475569;
       border-radius: 9999px;
     }
     @keyframes pulseDot {
       0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.35); opacity: 0.6; }
+      50% { transform: scale(1.4); opacity: 0.55; }
     }
     .pulse-dot {
-      animation: pulseDot 1.4s infinite ease-in-out;
+      animation: pulseDot 1.3s infinite ease-in-out;
     }
   </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Noto Sans KR", Inter, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.sticky{position:sticky}.inset-0{inset:0px}.bottom-5{bottom:1.25rem}.left-5{left:1.25rem}.top-0{top:0px}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.block{display:block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-10{height:2.5rem}.h-16{height:4rem}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-36{height:9rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-auto{height:auto}.h-full{height:100%}.max-h-\[calc\(100vh-6rem\)\]{max-height:calc(100vh - 6rem)}.min-h-screen{min-height:100vh}.w-1\.5{width:0.375rem}.w-10{width:2.5rem}.w-2{width:0.5rem}.w-2\.5{width:0.625rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-full{width:100%}.max-w-3xl{max-width:48rem}.max-w-\[1600px\]{max-width:1600px}.max-w-lg{max-width:32rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.translate-y-20{--tw-translate-y:5rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded{border-radius:0.25rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-emerald-500\/30{border-color:rgb(16 185 129 / 0.3)}.border-emerald-700\/50{border-color:rgb(4 120 87 / 0.5)}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254 / var(--tw-border-opacity, 1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-blue-500{--tw-border-opacity:1;border-color:rgb(59 130 246 / var(--tw-border-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-500{--tw-bg-opacity:1;background-color:rgb(245 158 11 / var(--tw-bg-opacity, 1))}.bg-black\/70{background-color:rgb(0 0 0 / 0.7)}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-blue-50\/80{background-color:rgb(239 246 255 / 0.8)}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-50\/80{background-color:rgb(236 253 245 / 0.8)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-500\/20{background-color:rgb(16 185 129 / 0.2)}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.bg-rose-50\/80{background-color:rgb(255 241 242 / 0.8)}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.bg-slate-950\/75{background-color:rgb(2 6 23 / 0.75)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-blue-600\/25{background-color:rgb(37 99 235 / 0.25)}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.bg-slate-900\/60{background-color:rgb(15 23 42 / 0.6)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-blue-500{--tw-gradient-from:#3b82f6 var(--tw-gradient-from-position);--tw-gradient-to:rgb(59 130 246 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-blue-600{--tw-gradient-from:#2563eb var(--tw-gradient-from-position);--tw-gradient-to:rgb(37 99 235 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-950{--tw-gradient-from:#022c22 var(--tw-gradient-from-position);--tw-gradient-to:rgb(2 44 34 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-red-600{--tw-gradient-from:#dc2626 var(--tw-gradient-from-position);--tw-gradient-to:rgb(220 38 38 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-indigo-400{--tw-gradient-to:rgb(129 140 248 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #818cf8 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-indigo-600{--tw-gradient-to:rgb(79 70 229 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #4f46e5 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-slate-900{--tw-gradient-to:rgb(15 23 42 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #0f172a var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-blue-700{--tw-gradient-to:#1d4ed8 var(--tw-gradient-to-position)}.to-emerald-400{--tw-gradient-to:#34d399 var(--tw-gradient-to-position)}.to-rose-500{--tw-gradient-to:#f43f5e var(--tw-gradient-to-position)}.to-slate-950{--tw-gradient-to:#020617 var(--tw-gradient-to-position)}.fill-white{fill:#fff}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-2{padding:0.5rem}.p-2\.5{padding:0.625rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.pb-3{padding-bottom:0.75rem}.pb-4{padding-bottom:1rem}.pr-1{padding-right:0.25rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-0\.5{padding-top:0.125rem}.text-left{text-align:left}.text-right{text-align:right}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-\[11px\]{font-size:11px}.text-\[15px\]{font-size:15px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[10px\]{font-size:10px}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-blue-900{--tw-text-opacity:1;color:rgb(30 58 138 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.text-indigo-900{--tw-text-opacity:1;color:rgb(49 46 129 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.opacity-0{opacity:0}.opacity-75{opacity:0.75}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-300:hover{--tw-bg-opacity:1;background-color:rgb(252 211 77 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-100:hover{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-500:hover{--tw-bg-opacity:1;background-color:rgb(59 130 246 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-300:hover{--tw-bg-opacity:1;background-color:rgb(110 231 183 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-400:hover{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-100:hover{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.hover\:bg-red-500:hover{--tw-bg-opacity:1;background-color:rgb(239 68 68 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.hover\:from-blue-500:hover{--tw-gradient-from:#3b82f6 var(--tw-gradient-from-position);--tw-gradient-to:rgb(59 130 246 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-indigo-500:hover{--tw-gradient-to:#6366f1 var(--tw-gradient-to-position)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.focus\:border-blue-600:focus{--tw-border-opacity:1;border-color:rgb(37 99 235 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:block{display:block}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:gap-2\.5{gap:0.625rem}.sm\:p-5{padding:1.25rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width: 768px){.md\:col-span-12{grid-column:span 12 / span 12}.md\:col-span-4{grid-column:span 4 / span 4}.md\:col-span-5{grid-column:span 5 / span 5}.md\:col-span-7{grid-column:span 7 / span 7}.md\:inline-flex{display:inline-flex}.md\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:sticky{position:sticky}.lg\:top-20{top:5rem}.lg\:w-\[32\%\]{width:32%}.lg\:w-\[68\%\]{width:68%}.lg\:flex-row{flex-direction:row}}</style></head>
-<body class="min-h-screen flex flex-col text-[15px] leading-relaxed">
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Noto Sans KR", Inter, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.sticky{position:sticky}.inset-0{inset:0px}.bottom-5{bottom:1.25rem}.left-5{left:1.25rem}.top-0{top:0px}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.grid{display:grid}.hidden{display:none}.h-1\.5{height:0.375rem}.h-10{height:2.5rem}.h-16{height:4rem}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-32{height:8rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-auto{height:auto}.h-full{height:100%}.min-h-screen{min-height:100vh}.w-1\.5{width:0.375rem}.w-10{width:2.5rem}.w-2{width:0.5rem}.w-2\.5{width:0.625rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-full{width:100%}.min-w-0{min-width:0px}.max-w-3xl{max-width:48rem}.max-w-\[1680px\]{max-width:1680px}.max-w-lg{max-width:32rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.translate-y-20{--tw-translate-y:5rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-5{grid-template-columns:repeat(5, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-2\.5{gap:0.625rem}.gap-3{gap:0.75rem}.gap-3\.5{gap:0.875rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-md{border-radius:0.375rem}.rounded-xl{border-radius:0.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-amber-200{--tw-border-opacity:1;border-color:rgb(253 230 138 / var(--tw-border-opacity, 1))}.border-amber-500\/30{border-color:rgb(245 158 11 / 0.3)}.border-amber-500\/50{border-color:rgb(245 158 11 / 0.5)}.border-blue-200{--tw-border-opacity:1;border-color:rgb(191 219 254 / var(--tw-border-opacity, 1))}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-emerald-500\/30{border-color:rgb(16 185 129 / 0.3)}.border-emerald-700\/50{border-color:rgb(4 120 87 / 0.5)}.border-indigo-200{--tw-border-opacity:1;border-color:rgb(199 210 254 / var(--tw-border-opacity, 1))}.border-indigo-500\/40{border-color:rgb(99 102 241 / 0.4)}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211 / var(--tw-border-opacity, 1))}.border-slate-100{--tw-border-opacity:1;border-color:rgb(241 245 249 / var(--tw-border-opacity, 1))}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-slate-700{--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.border-slate-800{--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.border-blue-500{--tw-border-opacity:1;border-color:rgb(59 130 246 / var(--tw-border-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-amber-50{--tw-bg-opacity:1;background-color:rgb(255 251 235 / var(--tw-bg-opacity, 1))}.bg-amber-500\/20{background-color:rgb(245 158 11 / 0.2)}.bg-amber-950\/90{background-color:rgb(69 26 3 / 0.9)}.bg-black\/50{background-color:rgb(0 0 0 / 0.5)}.bg-black\/80{background-color:rgb(0 0 0 / 0.8)}.bg-blue-50{--tw-bg-opacity:1;background-color:rgb(239 246 255 / var(--tw-bg-opacity, 1))}.bg-blue-50\/60{background-color:rgb(239 246 255 / 0.6)}.bg-blue-50\/80{background-color:rgb(239 246 255 / 0.8)}.bg-blue-600{--tw-bg-opacity:1;background-color:rgb(37 99 235 / var(--tw-bg-opacity, 1))}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-emerald-50{--tw-bg-opacity:1;background-color:rgb(236 253 245 / var(--tw-bg-opacity, 1))}.bg-emerald-50\/80{background-color:rgb(236 253 245 / 0.8)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-500\/20{background-color:rgb(16 185 129 / 0.2)}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-red-600{--tw-bg-opacity:1;background-color:rgb(220 38 38 / var(--tw-bg-opacity, 1))}.bg-rose-50\/80{background-color:rgb(255 241 242 / 0.8)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.bg-rose-600{--tw-bg-opacity:1;background-color:rgb(225 29 72 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-50{--tw-bg-opacity:1;background-color:rgb(248 250 252 / var(--tw-bg-opacity, 1))}.bg-slate-800{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-slate-950{--tw-bg-opacity:1;background-color:rgb(2 6 23 / var(--tw-bg-opacity, 1))}.bg-slate-950\/75{background-color:rgb(2 6 23 / 0.75)}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-blue-600\/25{background-color:rgb(37 99 235 / 0.25)}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.bg-slate-900\/70{background-color:rgb(15 23 42 / 0.7)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-blue-500{--tw-gradient-from:#3b82f6 var(--tw-gradient-from-position);--tw-gradient-to:rgb(59 130 246 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-blue-600{--tw-gradient-from:#2563eb var(--tw-gradient-from-position);--tw-gradient-to:rgb(37 99 235 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-950{--tw-gradient-from:#022c22 var(--tw-gradient-from-position);--tw-gradient-to:rgb(2 44 34 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-red-600{--tw-gradient-from:#dc2626 var(--tw-gradient-from-position);--tw-gradient-to:rgb(220 38 38 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-slate-900{--tw-gradient-from:#0f172a var(--tw-gradient-from-position);--tw-gradient-to:rgb(15 23 42 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-indigo-400{--tw-gradient-to:rgb(129 140 248 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #818cf8 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-indigo-600{--tw-gradient-to:rgb(79 70 229 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #4f46e5 var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-slate-900{--tw-gradient-to:rgb(15 23 42 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #0f172a var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-blue-700{--tw-gradient-to:#1d4ed8 var(--tw-gradient-to-position)}.to-emerald-400{--tw-gradient-to:#34d399 var(--tw-gradient-to-position)}.to-indigo-950\/60{--tw-gradient-to:rgb(30 27 75 / 0.6) var(--tw-gradient-to-position)}.to-rose-500{--tw-gradient-to:#f43f5e var(--tw-gradient-to-position)}.to-slate-950{--tw-gradient-to:#020617 var(--tw-gradient-to-position)}.fill-white{fill:#fff}.p-2\.5{padding:0.625rem}.p-3{padding:0.75rem}.p-3\.5{padding:0.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-2{padding:0.5rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.pb-3\.5{padding-bottom:0.875rem}.pb-4{padding-bottom:1rem}.pr-1{padding-right:0.25rem}.pt-1{padding-top:0.25rem}.pt-2{padding-top:0.5rem}.pt-6{padding-top:1.5rem}.text-left{text-align:left}.text-center{text-align:center}.text-right{text-align:right}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.uppercase{text-transform:uppercase}.leading-none{line-height:1}.leading-relaxed{line-height:1.625}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-0.025em}.tracking-wider{letter-spacing:0.05em}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138 / var(--tw-text-opacity, 1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-amber-900{--tw-text-opacity:1;color:rgb(120 53 15 / var(--tw-text-opacity, 1))}.text-blue-400{--tw-text-opacity:1;color:rgb(96 165 250 / var(--tw-text-opacity, 1))}.text-blue-600{--tw-text-opacity:1;color:rgb(37 99 235 / var(--tw-text-opacity, 1))}.text-blue-700{--tw-text-opacity:1;color:rgb(29 78 216 / var(--tw-text-opacity, 1))}.text-blue-900{--tw-text-opacity:1;color:rgb(30 58 138 / var(--tw-text-opacity, 1))}.text-blue-950{--tw-text-opacity:1;color:rgb(23 37 84 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.text-emerald-700{--tw-text-opacity:1;color:rgb(4 120 87 / var(--tw-text-opacity, 1))}.text-emerald-900{--tw-text-opacity:1;color:rgb(6 78 59 / var(--tw-text-opacity, 1))}.text-indigo-300{--tw-text-opacity:1;color:rgb(165 180 252 / var(--tw-text-opacity, 1))}.text-indigo-900{--tw-text-opacity:1;color:rgb(49 46 129 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.text-slate-950{--tw-text-opacity:1;color:rgb(2 6 23 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.accent-rose-500{accent-color:#f43f5e}.opacity-0{opacity:0}.opacity-75{opacity:0.75}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-300{transition-duration:300ms}.hover\:bg-amber-100:hover{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.hover\:bg-amber-300:hover{--tw-bg-opacity:1;background-color:rgb(252 211 77 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-100:hover{--tw-bg-opacity:1;background-color:rgb(219 234 254 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-500:hover{--tw-bg-opacity:1;background-color:rgb(59 130 246 / var(--tw-bg-opacity, 1))}.hover\:bg-blue-700:hover{--tw-bg-opacity:1;background-color:rgb(29 78 216 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-100:hover{--tw-bg-opacity:1;background-color:rgb(209 250 229 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-300:hover{--tw-bg-opacity:1;background-color:rgb(110 231 183 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-400:hover{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-100:hover{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.hover\:bg-red-500:hover{--tw-bg-opacity:1;background-color:rgb(239 68 68 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-500:hover{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-700:hover{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.hover\:from-blue-500:hover{--tw-gradient-from:#3b82f6 var(--tw-gradient-from-position);--tw-gradient-to:rgb(59 130 246 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.hover\:to-indigo-500:hover{--tw-gradient-to:#6366f1 var(--tw-gradient-to-position)}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.focus\:border-blue-600:focus{--tw-border-opacity:1;border-color:rgb(37 99 235 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:block{display:block}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width: 768px){.md\:col-span-12{grid-column:span 12 / span 12}.md\:col-span-4{grid-column:span 4 / span 4}.md\:col-span-5{grid-column:span 5 / span 5}.md\:col-span-7{grid-column:span 7 / span 7}.md\:col-span-8{grid-column:span 8 / span 8}.md\:inline-flex{display:inline-flex}.md\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}}@media (min-width: 1024px){.lg\:sticky{position:sticky}.lg\:top-20{top:5rem}.lg\:max-h-\[calc\(100vh-5\.75rem\)\]{max-height:calc(100vh - 5.75rem)}.lg\:w-\[34\%\]{width:34%}.lg\:w-\[66\%\]{width:66%}.lg\:flex-row{flex-direction:row}}</style></head>
+<body class="min-h-screen flex flex-col leading-relaxed">
 
   <!-- ==================== 상단 글로벌 헤더 ==================== -->
   <header class="bg-slate-950 text-white border-b border-slate-800 sticky top-0 z-40 shadow-lg">
-    <div class="max-w-[1600px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- 브랜드 타이틀 -->
-      <div class="flex items-center gap-3">
+    <div class="max-w-[1680px] mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- 좌측 브랜드 & 상태 배지 -->
+      <div class="flex items-center gap-3 min-w-0">
         <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-rose-500 flex items-center justify-center shadow-md shrink-0">
           <svg class="w-5 h-5 text-white fill-white" viewBox="0 0 24 24"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
         </div>
-        <div>
-          <div class="flex items-center gap-2">
-            <h1 class="font-black text-base sm:text-lg tracking-tight">InsysTube AI 자율 제작 에이전트</h1>
-            <span class="hidden md:inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="font-black text-base sm:text-lg tracking-tight truncate">InsysTube AI 자율 제작 에이전트 v2.0</h1>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 shrink-0">
               <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
               대상 채널: InsysTube
             </span>
+            <span id="headerEngineBadge" class="hidden md:inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-500/30 shrink-0">스마트 내장 엔진</span>
           </div>
-          <p class="text-xs text-slate-400 hidden sm:block">키워드 입력 → 자율 에이전트 기획·대본·영상/음성·썸네일 제작 → 승인 및 자동 업로드</p>
+          <p class="text-xs text-slate-400 hidden sm:block truncate">Google Neural2 성우 8종 · FHD(1920×1080) 선명 렌더링 · 실시간 우측 진행 &amp; 결과 모니터</p>
         </div>
       </div>
 
       <!-- 우측 핵심 액션 버튼 -->
-      <div class="flex items-center gap-2 sm:gap-2.5">
+      <div class="flex items-center gap-2 shrink-0">
         <button onclick="openSettingsModal()" id="headerApiStatusBtn" class="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-bold border border-slate-700 transition">
           <span id="apiDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
           <span>[설정] API &amp; 웹훅</span>
@@ -849,25 +844,25 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     </div>
   </header>
 
-  <!-- ==================== 메인 2단 분할 레이아웃 (좌측 68% 작업실 / 우측 32% 실시간 에이전트 현황) ==================== -->
-  <div class="flex-1 max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-6 flex flex-col lg:flex-row gap-6 items-start">
+  <!-- ==================== 메인 2단 분할 레이아웃 (좌측 66% 작업실 / 우측 34% 실시간 진행 & 결과 모니터) ==================== -->
+  <div class="flex-1 max-w-[1680px] w-full mx-auto px-4 sm:px-6 py-5 flex flex-col lg:flex-row gap-5 items-start">
 
-    <!-- ==================== [좌측 68%] 자율 에이전트 지시 및 결과 작업실 ==================== -->
-    <main class="w-full lg:w-[68%] space-y-6">
+    <!-- ==================== [좌측 66%] 자율 에이전트 명령 센터 & 제작 스튜디오 ==================== -->
+    <main class="w-full lg:w-[66%] space-y-6">
 
-      <!-- 1. 에이전트 원클릭 실행 지시 패널 -->
-      <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+      <!-- 1. COMMAND CENTER: 주제 키워드 · Google 성우 · FHD 화질 설정 -->
+      <section class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
           <div>
             <span class="text-xs font-extrabold text-blue-600 uppercase tracking-wider">COMMAND CENTER · 자율 실행 지시</span>
-            <h2 class="text-xl font-black text-slate-900 mt-0.5">주제 키워드 입력 및 에이전트 일괄 실행</h2>
+            <h2 class="text-xl font-black text-slate-900 mt-0.5">주제 입력 · Google 성우 선택 · FHD 화질 설정</h2>
           </div>
-          <div id="modeIndicatorBadge" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 border border-slate-200">실행 모드: 스마트 내장 엔진 (API 키 등록 시 Gemini 실시간 연동)</div>
+          <div id="modeIndicatorBadge" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 border border-slate-200">모드: 스마트 내장 엔진 (API 키 등록 시 Gemini + Cloud TTS 실시간 연동)</div>
         </div>
 
-        <!-- 빠른 추천 키워드 칩 -->
+        <!-- 추천 주제 칩 4종 -->
         <div class="space-y-1.5">
-          <span class="text-xs font-bold text-slate-500">야간 트렌드 분석 추천 주제 (클릭 시 즉시 입력):</span>
+          <span class="text-xs font-bold text-slate-500">4대 카테고리 추천 주제 (클릭 시 자동 입력):</span>
           <div class="flex flex-wrap gap-2">
             <button type="button" onclick="applyPresetKeyword('구글 킵(Google Keep) 비밀번호·업무메모 3분 정리법', '구글·IT기초교육', 'unlisted')" class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold transition">
               📌 [사내교육] 구글 킵 3분 정보관리
@@ -884,8 +879,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           </div>
         </div>
 
-        <!-- 메인 입력 폼 -->
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+        <!-- 키워드 및 기본 메타 입력 -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5">
           <div class="md:col-span-12">
             <label class="block text-xs font-bold text-slate-700 mb-1">제작할 영상 주제 키워드</label>
             <input id="keywordInput" type="text" value="구글 킵(Google Keep) 비밀번호·업무메모 3분 정리법" placeholder="예: 지게차 안전수칙, 제미나이 보고서 작성, 구글 드라이브 공유..." class="w-full px-4 py-3.5 rounded-xl border-2 border-slate-300 focus:border-blue-600 focus:outline-none font-bold text-base text-slate-900" onkeydown="if(event.key==='Enter') runFullAutonomousPipeline()">
@@ -894,9 +889,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           <div class="md:col-span-4">
             <label class="block text-xs font-bold text-slate-700 mb-1">주제 카테고리</label>
             <select id="categorySelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 font-bold text-sm">
+              <option value="구글·IT기초교육" selected="">구글·IT기초교육</option>
               <option value="AI·업무자동화">AI·업무자동화</option>
               <option value="안전·보건관리">안전·보건관리</option>
-              <option value="구글·IT기초교육" selected="">구글·IT기초교육</option>
               <option value="회사·일반안내">회사·일반안내</option>
             </select>
           </div>
@@ -904,44 +899,86 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           <div class="md:col-span-4">
             <label class="block text-xs font-bold text-slate-700 mb-1">유튜브 공개 설정 (InsysTube)</label>
             <select id="visibilitySelect" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 font-bold text-sm">
-              <option value="public">공개 (Public) - 외부 시청 허용</option>
-              <option value="unlisted" selected="">일부 공개 (Unlisted) - 사내 교육용</option>
+              <option value="unlisted" selected="">일부 공개 (Unlisted) - 사내 교육</option>
+              <option value="public">전체 공개 (Public) - 외부 홍보</option>
+              <option value="private">비공개 (Private) - 검수용</option>
             </select>
           </div>
 
           <div class="md:col-span-4">
-            <label class="block text-xs font-bold text-slate-700 mb-1">영상 화면 비율 포맷</label>
-            <select id="aspectRatioSelect" onchange="handleAspectRatioChange()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-slate-50 font-bold text-sm">
-              <option value="16:9" selected="">16:9 가로형 일반 영상 (1280×720)</option>
-              <option value="9:16">9:16 세로형 쇼츠 영상 (720×1280)</option>
+            <label class="block text-xs font-bold text-slate-700 mb-1">영상 화질 &amp; 화면 비율</label>
+            <select id="aspectRatioSelect" onchange="handleAspectRatioChange()" class="w-full px-3.5 py-2.5 rounded-xl border-2 border-blue-200 bg-blue-50/60 font-extrabold text-sm text-blue-950">
+              <option value="FHD-16:9" selected="">FHD 16:9 고화질 가로형 (1920×1080) - 추천</option>
+              <option value="FHD-9:16">FHD 9:16 고화질 쇼츠 (1080×1920)</option>
+              <option value="HD-16:9">HD 16:9 표준 가로형 (1280×720)</option>
             </select>
           </div>
         </div>
 
-        <!-- 원클릭 전체 실행 버튼 -->
-        <button onclick="runFullAutonomousPipeline()" id="runAllAgentsBtn" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-500 hover:to-indigo-500 text-white font-black text-base sm:text-lg shadow-xl flex items-center justify-center gap-3 transition transform active:scale-[0.99]">
-          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-          </svg>
-          <span>에이전트 전체 자동 실행 (트렌드분석 → 기획·대본 → 영상·음성·썸네일 생성)</span>
-        </button>
-      </section>
-
-      <!-- 2. [에이전트 1 & 2 결과] 트렌드 벤치마킹 · 후킹 기획 · 대본 & SRT 자막 -->
-      <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-          <div class="flex items-center gap-2">
-            <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-extrabold text-xs">STEP 1~2 결과</span>
-            <h3 class="font-extrabold text-lg text-slate-900">벤치마킹 후킹 기획 &amp; 5장면 대본 · SRT 자막</h3>
-          </div>
-          <div class="flex items-center gap-2">
-            <button onclick="downloadSrtFile()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 transition">
-              <span>📄 SRT 자막 다운로드</span>
+        <!-- Google Cloud Text-to-Speech (Neural2 / WaveNet) 고품질 성우 8종 선택 스튜디오 -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-slate-900 text-white border border-slate-800 space-y-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-rose-500 text-white font-extrabold text-xs">Google Cloud TTS</span>
+              <h3 class="font-extrabold text-sm sm:text-base">한국어 전문 성우 8종 선택 (자연스러운 방송 아나운서 톤)</h3>
+            </div>
+            <button type="button" onclick="testSelectedGoogleVoice()" id="testVoiceBtn" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-extrabold flex items-center gap-1.5 shadow transition">
+              <span>🔊 선택한 성우 미리듣기</span>
             </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-3.5 items-center">
+            <div class="md:col-span-8">
+              <label class="block text-xs font-bold text-slate-400 mb-1">한국어 AI 성우 모델</label>
+              <select id="googleVoiceSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white font-bold text-sm">
+                <option value="ko-KR-Neural2-A" selected="">ko-KR-Neural2-A (여성 아나운서 톤 - 추천)</option>
+                <option value="ko-KR-Neural2-B">ko-KR-Neural2-B (여성 밝은 가이드 톤)</option>
+                <option value="ko-KR-Neural2-C">ko-KR-Neural2-C (남성 신뢰감 뉴스·교육 톤 - 추천)</option>
+                <option value="ko-KR-Wavenet-A">ko-KR-Wavenet-A (여성 차분한 내레이션)</option>
+                <option value="ko-KR-Wavenet-B">ko-KR-Wavenet-B (여성 또렷한 설명)</option>
+                <option value="ko-KR-Wavenet-C">ko-KR-Wavenet-C (남성 중저음 해설)</option>
+                <option value="ko-KR-Wavenet-D">ko-KR-Wavenet-D (남성 경쾌한 진행)</option>
+                <option value="browser-ko-KR">browser-ko-KR (브라우저 기본 음성 백업)</option>
+              </select>
+            </div>
+
+            <div class="md:col-span-4">
+              <div class="flex justify-between text-xs font-bold text-slate-300 mb-1">
+                <span>말하기 속도 (0.85x ~ 1.25x)</span>
+                <span id="speakingRateLabel" class="text-emerald-400 font-mono">1.00x</span>
+              </div>
+              <input id="speakingRateSlider" type="range" min="0.85" max="1.25" step="0.05" value="1.00" oninput="document.getElementById('speakingRateLabel').textContent = parseFloat(this.value).toFixed(2) + 'x'" class="w-full accent-rose-500 cursor-pointer">
+            </div>
+          </div>
+
+          <!-- Cloud TTS API 활성화 안내 배너 (필요시 자동 표시) -->
+          <div id="ttsApiGuideBanner" class="hidden p-3 rounded-xl bg-amber-950/90 border border-amber-500/50 text-xs text-amber-200 flex flex-wrap items-center justify-between gap-2">
+            <span>※ 현재 Google API 키 프로젝트에서 <strong>Cloud Text-to-Speech API</strong>가 미활성 상태이거나 키가 없어 브라우저 음성으로 자동 백업되었습니다.</span>
+            <a href="https://console.cloud.google.com/apis/library/texttospeech.googleapis.com" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold whitespace-nowrap">
+              🔗 Cloud TTS API 사용 설정 열기
+            </a>
           </div>
         </div>
 
-        <!-- 벤치마킹 3대 포인트 요약 -->
+        <!-- 원클릭 전체 실행 버튼 -->
+        <button onclick="runFullAutonomousPipeline()" id="runAllAgentsBtn" class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-blue-700 hover:from-blue-500 hover:to-indigo-500 text-white font-black text-base sm:text-lg shadow-xl flex items-center justify-center gap-2.5 transition transform active:scale-[0.99]">
+          <span>⚡ 에이전트 전체 자동 실행 (트렌드분석 → 기획 → 대본 → FHD영상·성우음성·썸네일 생성)</span>
+        </button>
+      </section>
+
+      <!-- 2. [에이전트 1~3 결과] 후킹 기획 & 5장면 대본 · SRT 자막 편집 -->
+      <section class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3.5">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-extrabold text-xs">AGENT 1~3 결과</span>
+            <h3 class="font-extrabold text-lg text-slate-900">후킹 기획 &amp; 5장면 대본 · SRT 자막</h3>
+          </div>
+          <button onclick="downloadSrtFile()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold flex items-center gap-1.5 transition">
+            <span>📄 SRT 자막 다운로드 (.srt)</span>
+          </button>
+        </div>
+
+        <!-- 3대 전략 카드 -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
           <div class="p-4 rounded-xl bg-rose-50/80 border border-rose-200 space-y-1">
             <div class="text-xs font-black text-rose-700">⚡ 0~15초 도입부 후킹</div>
@@ -949,15 +986,15 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           </div>
           <div class="p-4 rounded-xl bg-emerald-50/80 border border-emerald-200 space-y-1">
             <div class="text-xs font-black text-emerald-700">🧲 중반 시청 지속 장치</div>
-            <p id="outRetentionText" class="text-xs sm:text-sm text-slate-800 font-medium leading-snug">단계별 빨간 강조 박스 + "여기까지만 해도 절반 성공입니다" 중간 성취감 포인트 배치</p>
+            <p id="outRetentionText" class="text-xs sm:text-sm text-slate-800 font-medium leading-snug">단계별 핵심 체크리스트 강조 + "여기까지만 해도 절반 성공입니다" 중간 성취감 포인트 배치</p>
           </div>
           <div class="p-4 rounded-xl bg-blue-50/80 border border-blue-200 space-y-1">
             <div class="text-xs font-black text-blue-700">🔔 구독·다음 영상 유도</div>
-            <p id="outCtaText" class="text-xs sm:text-sm text-slate-800 font-medium leading-snug">다음 편 예고("크롬 즐겨찾기 자동 동기화") 연결 및 InsysTube 구독·알림 유도</p>
+            <p id="outCtaText" class="text-xs sm:text-sm text-slate-800 font-medium leading-snug">후속 시리즈("크롬 즐겨찾기 자동 동기화") 연결 및 InsysTube 채널 구독·알림 유도</p>
           </div>
         </div>
 
-        <!-- 5장면 대본 & 슬라이드 텍스트 편집 리스트 -->
+        <!-- 5장면 편집 카드 리스트 -->
         <div class="space-y-3" id="scenesEditorList">
         <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
           <div class="flex flex-wrap items-center justify-between gap-2">
@@ -966,7 +1003,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <span class="text-xs font-mono text-slate-500">00:00:00,000 --&gt; 00:00:12,000</span>
             </div>
             <button onclick="speakSingleScene(0)" class="text-xs font-bold text-rose-600 hover:bg-rose-100 px-2.5 py-1 rounded-lg transition">
-              🔊 장면 음성 듣기
+              🔊 성우 듣기
             </button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -983,7 +1020,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <span class="text-xs font-mono text-slate-500">00:00:12,000 --&gt; 00:00:30,000</span>
             </div>
             <button onclick="speakSingleScene(1)" class="text-xs font-bold text-rose-600 hover:bg-rose-100 px-2.5 py-1 rounded-lg transition">
-              🔊 장면 음성 듣기
+              🔊 성우 듣기
             </button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1000,7 +1037,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <span class="text-xs font-mono text-slate-500">00:00:30,000 --&gt; 00:00:50,000</span>
             </div>
             <button onclick="speakSingleScene(2)" class="text-xs font-bold text-rose-600 hover:bg-rose-100 px-2.5 py-1 rounded-lg transition">
-              🔊 장면 음성 듣기
+              🔊 성우 듣기
             </button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1017,7 +1054,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <span class="text-xs font-mono text-slate-500">00:00:50,000 --&gt; 00:01:10,000</span>
             </div>
             <button onclick="speakSingleScene(3)" class="text-xs font-bold text-rose-600 hover:bg-rose-100 px-2.5 py-1 rounded-lg transition">
-              🔊 장면 음성 듣기
+              🔊 성우 듣기
             </button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1034,7 +1071,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <span class="text-xs font-mono text-slate-500">00:01:10,000 --&gt; 00:01:30,000</span>
             </div>
             <button onclick="speakSingleScene(4)" class="text-xs font-bold text-rose-600 hover:bg-rose-100 px-2.5 py-1 rounded-lg transition">
-              🔊 장면 음성 듣기
+              🔊 성우 듣기
             </button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1046,37 +1083,32 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       </div>
       </section>
 
-      <!-- 3. [에이전트 3 결과] 영상·한국어 음성(TTS) 합성 및 실제 동영상(.webm) 추출 스튜디오 -->
-      <section class="bg-slate-900 text-white rounded-2xl p-6 border border-slate-800 shadow-xl space-y-5">
+      <!-- 3. [에이전트 4 결과] FHD 영상·성우 오디오 믹싱 스튜디오 & 고클릭률 첫화면(썸네일) 디자이너 -->
+      <section class="bg-slate-900 text-white rounded-2xl p-5 sm:p-6 border border-slate-800 shadow-xl space-y-6">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
           <div>
             <div class="flex items-center gap-2">
-              <span class="px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-xs">STEP 3 결과</span>
-              <h3 class="font-extrabold text-lg">Canvas 영상 · 한국어 음성(TTS) 합성 &amp; 동영상 파일 추출</h3>
+              <span class="px-2.5 py-1 rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-xs">AGENT 4 결과</span>
+              <h3 class="font-extrabold text-lg">FHD 영상 렌더링 · Google 성우 오디오 믹싱 &amp; 동영상 추출</h3>
             </div>
-            <p class="text-xs text-slate-400 mt-1">고해상도 슬라이드 애니메이션과 자막을 실시간 렌더링하고, 실제 동영상 파일(.webm)로 자동 녹화·추출합니다.</p>
+            <p class="text-xs text-slate-400 mt-1">
+              출력 화질: <strong id="currentResolutionLabel" class="text-emerald-400">FHD 1920×1080 고화질 가로형 (8 Mbps 고비트레이트)</strong> · Google TTS 성우 오디오가 Web Audio 트랙으로 직접 합성됩니다.
+            </p>
           </div>
 
-          <div class="flex flex-wrap items-center gap-2">
-            <select id="videoThemeSelect" onchange="drawVideoCanvasFrame(currentSceneIdx, 1)" class="px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-white">
-              <option value="modernNavy">테마: 인시스 모던 네이비</option>
-              <option value="cleanLight">테마: 깔끔한 화이트 교육형</option>
-              <option value="safetyYellow">테마: 현장 안전 강조 옐로우</option>
-            </select>
-            <select id="ttsVoiceSelect" class="px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-white">
-              <option value="standard">성우: 차분한 교육 안내톤 (1.0x)</option>
-              <option value="bright">성우: 밝고 또렷한 해설톤 (1.05x)</option>
-              <option value="fast">성우: 속도감 있는 트렌드톤 (1.15x)</option>
-            </select>
-          </div>
+          <select id="videoThemeSelect" onchange="drawVideoCanvasFrame(currentSceneIdx, 1)" class="px-3.5 py-2 rounded-xl bg-slate-800 border border-slate-700 text-xs font-bold text-white">
+            <option value="modernNavy">비주얼 테마: 인시스 모던 네이비</option>
+            <option value="cleanLight">비주얼 테마: 깔끔한 화이트 교육형</option>
+            <option value="safetyYellow">비주얼 테마: 현장 안전 강조 옐로우</option>
+          </select>
         </div>
 
-        <!-- Canvas 비디오 스테이지 -->
+        <!-- FHD Canvas 비디오 미리보기 스테이지 -->
         <div class="bg-slate-950 rounded-2xl p-4 border border-slate-800 flex flex-col items-center justify-center">
-          <canvas id="videoRenderCanvas" width="1280" height="720" class="w-full max-w-3xl h-auto rounded-xl shadow-2xl border border-slate-800 bg-slate-900"></canvas>
+          <canvas id="videoRenderCanvas" width="1920" height="1080" class="w-full max-w-3xl h-auto rounded-xl shadow-2xl border border-slate-800 bg-slate-900"></canvas>
         </div>
 
-        <!-- 장면 선택 버튼 및 재생/동영상 추출 컨트롤 -->
+        <!-- 5장면 빠른 전환 버튼 -->
         <div class="grid grid-cols-5 gap-2" id="sceneSelectorButtons">
         <button onclick="selectCanvasScene(0)" class="p-2 rounded-xl border text-left transition bg-blue-600/25 border-blue-500 text-white">
           <div class="text-[11px] font-extrabold truncate">장면 1</div>
@@ -1104,10 +1136,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         </button>
       </div>
 
+        <!-- 영상 재생 및 FHD 동영상 파일 추출 컨트롤 -->
         <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
           <div class="flex flex-wrap items-center gap-2.5">
             <button onclick="playInteractivePreview()" id="previewPlayBtn" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-sm flex items-center gap-2 transition">
-              <span>▶ 실시간 음성+자막 미리보기</span>
+              <span>▶ 실시간 영상 + Google 성우 재생</span>
             </button>
             <button onclick="stopAllMedia()" class="px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm">
               ■ 정지
@@ -1115,69 +1148,69 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           </div>
 
           <div class="flex flex-wrap items-center gap-2.5">
-            <button onclick="recordAndExportVideoFile()" id="exportVideoBtn" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm flex items-center gap-2 shadow-lg transition">
-              <span>🎬 실제 동영상 파일 자동 합성 및 추출 (.webm)</span>
+            <button onclick="recordAndExportFhdVideoFile()" id="exportVideoBtn" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm flex items-center gap-2 shadow-lg transition">
+              <span>🎬 FHD 실제 동영상 파일 합성 및 추출 (.webm)</span>
             </button>
             <a id="downloadVideoLink" class="hidden px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-sm items-center gap-1.5 shadow-lg">
-              <span>⬇ 완성 동영상 다운로드</span>
+              <span>⬇ 완성 FHD 동영상 다운로드</span>
             </a>
           </div>
         </div>
+
+        <!-- FHD 1920×1080 고클릭률 첫화면(썸네일) 디자이너 -->
+        <div class="border-t border-slate-800 pt-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <span class="px-2.5 py-0.5 rounded bg-amber-400 text-slate-950 font-extrabold text-xs">FHD 1920×1080 THUMBNAIL</span>
+              <h4 class="font-extrabold text-base sm:text-lg mt-1">유튜브 첫화면(썸네일) 초고화질 디자이너</h4>
+            </div>
+            <button onclick="downloadThumbnailPng()" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs sm:text-sm font-black flex items-center gap-1.5 shadow transition">
+              <span>🖼 FHD 썸네일 PNG 다운로드</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
+            <div class="md:col-span-5 space-y-2.5">
+              <div>
+                <label class="block text-xs font-bold text-slate-400 mb-1">상단 강조 배지</label>
+                <input id="thumbBadgeInput" type="text" oninput="renderThumbnailCanvas()" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white font-bold text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-400 mb-1">메인 헤드라인 1줄 (화이트)</label>
+                <input id="thumbLine1Input" type="text" oninput="renderThumbnailCanvas()" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white font-bold text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-400 mb-1">메인 헤드라인 2줄 (핵심 강조)</label>
+                <input id="thumbLine2Input" type="text" oninput="renderThumbnailCanvas()" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white font-bold text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-400 mb-1">하단 보조 요약 문구</label>
+                <input id="thumbSubInput" type="text" oninput="renderThumbnailCanvas()" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm">
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-400 mb-1">컬러 테마</label>
+                <select id="thumbPaletteSelect" onchange="renderThumbnailCanvas()" class="w-full px-3 py-2 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm font-bold">
+                  <option value="navyGold">다크 네이비 &amp; 골드 (고신뢰 추천)</option>
+                  <option value="emeraldTech">에메랄드 AI 테크</option>
+                  <option value="safetyBlack">안전 옐로우 &amp; 블랙</option>
+                  <option value="royalBlue">인시스 로열 블루</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="md:col-span-7 bg-slate-950 p-3 rounded-2xl border border-slate-800">
+              <canvas id="thumbnailCanvas" width="1920" height="1080" class="w-full h-auto rounded-xl block shadow-lg"></canvas>
+            </div>
+          </div>
+        </div>
       </section>
 
-      <!-- 4. [에이전트 4 결과] 유튜브 첫화면(썸네일) 자동 디자이너 -->
-      <section class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
-          <div class="flex items-center gap-2">
-            <span class="px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-xs">STEP 4 결과</span>
-            <h3 class="font-extrabold text-lg text-slate-900">유튜브 첫화면(썸네일) 자동 디자인 (1280×720 HD)</h3>
-          </div>
-          <button onclick="downloadThumbnailPng()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 transition">
-            <span>🖼 썸네일 PNG 즉시 저장</span>
-          </button>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center">
-          <div class="md:col-span-5 space-y-3">
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">상단 강조 배지</label>
-              <input id="thumbBadgeInput" type="text" oninput="renderThumbnailCanvas()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm">
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">메인 헤드라인 1줄 (화이트)</label>
-              <input id="thumbLine1Input" type="text" oninput="renderThumbnailCanvas()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm">
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">메인 헤드라인 2줄 (강조 포인트)</label>
-              <input id="thumbLine2Input" type="text" oninput="renderThumbnailCanvas()" class="w-full px-3 py-2 rounded-xl border border-slate-300 font-bold text-sm">
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">하단 보조 요약 문구</label>
-              <input id="thumbSubInput" type="text" oninput="renderThumbnailCanvas()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
-            </div>
-            <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">컬러 프리셋</label>
-              <select id="thumbPaletteSelect" onchange="renderThumbnailCanvas()" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-bold bg-slate-50">
-                <option value="navyGold">다크 네이비 &amp; 골드 (고신뢰 추천)</option>
-                <option value="emeraldTech">에메랄드 AI 테크</option>
-                <option value="safetyBlack">안전 옐로우 &amp; 블랙</option>
-                <option value="royalBlue">인시스 로열 블루</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="md:col-span-7 bg-slate-950 p-3 rounded-2xl border border-slate-800">
-            <canvas id="thumbnailCanvas" width="1280" height="720" class="w-full h-auto rounded-xl block shadow-lg"></canvas>
-          </div>
-        </div>
-      </section>
-
-      <!-- 5. [에이전트 5 결과] 최종 승인 및 InsysTube 자동 업로드 실행 -->
-      <section class="bg-gradient-to-br from-emerald-950 via-slate-900 to-slate-950 text-white rounded-2xl p-6 border border-emerald-700/50 shadow-xl space-y-5">
+      <!-- 4. [에이전트 5 결과] 최종 승인 및 InsysTube 업로드 실행 -->
+      <section class="bg-gradient-to-br from-emerald-950 via-slate-900 to-slate-950 text-white rounded-2xl p-5 sm:p-6 border border-emerald-700/50 shadow-xl space-y-5">
         <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 pb-4">
           <div>
-            <span class="px-2.5 py-1 rounded-lg bg-emerald-400 text-slate-950 font-extrabold text-xs">STEP 5 · 최종 승인 및 게시</span>
-            <h3 class="font-black text-xl mt-1">InsysTube 채널 업로드 메타데이터 &amp; 자동화 전송</h3>
+            <span class="px-2.5 py-1 rounded-lg bg-emerald-400 text-slate-950 font-extrabold text-xs">AGENT 5 · 최종 승인 및 게시</span>
+            <h3 class="font-black text-xl mt-1">InsysTube 채널 업로드 메타데이터 &amp; 자동 업로드 실행</h3>
           </div>
           <a href="https://studio.youtube.com/" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-extrabold flex items-center gap-1.5 shadow transition">
             <span>▶ YouTube Studio (InsysTube) 바로 열기</span>
@@ -1208,7 +1241,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 📄 .SRT 자막 저장
               </button>
               <button onclick="downloadThumbnailPng()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-bold text-slate-200">
-                🖼 썸네일 .PNG 저장
+                🖼 FHD 썸네일 저장
               </button>
             </div>
           </div>
@@ -1223,44 +1256,47 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         </div>
 
         <button onclick="executeFinalPublish()" id="finalPublishBtn" class="w-full py-4 px-6 rounded-2xl bg-emerald-400 hover:bg-emerald-300 text-slate-950 font-black text-base sm:text-lg shadow-xl flex items-center justify-center gap-2.5 transition">
-          <span>✅ 최종 승인 및 InsysTube 자동 업로드 파이프라인 실행</span>
+          <span>✅ 최종 승인 및 InsysTube 업로드 실행</span>
         </button>
       </section>
 
     </main>
 
-    <!-- ==================== [우측 32%] 실시간 에이전트 진행 상황 패널 (Sticky Live Monitor) ==================== -->
-    <aside class="w-full lg:w-[32%] lg:sticky lg:top-20 space-y-4">
-      <div class="bg-slate-950 text-white rounded-2xl border border-slate-800 shadow-2xl overflow-hidden flex flex-col max-h-[calc(100vh-6rem)]">
+    <!-- ==================== [우측 34%] 실시간 에이전트 진행 상황 & 결과 모니터 (Sticky Live Panel) ==================== -->
+    <aside class="w-full lg:w-[34%] lg:sticky lg:top-20 space-y-4">
+      <div class="bg-slate-950 text-white rounded-2xl border border-slate-800 shadow-2xl overflow-hidden flex flex-col lg:max-h-[calc(100vh-5.75rem)]">
         <!-- 패널 상단 헤더 -->
-        <div class="p-4 sm:p-5 bg-slate-900 border-b border-slate-800 flex items-center justify-between">
+        <div class="p-4 bg-slate-900 border-b border-slate-800 flex items-center justify-between shrink-0">
           <div class="flex items-center gap-2.5">
             <span id="livePulseIndicator" class="w-2.5 h-2.5 rounded-full bg-emerald-400 pulse-dot"></span>
             <div>
-              <h2 class="font-black text-base tracking-tight">실시간 에이전트 진행 상황</h2>
-              <p class="text-xs text-slate-400">Live Multi-Agent Pipeline Monitor</p>
+              <h2 class="font-black text-base tracking-tight">실시간 에이전트 진행 상황 &amp; 결과 모니터</h2>
+              <p class="text-[11px] text-slate-400">Live Progress &amp; Deliverables Hub</p>
             </div>
           </div>
-          <div class="text-right">
-            <div class="text-xs text-slate-400">총 진행률</div>
-            <div id="overallPercentText" class="text-lg font-black text-emerald-400 font-mono">0%</div>
+          <div class="text-right shrink-0">
+            <div class="text-[11px] text-slate-400">총 진행률</div>
+            <div id="overallPercentText" class="text-lg font-black text-emerald-400 font-mono leading-none">0%</div>
           </div>
         </div>
 
         <!-- 전체 진행률 게이지 바 -->
-        <div class="w-full h-2 bg-slate-800">
+        <div class="w-full h-2 bg-slate-800 shrink-0">
           <div id="overallProgressBar" class="h-full bg-gradient-to-r from-blue-500 via-indigo-400 to-emerald-400 transition-all duration-300" style="width: 0%"></div>
         </div>
 
-        <!-- 5대 에이전트 단계별 실시간 상태 카드 -->
-        <div class="p-4 space-y-2.5 overflow-y-auto flex-1" id="agentStepsMonitorList">
-          <div class="p-3 rounded-xl border border-slate-800 bg-slate-900/60 transition-all space-y-2">
+        <!-- 스크롤 가능한 내부 영역: 5단계 진행 카드 + 최신 결과물 즉시 다운로드 박스 + 콘솔 로그 -->
+        <div class="p-3.5 space-y-3.5 overflow-y-auto flex-1">
+
+          <!-- A. 5대 에이전트 단계별 실시간 진행 카드 -->
+          <div class="space-y-2" id="agentStepsMonitorList">
+          <div class="p-2.5 rounded-xl border border-slate-800 bg-slate-900/70 transition-all space-y-1.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-xs sm:text-sm text-slate-100">1. 트렌드·후킹 분석 에이전트</span>
-              <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[11px] font-bold">대기중</span>
+              <span class="font-bold text-xs text-slate-100">1. 트렌드·후킹 분석 에이전트</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px] font-bold">대기중</span>
             </div>
-            <p class="text-[11px] text-slate-400 leading-snug">인기 영상 패턴 벤치마킹 및 0~15초 후킹 도출</p>
-            <div class="flex items-center justify-between gap-2 pt-0.5">
+            <p class="text-[11px] text-slate-400 leading-tight">키워드 분석, 사내/외부 구분 및 0~15초 후킹 도출</p>
+            <div class="flex items-center justify-between gap-2">
               <div class="flex-1 h-1.5 bg-slate-800 rounded-full overflow-hidden">
                 <div class="h-full bg-slate-700 transition-all duration-300" style="width: 0%"></div>
               </div>
@@ -1268,13 +1304,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             </div>
           </div>
         
-          <div class="p-3 rounded-xl border border-slate-800 bg-slate-900/60 transition-all space-y-2">
+          <div class="p-2.5 rounded-xl border border-slate-800 bg-slate-900/70 transition-all space-y-1.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-xs sm:text-sm text-slate-100">2. 기획·자료수집 에이전트</span>
-              <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[11px] font-bold">대기중</span>
+              <span class="font-bold text-xs text-slate-100">2. 기획·자료수집 에이전트</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px] font-bold">대기중</span>
             </div>
-            <p class="text-[11px] text-slate-400 leading-snug">사내/외부 구분 및 5단계 초보자 맞춤 커리큘럼 구성</p>
-            <div class="flex items-center justify-between gap-2 pt-0.5">
+            <p class="text-[11px] text-slate-400 leading-tight">5단계 구조화 대본, 화면 요약 및 SRT 타임코드 구성</p>
+            <div class="flex items-center justify-between gap-2">
               <div class="flex-1 h-1.5 bg-slate-800 rounded-full overflow-hidden">
                 <div class="h-full bg-slate-700 transition-all duration-300" style="width: 0%"></div>
               </div>
@@ -1282,13 +1318,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             </div>
           </div>
         
-          <div class="p-3 rounded-xl border border-slate-800 bg-slate-900/60 transition-all space-y-2">
+          <div class="p-2.5 rounded-xl border border-slate-800 bg-slate-900/70 transition-all space-y-1.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-xs sm:text-sm text-slate-100">3. 대본·SRT자막·SEO 에이전트</span>
-              <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[11px] font-bold">대기중</span>
+              <span class="font-bold text-xs text-slate-100">3. 대본·SRT자막·SEO 에이전트</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px] font-bold">대기중</span>
             </div>
-            <p class="text-[11px] text-slate-400 leading-snug">장면별 나레이션, SRT 타임코드, 유튜브 SEO 생성</p>
-            <div class="flex items-center justify-between gap-2 pt-0.5">
+            <p class="text-[11px] text-slate-400 leading-tight">장면별 편집 대본, .srt 자막, 유튜브 SEO 메타데이터 생성</p>
+            <div class="flex items-center justify-between gap-2">
               <div class="flex-1 h-1.5 bg-slate-800 rounded-full overflow-hidden">
                 <div class="h-full bg-slate-700 transition-all duration-300" style="width: 0%"></div>
               </div>
@@ -1296,13 +1332,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             </div>
           </div>
         
-          <div class="p-3 rounded-xl border border-slate-800 bg-slate-900/60 transition-all space-y-2">
+          <div class="p-2.5 rounded-xl border border-slate-800 bg-slate-900/70 transition-all space-y-1.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-xs sm:text-sm text-slate-100">4. 영상·음성·썸네일 합성 에이전트</span>
-              <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[11px] font-bold">대기중</span>
+              <span class="font-bold text-xs text-slate-100">4. FHD 영상·음성·썸네일 합성 에이전트</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px] font-bold">대기중</span>
             </div>
-            <p class="text-[11px] text-slate-400 leading-snug">Canvas 슬라이드·한국어 TTS·1280×720 썸네일 렌더링</p>
-            <div class="flex items-center justify-between gap-2 pt-0.5">
+            <p class="text-[11px] text-slate-400 leading-tight">1920×1080 썸네일 &amp; Google TTS 성우 오디오 믹싱 영상</p>
+            <div class="flex items-center justify-between gap-2">
               <div class="flex-1 h-1.5 bg-slate-800 rounded-full overflow-hidden">
                 <div class="h-full bg-slate-700 transition-all duration-300" style="width: 0%"></div>
               </div>
@@ -1310,13 +1346,13 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             </div>
           </div>
         
-          <div class="p-3 rounded-xl border border-slate-800 bg-slate-900/60 transition-all space-y-2">
+          <div class="p-2.5 rounded-xl border border-slate-800 bg-slate-900/70 transition-all space-y-1.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-xs sm:text-sm text-slate-100">5. 승인 및 InsysTube 업로드 에이전트</span>
-              <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[11px] font-bold">대기중</span>
+              <span class="font-bold text-xs text-slate-100">5. 승인 및 InsysTube 업로드 에이전트</span>
+              <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px] font-bold">대기중</span>
             </div>
-            <p class="text-[11px] text-slate-400 leading-snug">최종 승인 검증 및 웹훅·관리대장 자동 전송</p>
-            <div class="flex items-center justify-between gap-2 pt-0.5">
+            <p class="text-[11px] text-slate-400 leading-tight">최종 승인 검증, 웹훅 전송 및 업로드 메타데이터 복사</p>
+            <div class="flex items-center justify-between gap-2">
               <div class="flex-1 h-1.5 bg-slate-800 rounded-full overflow-hidden">
                 <div class="h-full bg-slate-700 transition-all duration-300" style="width: 0%"></div>
               </div>
@@ -1325,22 +1361,70 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           </div>
         </div>
 
-        <!-- 실시간 에이전트 실행 콘솔 로그 -->
-        <div class="border-t border-slate-800 bg-black/70 p-3.5">
-          <div class="flex items-center justify-between mb-1.5">
-            <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">실시간 에이전트 실행 로그</span>
-            <span id="elapsedTimeDisplay" class="text-[11px] font-mono text-blue-400">경과: 0.0초</span>
+          <!-- B. 최신 생성 결과물 요약 & 즉시 다운로드 허브 (우측 패널 내부 고정) -->
+          <div class="p-3.5 rounded-xl bg-gradient-to-br from-slate-900 to-indigo-950/60 border border-indigo-500/40 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-black text-indigo-300 flex items-center gap-1.5">
+                <span>📦 최신 생성 결과물 요약 &amp; 즉시 다운로드</span>
+              </span>
+              <span id="rightResultStatusBadge" class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 text-[10px] font-bold">기본 샘플 로드됨</span>
+            </div>
+
+            <div class="p-2.5 rounded-lg bg-black/50 border border-slate-800 space-y-1 text-xs">
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-400 shrink-0">유튜브 제목:</span>
+                <span id="rightSummaryTitle" class="text-white font-bold truncate">비밀번호·메모 아직도 수첩에 적으세요? 구글 킵(Google Keep) 3분 세팅 실전 가이드</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-400 shrink-0">화질 / 성우:</span>
+                <span id="rightSummarySpec" class="text-emerald-400 font-bold truncate">FHD 1920×1080 · Neural2-A</span>
+              </div>
+              <div class="flex justify-between gap-2">
+                <span class="text-slate-400 shrink-0">공개 설정:</span>
+                <span id="rightSummaryVis" class="text-amber-300 font-bold">일부 공개 (Unlisted) - 사내 교육</span>
+              </div>
+            </div>
+
+            <!-- 우측 원클릭 즉시 다운로드 버튼 그리드 -->
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="recordAndExportFhdVideoFile()" class="px-2.5 py-2 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-xs flex items-center justify-center gap-1 transition">
+                <span>🎬 FHD 동영상 추출</span>
+              </button>
+              <button onclick="downloadThumbnailPng()" class="px-2.5 py-2 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-xs flex items-center justify-center gap-1 transition">
+                <span>🖼 FHD 썸네일 저장</span>
+              </button>
+              <button onclick="downloadSrtFile()" class="px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs border border-slate-700 flex items-center justify-center gap-1 transition">
+                <span>📄 .SRT 자막 저장</span>
+              </button>
+              <button onclick="copyText(document.getElementById('seoDescInput').value, '유튜브 설명란이 복사되었습니다.')" class="px-2.5 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs border border-slate-700 flex items-center justify-center gap-1 transition">
+                <span>📋 제목·설명 복사</span>
+              </button>
+            </div>
+
+            <!-- 생성된 동영상 직통 링크 (추출 완료 시 활성화) -->
+            <a id="rightPanelVideoDlBtn" class="hidden w-full py-2 px-3 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-black text-xs text-center block shadow">
+              ⬇ 방금 합성된 FHD 동영상 파일(.webm) 다시 받기
+            </a>
           </div>
-          <div id="agentConsoleLogs" class="h-36 overflow-y-auto space-y-1.5 text-xs font-mono text-slate-300 pr-1">
-            <div class="text-slate-500">[시스템 준비] 키워드를 입력하고 '에이전트 전체 자동 실행'을 눌러주세요.</div>
+
+          <!-- C. 실시간 에이전트 실행 콘솔 로그 -->
+          <div class="rounded-xl border border-slate-800 bg-black/80 p-3">
+            <div class="flex items-center justify-between mb-1.5">
+              <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">실시간 에이전트 실행 로그</span>
+              <span id="elapsedTimeDisplay" class="text-[11px] font-mono text-blue-400">경과: 0.0초</span>
+            </div>
+            <div id="agentConsoleLogs" class="h-32 overflow-y-auto space-y-1 text-[11px] font-mono text-slate-300 pr-1">
+              <div class="text-slate-500">[시스템 준비] 키워드를 입력하고 '에이전트 전체 자동 실행'을 눌러주세요.</div>
+            </div>
           </div>
+
         </div>
       </div>
     </aside>
 
   </div>
 
-  <!-- ==================== API 키 & 웹훅 설정 모달 ==================== -->
+  <!-- ==================== API 키 & 외부 자동화 웹훅 설정 모달 ==================== -->
   <div id="settingsModal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden">
       <div class="p-5 bg-slate-900 text-white flex items-center justify-between">
@@ -1349,16 +1433,16 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       </div>
       <div class="p-5 space-y-4">
         <div class="p-3 rounded-xl bg-blue-50 border border-blue-200 text-xs text-blue-900 leading-relaxed">
-          입력하신 키와 URL은 오직 현재 브라우저의 <strong>localStorage</strong>에만 안전하게 저장되며, <code>index.html</code> 소스 코드에는 절대 포함되지 않습니다.
+          입력하신 API 키와 URL은 오직 현재 브라우저의 <strong>localStorage</strong>에만 안전하게 저장되며, <code>index.html</code> 소스 코드에는 절대 포함되지 않습니다.
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Google Gemini API Key (선택 - 입력 시 실시간 AI 생성)</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Google Gemini / Cloud API Key (필수 권장 - AI 기획 &amp; Neural2 성우 겸용)</label>
           <input id="geminiApiKeyInput" type="password" placeholder="AIzaSy..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono">
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Make.com 커스텀 웹훅 URL (InsysTube 자동 업로드용)</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1">Make.com 커스텀 웹훅 URL (선택 - InsysTube 자동 업로드용)</label>
           <input id="makeWebhookInput" type="url" placeholder="https://hook.eu2.make.com/..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono">
         </div>
 
@@ -1375,7 +1459,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     </div>
   </div>
 
-  <!-- 토스트 메시지 -->
+  <!-- 토스트 알림 메시지 -->
   <div id="toastBox" class="fixed bottom-5 left-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
     <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-2xl border border-slate-700 text-sm font-bold flex items-center gap-2">
       <span class="text-emerald-400">✔</span>
@@ -1386,11 +1470,11 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
   <script>
     // ==================== 1. 전역 상태 & 5대 에이전트 모니터 정의 ====================
     const AGENT_DEFINITIONS = [
-      { id: 1, name: '1. 트렌드·후킹 분석 에이전트', desc: '인기 영상 패턴 벤치마킹 및 0~15초 후킹 도출' },
-      { id: 2, name: '2. 기획·자료수집 에이전트', desc: '사내/외부 구분 및 5단계 초보자 맞춤 커리큘럼 구성' },
-      { id: 3, name: '3. 대본·SRT자막·SEO 에이전트', desc: '장면별 나레이션, SRT 타임코드, 유튜브 SEO 생성' },
-      { id: 4, name: '4. 영상·음성·썸네일 합성 에이전트', desc: 'Canvas 슬라이드·한국어 TTS·1280×720 썸네일 렌더링' },
-      { id: 5, name: '5. 승인 및 InsysTube 업로드 에이전트', desc: '최종 승인 검증 및 웹훅·관리대장 자동 전송' }
+      { id: 1, name: '1. 트렌드·후킹 분석 에이전트', desc: '키워드 분석, 사내/외부 구분 및 0~15초 후킹 도출' },
+      { id: 2, name: '2. 기획·자료수집 에이전트', desc: '5단계 구조화 대본, 화면 요약 및 SRT 타임코드 구성' },
+      { id: 3, name: '3. 대본·SRT자막·SEO 에이전트', desc: '장면별 편집 대본, .srt 자막, 유튜브 SEO 메타데이터 생성' },
+      { id: 4, name: '4. FHD 영상·음성·썸네일 합성 에이전트', desc: '1920×1080 썸네일 & Google TTS 성우 오디오 믹싱 영상' },
+      { id: 5, name: '5. 승인 및 InsysTube 업로드 에이전트', desc: '최종 승인 검증, 웹훅 전송 및 업로드 메타데이터 복사' }
     ];
 
     let agentMonitorState = AGENT_DEFINITIONS.map(a => ({
@@ -1404,10 +1488,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       keyword: '구글 킵(Google Keep) 비밀번호·업무메모 3분 정리법',
       category: '구글·IT기초교육',
       visibility: 'unlisted',
-      aspectRatio: '16:9',
+      aspectRatio: 'FHD-16:9',
       hook: '0~12초: "로그인할 때마다 비밀번호 찾기 누르시죠? 딱 3분만 따라 하시면 PC와 스마트폰에서 1초 만에 꺼내 씁니다."',
-      retention: '단계별 빨간 강조 박스 + "여기까지만 해도 절반 성공입니다" 중간 성취감 포인트 배치',
-      cta: '다음 편 예고("크롬 즐겨찾기 자동 동기화") 연결 및 InsysTube 구독·알림 유도',
+      retention: '단계별 핵심 체크리스트 강조 + "여기까지만 해도 절반 성공입니다" 중간 성취감 포인트 배치',
+      cta: '후속 시리즈("크롬 즐겨찾기 자동 동기화") 연결 및 InsysTube 채널 구독·알림 유도',
       scenes: [
         {
           id: 1,
@@ -1462,6 +1546,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
     let currentSceneIdx = 0;
     let isRecordingOrPlaying = false;
+    let currentAudioObj = null;
     let elapsedTimerInterval = null;
     let pipelineStartTime = 0;
 
@@ -1470,7 +1555,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       updateApiIndicator();
       renderAgentMonitorPanel();
       syncProjectToUI();
-      drawVideoCanvasFrame(0, 1);
+      handleAspectRatioChange();
       renderThumbnailCanvas();
     });
 
@@ -1478,7 +1563,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       const box = document.getElementById('toastBox');
       document.getElementById('toastText').textContent = msg;
       box.classList.remove('translate-y-20', 'opacity-0');
-      setTimeout(() => box.classList.add('translate-y-20', 'opacity-0'), 3200);
+      setTimeout(() => box.classList.add('translate-y-20', 'opacity-0'), 3400);
     }
 
     function copyText(text, successMsg) {
@@ -1497,9 +1582,18 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       document.body.removeChild(ta);
     }
 
-    // ==================== 3. index.html 즉시 파일 저장 (원클릭 다운로드) ====================
+    // ==================== 3. index.html 즉시 파일 저장 (보안 클린 직렬화) ====================
     function downloadSelfAsIndexHtml() {
-      const fullHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+      // 현재 DOM을 복제해 민감 입력칸이나 런타임 임시 로그 없이 깨끗한 index.html 생성
+      const cloneDoc = document.documentElement.cloneNode(true);
+      const keyInput = cloneDoc.querySelector('#geminiApiKeyInput');
+      const hookInput = cloneDoc.querySelector('#makeWebhookInput');
+      const sheetInput = cloneDoc.querySelector('#googleSheetInput');
+      if (keyInput) keyInput.value = '';
+      if (hookInput) hookInput.value = '';
+      if (sheetInput) sheetInput.value = '';
+
+      const fullHtml = '<!DOCTYPE html>\n' + cloneDoc.outerHTML;
       const blob = new Blob([fullHtml], { type: 'text/html;charset=utf-8' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
@@ -1509,40 +1603,41 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      addAgentLog('파일 저장', '현재 자율 에이전트 웹앱이 index.html 파일로 PC에 저장되었습니다.', 'success');
-      showToast('index.html 파일이 즉시 다운로드되었습니다!');
+
+      addAgentLog('파일 저장', 'API 키가 제외된 깨끗한 index.html 파일이 즉시 저장되었습니다.', 'success');
+      showToast('index.html 파일이 PC에 즉시 다운로드되었습니다!');
     }
 
-    // ==================== 4. 우측 실시간 에이전트 진행 모니터 로직 ====================
+    // ==================== 4. 우측 실시간 진행 & 결과 모니터 업데이트 ====================
     function renderAgentMonitorPanel() {
       const container = document.getElementById('agentStepsMonitorList');
       container.innerHTML = agentMonitorState.map(agent => {
-        let badgeHtml = '<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[11px] font-bold">대기중</span>';
-        let borderClass = 'border-slate-800 bg-slate-900/60';
+        let badgeHtml = '<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-400 text-[10px] font-bold">대기중</span>';
+        let borderClass = 'border-slate-800 bg-slate-900/70';
         let barColor = 'bg-slate-700';
 
         if (agent.status === 'running') {
-          badgeHtml = '<span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-400/40 text-[11px] font-extrabold animate-pulse">실행중...</span>';
+          badgeHtml = '<span class="px-2 py-0.5 rounded bg-blue-500/20 text-blue-300 border border-blue-400/40 text-[10px] font-extrabold animate-pulse">실행중...</span>';
           borderClass = 'border-blue-500/70 bg-blue-950/30';
           barColor = 'bg-blue-500';
         } else if (agent.status === 'done') {
-          badgeHtml = '<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-[11px] font-extrabold">완료 ✔</span>';
+          badgeHtml = '<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 text-[10px] font-extrabold">완료 ✔</span>';
           borderClass = 'border-emerald-700/60 bg-emerald-950/20';
           barColor = 'bg-emerald-400';
         } else if (agent.status === 'error') {
-          badgeHtml = '<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[11px] font-extrabold">확인필요</span>';
+          badgeHtml = '<span class="px-2 py-0.5 rounded bg-rose-500/20 text-rose-300 text-[10px] font-extrabold">확인필요</span>';
           borderClass = 'border-rose-600/60 bg-rose-950/20';
           barColor = 'bg-rose-500';
         }
 
         return `
-          <div class="p-3 rounded-xl border ${borderClass} transition-all space-y-2">
+          <div class="p-2.5 rounded-xl border ${borderClass} transition-all space-y-1.5">
             <div class="flex items-center justify-between gap-2">
-              <span class="font-bold text-xs sm:text-sm text-slate-100">${agent.name}</span>
+              <span class="font-bold text-xs text-slate-100">${agent.name}</span>
               ${badgeHtml}
             </div>
-            <p class="text-[11px] text-slate-400 leading-snug">${agent.desc}</p>
-            <div class="flex items-center justify-between gap-2 pt-0.5">
+            <p class="text-[11px] text-slate-400 leading-tight">${agent.desc}</p>
+            <div class="flex items-center justify-between gap-2">
               <div class="flex-1 h-1.5 bg-slate-800 rounded-full overflow-hidden">
                 <div class="h-full ${barColor} transition-all duration-300" style="width: ${agent.progress}%"></div>
               </div>
@@ -1552,7 +1647,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         `;
       }).join('');
 
-      // 전체 진행률 계산
       const avg = Math.round(agentMonitorState.reduce((sum, a) => sum + a.progress, 0) / agentMonitorState.length);
       document.getElementById('overallPercentText').textContent = avg + '%';
       document.getElementById('overallProgressBar').style.width = avg + '%';
@@ -1565,6 +1659,23 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       target.progress = progress;
       target.timestamp = new Date().toLocaleTimeString('ko-KR', { hour12: false });
       renderAgentMonitorPanel();
+    }
+
+    function updateRightDeliverableSummary(badgeText) {
+      const voiceName = document.getElementById('googleVoiceSelect')?.value || 'ko-KR-Neural2-A';
+      const visText = document.getElementById('visibilitySelect')?.selectedOptions?.[0]?.text || '일부 공개 (Unlisted)';
+      const resLabel = currentProject.aspectRatio === 'FHD-9:16'
+        ? 'FHD 1080×1920'
+        : (currentProject.aspectRatio === 'HD-16:9' ? 'HD 1280×720' : 'FHD 1920×1080');
+
+      document.getElementById('rightSummaryTitle').textContent = currentProject.seoTitle;
+      document.getElementById('rightSummarySpec').textContent = `${resLabel} · ${voiceName.replace('ko-KR-', '')}`;
+      document.getElementById('rightSummaryVis').textContent = visText;
+      if (badgeText) {
+        const badge = document.getElementById('rightResultStatusBadge');
+        badge.textContent = badgeText;
+        badge.className = 'px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 text-[10px] font-extrabold';
+      }
     }
 
     function addAgentLog(tag, message, level = 'info') {
@@ -1595,11 +1706,117 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       if (elapsedTimerInterval) clearInterval(elapsedTimerInterval);
     }
 
-    // ==================== 5. 프리셋 & 자율 에이전트 파이프라인 실행 ====================
+    // ==================== 5. Google Cloud Text-to-Speech (Neural2 / WaveNet) 엔진 ====================
+    async function synthesizeGoogleCloudTtsBase64(text) {
+      const apiKey = (localStorage.getItem('insystube_gemini_key') || '').trim();
+      const voiceName = document.getElementById('googleVoiceSelect')?.value || 'ko-KR-Neural2-A';
+      const speakingRate = parseFloat(document.getElementById('speakingRateSlider')?.value || '1.0');
+
+      if (!apiKey || voiceName === 'browser-ko-KR') {
+        return null;
+      }
+
+      try {
+        const res = await fetch(`https://texttospeech.googleapis.com/v1/text:synthesize?key=${encodeURIComponent(apiKey)}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            input: { text },
+            voice: {
+              languageCode: 'ko-KR',
+              name: voiceName
+            },
+            audioConfig: {
+              audioEncoding: 'MP3',
+              speakingRate
+            }
+          })
+        });
+
+        if (!res.ok) {
+          document.getElementById('ttsApiGuideBanner')?.classList.remove('hidden');
+          return null;
+        }
+
+        const data = await res.json();
+        if (data && data.audioContent) {
+          document.getElementById('ttsApiGuideBanner')?.classList.add('hidden');
+          return data.audioContent;
+        }
+      } catch {
+        document.getElementById('ttsApiGuideBanner')?.classList.remove('hidden');
+      }
+      return null;
+    }
+
+    function playBrowserFallbackSpeech(text, onDone) {
+      if (!('speechSynthesis' in window)) {
+        if (onDone) setTimeout(onDone, 2500);
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'ko-KR';
+      utter.rate = parseFloat(document.getElementById('speakingRateSlider')?.value || '1.0');
+      if (onDone) {
+        utter.onend = onDone;
+        utter.onerror = onDone;
+      }
+      window.speechSynthesis.speak(utter);
+    }
+
+    async function speakWithSelectedVoice(text, onDone) {
+      stopAllMedia();
+      const base64Mp3 = await synthesizeGoogleCloudTtsBase64(text);
+      if (base64Mp3) {
+        const audio = new Audio('data:audio/mp3;base64,' + base64Mp3);
+        currentAudioObj = audio;
+        audio.onended = () => {
+          currentAudioObj = null;
+          if (onDone) onDone();
+        };
+        audio.onerror = () => {
+          currentAudioObj = null;
+          playBrowserFallbackSpeech(text, onDone);
+        };
+        await audio.play();
+      } else {
+        playBrowserFallbackSpeech(text, onDone);
+      }
+    }
+
+    async function testSelectedGoogleVoice() {
+      const btn = document.getElementById('testVoiceBtn');
+      const voiceName = document.getElementById('googleVoiceSelect').value;
+      btn.disabled = true;
+      btn.innerHTML = '<span>⏳ 성우 음성 생성 중...</span>';
+
+      const sampleText = '안녕하세요, InsysTube 공식 안내 성우입니다. FHD 고화질 교육 영상을 지금 바로 제작해 드리겠습니다.';
+      addAgentLog('성우 테스트', `${voiceName} 음성 합성 요청 중...`, 'agent');
+
+      await speakWithSelectedVoice(sampleText, () => {
+        btn.disabled = false;
+        btn.innerHTML = '<span>🔊 선택한 성우 미리듣기</span>';
+      });
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.innerHTML = '<span>🔊 선택한 성우 미리듣기</span>';
+      }, 6500);
+    }
+
+    function speakSingleScene(idx) {
+      selectCanvasScene(idx);
+      const voiceName = document.getElementById('googleVoiceSelect').value;
+      showToast(`장면 ${idx + 1} 성우(${voiceName}) 음성을 재생합니다.`);
+      speakWithSelectedVoice(currentProject.scenes[idx].narration);
+    }
+
+    // ==================== 6. 5대 자율 에이전트 파이프라인 일괄 실행 ====================
     function applyPresetKeyword(kw, cat, vis) {
       document.getElementById('keywordInput').value = kw;
       document.getElementById('categorySelect').value = cat;
       document.getElementById('visibilitySelect').value = vis;
+      updateRightDeliverableSummary('주제 변경됨');
       showToast(`추천 주제 '${kw}'가 입력되었습니다.`);
     }
 
@@ -1608,7 +1825,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     async function runFullAutonomousPipeline() {
       const kw = document.getElementById('keywordInput').value.trim();
       if (!kw) {
-        showToast('먼저 제작할 주제 키워드를 입력해주세요.');
+        showToast('먼저 제작할 영상 주제 키워드를 입력해주세요.');
         document.getElementById('keywordInput').focus();
         return;
       }
@@ -1622,40 +1839,39 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       btn.disabled = true;
       btn.classList.add('opacity-70', 'cursor-not-allowed');
 
-      // 초기화
       agentMonitorState.forEach(a => { a.status = 'waiting'; a.progress = 0; a.timestamp = '-'; });
       renderAgentMonitorPanel();
       document.getElementById('agentConsoleLogs').innerHTML = '';
       startElapsedTimer();
 
-      addAgentLog('파이프라인 시작', `주제: "${kw}" (${category} / ${visibility === 'public' ? '외부공개' : '일부공개'})`, 'agent');
+      addAgentLog('파이프라인 시작', `주제: "${kw}" (${aspectRatio})`, 'agent');
 
       try {
         // ---------- [에이전트 1] 트렌드·후킹 분석 ----------
-        updateAgentStep(1, 'running', 35);
-        addAgentLog('에이전트 1', '유튜브 인기 상승 영상의 0~15초 후킹 구조 및 시청 지속 패턴 분석 중...', 'agent');
-        await sleep(450);
+        updateAgentStep(1, 'running', 40);
+        addAgentLog('에이전트 1', '인기 영상 벤치마킹 및 0~15초 후킹 전략 분석 중...', 'agent');
+        await sleep(400);
 
         let aiGeneratedData = null;
         if (apiKey) {
-          addAgentLog('Gemini API', '실시간 Gemini 2.5 Flash 에이전트 호출 중...', 'warn');
+          addAgentLog('Gemini API', 'Gemini 2.5 Flash 실시간 기획·대본 생성 호출...', 'warn');
           aiGeneratedData = await callGeminiAutonomousAgent(apiKey, kw, category, visibility);
         }
 
         updateAgentStep(1, 'done', 100);
-        addAgentLog('에이전트 1', '후킹 문구·이탈 방지 장치·구독 유도 전략 도출 완료', 'success');
+        addAgentLog('에이전트 1', '후킹 문구 및 시청 지속 장치 도출 완료', 'success');
 
         // ---------- [에이전트 2] 기획·자료수집 ----------
-        updateAgentStep(2, 'running', 45);
-        addAgentLog('에이전트 2', '초보자 따라 하기 5단계 커리큘럼 및 핵심 실무 팩트 수집 중...', 'agent');
-        await sleep(400);
+        updateAgentStep(2, 'running', 50);
+        addAgentLog('에이전트 2', '5단계 구조화 대본 및 SRT 타임코드 설계 중...', 'agent');
+        await sleep(350);
         updateAgentStep(2, 'done', 100);
-        addAgentLog('에이전트 2', '5단계 교육 기획안 구성 완료', 'success');
+        addAgentLog('에이전트 2', '5장면 커리큘럼 기획 완료', 'success');
 
         // ---------- [에이전트 3] 대본·SRT자막·SEO ----------
-        updateAgentStep(3, 'running', 50);
-        addAgentLog('에이전트 3', '장면별 한국어 나레이션 대본, SRT 자막, SEO 제목·설명 생성 중...', 'agent');
-        await sleep(450);
+        updateAgentStep(3, 'running', 55);
+        addAgentLog('에이전트 3', '장면별 대본, SRT 자막, 유튜브 SEO 제목·설명 동기화 중...', 'agent');
+        await sleep(400);
 
         if (aiGeneratedData) {
           currentProject = {
@@ -1672,24 +1888,25 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
         syncProjectToUI();
         updateAgentStep(3, 'done', 100);
-        addAgentLog('에이전트 3', '5개 장면 대본 및 SRT 자막 코드 동기화 완료', 'success');
+        addAgentLog('에이전트 3', '대본·SRT 자막·SEO 메타데이터 생성 완료', 'success');
 
-        // ---------- [에이전트 4] 영상·음성·썸네일 합성 ----------
-        updateAgentStep(4, 'running', 60);
-        addAgentLog('에이전트 4', '고해상도 Canvas 슬라이드 렌더링 및 1280×720 첫화면 썸네일 생성 중...', 'agent');
-        await sleep(450);
+        // ---------- [에이전트 4] FHD 영상·음성·썸네일 합성 ----------
+        updateAgentStep(4, 'running', 65);
+        addAgentLog('에이전트 4', 'FHD(1920×1080) 슬라이드 캔버스 및 고클릭률 썸네일 렌더링 중...', 'agent');
+        await sleep(400);
         handleAspectRatioChange();
         drawVideoCanvasFrame(0, 1);
         renderThumbnailCanvas();
         updateAgentStep(4, 'done', 100);
-        addAgentLog('에이전트 4', '영상 슬라이드·한국어 TTS·썸네일 디자인 준비 완료', 'success');
+        addAgentLog('에이전트 4', 'FHD 영상 스튜디오 및 1920×1080 썸네일 렌더링 완료', 'success');
 
-        // ---------- [에이전트 5] 승인 대기 상태 전환 ----------
+        // ---------- [에이전트 5] 승인 대기 ----------
         updateAgentStep(5, 'running', 50);
-        addAgentLog('에이전트 5', '모든 결과물 생성 완료! 우측/하단 최종 승인 버튼을 누르면 InsysTube로 전송됩니다.', 'warn');
-        showToast('자율 에이전트 1~4단계가 모두 완료되었습니다! 결과를 확인 후 최종 승인하세요.');
+        updateRightDeliverableSummary('생성 완료 · 승인 대기');
+        addAgentLog('에이전트 5', '모든 결과물 준비 완료! 우측 결과 박스에서 즉시 다운로드하거나 최종 승인하세요.', 'warn');
+        showToast('자율 에이전트 1~4단계 완료! 우측 패널에서 결과물을 즉시 다운로드할 수 있습니다.');
       } catch (err) {
-        addAgentLog('오류 발생', err.message || '실행 중 문제가 발생했습니다.', 'warn');
+        addAgentLog('오류', err.message || '실행 중 오류가 발생했습니다.', 'warn');
       } finally {
         stopElapsedTimer();
         btn.disabled = false;
@@ -1701,9 +1918,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       const prompt = `당신은 (주)인시스 공식 유튜브 채널 'InsysTube'의 자율 영상 제작 에이전트입니다.
 주제 키워드: "${keyword}"
 카테고리: "${category}"
-공개 범위: "${visibility === 'public' ? '외부 공개용' : '사내 교육용(일부 공개)'}"
+공개 범위: "${visibility === 'public' ? '전체 공개용' : '사내 교육용'}"
 
-초보자도 쉽게 따라 할 수 있는 유튜브 영상 기획안, 5장면 대본, 썸네일 문구, SEO 메타데이터를 반드시 아래 순수 JSON 형식으로만 반환하세요. 마크다운 코드블록 없이 JSON만 출력하세요.
+초보자도 쉽게 따라 할 수 있는 유튜브 영상 기획안, 5장면 대본, 썸네일 문구, SEO 메타데이터를 반드시 순수 JSON 형식으로만 반환하세요. 마크다운 코드블록 없이 JSON만 출력하세요.
 {
   "hook": "0~15초 도입부 후킹 멘트",
   "retention": "중반 시청 지속 장치 설명",
@@ -1815,13 +2032,12 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       };
     }
 
-    // ==================== 6. UI 동기화 & 대본·SRT 편집 ====================
+    // ==================== 7. UI 동기화 & 대본·SRT 편집 ====================
     function syncProjectToUI() {
       document.getElementById('outHookText').textContent = currentProject.hook;
       document.getElementById('outRetentionText').textContent = currentProject.retention;
       document.getElementById('outCtaText').textContent = currentProject.cta;
 
-      // 5장면 에디터 렌더링
       const listEl = document.getElementById('scenesEditorList');
       listEl.innerHTML = currentProject.scenes.map((sc, idx) => `
         <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
@@ -1831,7 +2047,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
               <span class="text-xs font-mono text-slate-500">${sc.timeRange}</span>
             </div>
             <button onclick="speakSingleScene(${idx})" class="text-xs font-bold text-rose-600 hover:bg-rose-100 px-2.5 py-1 rounded-lg transition">
-              🔊 장면 음성 듣기
+              🔊 성우 듣기
             </button>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -1845,7 +2061,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         </div>
       `).join('');
 
-      // 장면 선택 버튼 렌더링
       const btnGrid = document.getElementById('sceneSelectorButtons');
       btnGrid.innerHTML = currentProject.scenes.map((sc, idx) => `
         <button onclick="selectCanvasScene(${idx})" class="p-2 rounded-xl border text-left transition ${
@@ -1856,14 +2071,12 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         </button>
       `).join('');
 
-      // 썸네일 입력창 동기화
       document.getElementById('thumbBadgeInput').value = currentProject.thumbBadge;
       document.getElementById('thumbLine1Input').value = currentProject.thumbLine1;
       document.getElementById('thumbLine2Input').value = currentProject.thumbLine2;
       document.getElementById('thumbSubInput').value = currentProject.thumbSub;
       document.getElementById('thumbPaletteSelect').value = currentProject.thumbPalette;
 
-      // SEO 메타데이터 동기화
       document.getElementById('seoTitleInput').value = currentProject.seoTitle;
       document.getElementById('seoTagsInput').value = currentProject.seoTags;
       const chapters = currentProject.scenes.map(s => `${s.timeRange.slice(3, 8)} ${s.heading}`).join('\n');
@@ -1872,6 +2085,8 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         `⏱ 영상 챕터\n${chapters}\n\n` +
         `#인시스 #InsysTube #${currentProject.category.replace(/·/g, ' #')}`;
       document.getElementById('seoDescInput').value = desc;
+
+      updateRightDeliverableSummary();
     }
 
     function updateSceneProp(idx, key, val) {
@@ -1894,21 +2109,40 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       showToast('SRT 자막 파일이 다운로드되었습니다.');
     }
 
-    // ==================== 7. Canvas 영상 렌더링 & 실제 동영상(.webm) 자동 추출 엔진 ====================
+    // ==================== 8. FHD(1920×1080) Canvas 렌더링 & 오디오 믹싱 동영상(.webm) 추출 ====================
     function handleAspectRatioChange() {
       const ratio = document.getElementById('aspectRatioSelect').value;
       currentProject.aspectRatio = ratio;
       const canvas = document.getElementById('videoRenderCanvas');
-      if (ratio === '16:9') {
+      const thumbCanvas = document.getElementById('thumbnailCanvas');
+      const resLabel = document.getElementById('currentResolutionLabel');
+
+      if (ratio === 'FHD-9:16') {
+        canvas.width = 1080;
+        canvas.height = 1920;
+        canvas.className = 'w-[260px] sm:w-[300px] h-auto rounded-2xl shadow-2xl border border-slate-800 bg-slate-900';
+        thumbCanvas.width = 1080;
+        thumbCanvas.height = 1920;
+        resLabel.textContent = 'FHD 1080×1920 세로 쇼츠 (8 Mbps 고비트레이트)';
+      } else if (ratio === 'HD-16:9') {
         canvas.width = 1280;
         canvas.height = 720;
         canvas.className = 'w-full max-w-3xl h-auto rounded-xl shadow-2xl border border-slate-800 bg-slate-900';
+        thumbCanvas.width = 1280;
+        thumbCanvas.height = 720;
+        resLabel.textContent = 'HD 1280×720 표준 가로형 (5 Mbps)';
       } else {
-        canvas.width = 720;
-        canvas.height = 1280;
-        canvas.className = 'w-[280px] sm:w-[320px] h-auto rounded-2xl shadow-2xl border border-slate-800 bg-slate-900';
+        canvas.width = 1920;
+        canvas.height = 1080;
+        canvas.className = 'w-full max-w-3xl h-auto rounded-xl shadow-2xl border border-slate-800 bg-slate-900';
+        thumbCanvas.width = 1920;
+        thumbCanvas.height = 1080;
+        resLabel.textContent = 'FHD 1920×1080 고화질 가로형 (8 Mbps 고비트레이트)';
       }
+
       drawVideoCanvasFrame(currentSceneIdx, 1);
+      renderThumbnailCanvas();
+      updateRightDeliverableSummary();
     }
 
     function selectCanvasScene(idx) {
@@ -1923,13 +2157,14 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       const ctx = canvas.getContext('2d');
       const W = canvas.width;
       const H = canvas.height;
+      const scale = W / 1280; // 1920일 때 1.5배 스케일링으로 선명도 유지
       const isVertical = H > W;
       const scene = currentProject.scenes[sceneIdx] || currentProject.scenes[0];
       const theme = document.getElementById('videoThemeSelect')?.value || 'modernNavy';
 
       const themes = {
-        modernNavy: { bg1: '#0f172a', bg2: '#1e3a8a', text: '#ffffff', sub: '#cbd5e1', badgeBg: '#3b82f6', badgeTxt: '#ffffff', captionBg: 'rgba(0,0,0,0.82)', captionTxt: '#facc15' },
-        cleanLight: { bg1: '#f8fafc', bg2: '#e2e8f0', text: '#0f172a', sub: '#334155', badgeBg: '#2563eb', badgeTxt: '#ffffff', captionBg: 'rgba(15,23,42,0.9)', captionTxt: '#ffffff' },
+        modernNavy: { bg1: '#0f172a', bg2: '#1e3a8a', text: '#ffffff', sub: '#cbd5e1', badgeBg: '#3b82f6', badgeTxt: '#ffffff', captionBg: 'rgba(0,0,0,0.84)', captionTxt: '#facc15' },
+        cleanLight: { bg1: '#f8fafc', bg2: '#e2e8f0', text: '#0f172a', sub: '#334155', badgeBg: '#2563eb', badgeTxt: '#ffffff', captionBg: 'rgba(15,23,42,0.92)', captionTxt: '#ffffff' },
         safetyYellow: { bg1: '#18181b', bg2: '#27272a', text: '#facc15', sub: '#f4f4f5', badgeBg: '#facc15', badgeTxt: '#000000', captionBg: 'rgba(0,0,0,0.88)', captionTxt: '#ffffff' }
       };
       const t = themes[theme] || themes.modernNavy;
@@ -1941,56 +2176,61 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, W, H);
 
-      // 상단 전체 진행 바
+      // 상단 전체 진행률 게이지
+      const barH = Math.round(12 * scale);
       const totalProgress = ((sceneIdx + progressRatio) / currentProject.scenes.length) * W;
       ctx.fillStyle = 'rgba(255,255,255,0.15)';
-      ctx.fillRect(0, 0, W, 10);
+      ctx.fillRect(0, 0, W, barH);
       ctx.fillStyle = '#10b981';
-      ctx.fillRect(0, 0, totalProgress, 10);
+      ctx.fillRect(0, 0, totalProgress, barH);
 
-      const pad = isVertical ? 48 : 72;
+      const pad = isVertical ? Math.round(64 * (W / 1080)) : Math.round(76 * scale);
 
       // 상단 배지 & 채널 워터마크
+      const badgeW = isVertical ? Math.round(420 * (W / 1080)) : Math.round(380 * scale);
+      const badgeH = Math.round(52 * scale);
+      const badgeY = Math.round(48 * scale);
+
       ctx.fillStyle = t.badgeBg;
-      roundRect(ctx, pad, 46, isVertical ? 320 : 360, 48, 12);
+      roundRect(ctx, pad, badgeY, badgeW, badgeH, Math.round(14 * scale));
       ctx.fill();
 
-      ctx.font = '800 22px "Noto Sans KR", sans-serif';
+      ctx.font = `800 ${Math.round(23 * scale)}px "Noto Sans KR", sans-serif`;
       ctx.fillStyle = t.badgeTxt;
       ctx.textBaseline = 'middle';
-      ctx.fillText(scene.tag, pad + 20, 70);
+      ctx.fillText(scene.tag, pad + Math.round(22 * scale), badgeY + badgeH / 2);
 
-      ctx.font = '800 24px Inter, "Noto Sans KR", sans-serif';
+      ctx.font = `800 ${Math.round(26 * scale)}px Inter, "Noto Sans KR", sans-serif`;
       ctx.fillStyle = t.text;
       ctx.textAlign = 'right';
-      ctx.fillText('▶ InsysTube', W - pad, 70);
+      ctx.fillText('▶ InsysTube', W - pad, badgeY + badgeH / 2);
       ctx.textAlign = 'left';
 
-      // 중앙 메인 헤드라인 (자동 줄바꿈)
-      const headFontSize = isVertical ? 52 : 62;
+      // 중앙 메인 헤드라인
+      const headFontSize = isVertical ? Math.round(66 * (W / 1080)) : Math.round(64 * scale);
       ctx.font = `900 ${headFontSize}px "Noto Sans KR", sans-serif`;
       ctx.fillStyle = t.text;
-      const headY = isVertical ? H * 0.34 : H * 0.36;
-      wrapCanvasText(ctx, scene.heading, pad, headY, W - pad * 2, headFontSize * 1.28);
+      const headY = isVertical ? H * 0.33 : H * 0.36;
+      wrapCanvasText(ctx, scene.heading, pad, headY, W - pad * 2, headFontSize * 1.3);
 
       // 보조 불릿 요약
-      const subFontSize = isVertical ? 30 : 34;
+      const subFontSize = isVertical ? Math.round(38 * (W / 1080)) : Math.round(35 * scale);
       ctx.font = `600 ${subFontSize}px "Noto Sans KR", sans-serif`;
       ctx.fillStyle = t.sub;
-      const bulletY = isVertical ? H * 0.54 : H * 0.56;
-      wrapCanvasText(ctx, '✔ ' + scene.bullet, pad, bulletY, W - pad * 2, subFontSize * 1.35);
+      const bulletY = isVertical ? H * 0.52 : H * 0.56;
+      wrapCanvasText(ctx, '✔ ' + scene.bullet, pad, bulletY, W - pad * 2, subFontSize * 1.38);
 
       // 하단 동기화 자막 박스
-      const capBoxH = isVertical ? 220 : 140;
-      const capBoxY = H - capBoxH - (isVertical ? 60 : 40);
+      const capBoxH = isVertical ? Math.round(300 * (W / 1080)) : Math.round(150 * scale);
+      const capBoxY = H - capBoxH - (isVertical ? Math.round(80 * (W / 1080)) : Math.round(42 * scale));
       ctx.fillStyle = t.captionBg;
-      roundRect(ctx, pad, capBoxY, W - pad * 2, capBoxH, 18);
+      roundRect(ctx, pad, capBoxY, W - pad * 2, capBoxH, Math.round(20 * scale));
       ctx.fill();
 
-      const capFontSize = isVertical ? 28 : 30;
+      const capFontSize = isVertical ? Math.round(34 * (W / 1080)) : Math.round(31 * scale);
       ctx.font = `700 ${capFontSize}px "Noto Sans KR", sans-serif`;
       ctx.fillStyle = t.captionTxt;
-      wrapCanvasText(ctx, scene.narration, pad + 28, capBoxY + 42, W - (pad + 28) * 2, capFontSize * 1.35);
+      wrapCanvasText(ctx, scene.narration, pad + Math.round(30 * scale), capBoxY + Math.round(46 * scale), W - (pad + Math.round(30 * scale)) * 2, capFontSize * 1.38);
     }
 
     function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
@@ -2010,52 +2250,32 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       ctx.fillText(line, x, currY);
     }
 
-    function speakKorean(text, onDone) {
-      if (!('speechSynthesis' in window)) {
-        if (onDone) setTimeout(onDone, 2800);
-        return;
-      }
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'ko-KR';
-      const voiceMode = document.getElementById('ttsVoiceSelect')?.value || 'standard';
-      utter.rate = voiceMode === 'fast' ? 1.15 : (voiceMode === 'bright' ? 1.05 : 1.0);
-      utter.pitch = voiceMode === 'bright' ? 1.12 : 1.0;
-      if (onDone) {
-        utter.onend = onDone;
-        utter.onerror = onDone;
-      }
-      window.speechSynthesis.speak(utter);
-    }
-
-    function speakSingleScene(idx) {
-      selectCanvasScene(idx);
-      speakKorean(currentProject.scenes[idx].narration);
-      showToast(`장면 ${idx + 1} 한국어 AI 음성을 재생합니다.`);
-    }
-
     async function playInteractivePreview() {
       if (isRecordingOrPlaying) return;
       isRecordingOrPlaying = true;
-      addAgentLog('미리보기', '전체 5장면 한국어 음성(TTS) 및 자막 싱크 재생 시작', 'agent');
+      addAgentLog('미리보기', '전체 5장면 FHD 슬라이드 + Google 성우 싱크 재생 시작', 'agent');
 
       for (let i = 0; i < currentProject.scenes.length; i++) {
         if (!isRecordingOrPlaying) break;
         selectCanvasScene(i);
-        await new Promise(resolve => speakKorean(currentProject.scenes[i].narration, resolve));
+        await new Promise(resolve => speakWithSelectedVoice(currentProject.scenes[i].narration, resolve));
         await sleep(250);
       }
       isRecordingOrPlaying = false;
-      addAgentLog('미리보기', '전체 장면 음성·자막 미리보기 완료', 'success');
+      addAgentLog('미리보기', '전체 장면 미리보기 완료', 'success');
     }
 
     function stopAllMedia() {
       isRecordingOrPlaying = false;
+      if (currentAudioObj) {
+        currentAudioObj.pause();
+        currentAudioObj = null;
+      }
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     }
 
-    // 실제 Canvas 스트림 녹화를 통한 .webm 동영상 파일 자동 생성
-    async function recordAndExportVideoFile() {
+    // FHD 8Mbps + Web Audio API Google Cloud TTS MP3 오디오 믹싱 동영상 추출 엔진
+    async function recordAndExportFhdVideoFile() {
       if (isRecordingOrPlaying) {
         showToast('이미 영상 재생 또는 합성이 진행 중입니다.');
         return;
@@ -2069,17 +2289,33 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       isRecordingOrPlaying = true;
       const exportBtn = document.getElementById('exportVideoBtn');
       const dlLink = document.getElementById('downloadVideoLink');
+      const rightDlBtn = document.getElementById('rightPanelVideoDlBtn');
       exportBtn.disabled = true;
-      exportBtn.innerHTML = '<span>⏳ 동영상 렌더링 및 합성 중...</span>';
+      exportBtn.innerHTML = '<span>⏳ FHD 동영상 + Google 성우 오디오 믹싱 중...</span>';
       dlLink.classList.add('hidden');
 
-      addAgentLog('영상 합성 엔진', 'Canvas 30fps 스트림 기반 실제 동영상 파일(.webm) 렌더링 시작...', 'agent');
+      addAgentLog('FHD 합성 엔진', `해상도 ${canvas.width}×${canvas.height} (8 Mbps) + Web Audio 믹싱 시작...`, 'agent');
 
-      const stream = canvas.captureStream(30);
-      const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9')
-        ? 'video/webm;codecs=vp9'
+      // Web Audio API로 Google TTS 오디오 스트림을 MediaRecorder에 직접 결합
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const audioCtx = new AudioCtx();
+      const audioDest = audioCtx.createMediaStreamDestination();
+
+      const canvasStream = canvas.captureStream(30);
+      const combinedTracks = [
+        ...canvasStream.getVideoTracks(),
+        ...audioDest.stream.getAudioTracks()
+      ];
+      const combinedStream = new MediaStream(combinedTracks);
+
+      const mimeType = MediaRecorder.isTypeSupported('video/webm;codecs=vp9,opus')
+        ? 'video/webm;codecs=vp9,opus'
         : 'video/webm';
-      const recorder = new MediaRecorder(stream, { mimeType });
+
+      const recorder = new MediaRecorder(combinedStream, {
+        mimeType,
+        videoBitsPerSecond: 8000000 // 8 Mbps FHD 고비트레이트
+      });
       const chunks = [];
 
       recorder.ondataavailable = e => {
@@ -2087,55 +2323,86 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       };
 
       recorder.onstop = () => {
+        audioCtx.close().catch(() => {});
         const videoBlob = new Blob(chunks, { type: 'video/webm' });
         const videoUrl = URL.createObjectURL(videoBlob);
+        const fileName = `InsysTube_${currentProject.category}_FHD완성영상.webm`;
+
         dlLink.href = videoUrl;
-        dlLink.download = `InsysTube_${currentProject.category}_완성영상.webm`;
+        dlLink.download = fileName;
         dlLink.classList.remove('hidden');
         dlLink.classList.add('inline-flex');
 
-        // 자동 다운로드 트리거
+        rightDlBtn.href = videoUrl;
+        rightDlBtn.download = fileName;
+        rightDlBtn.classList.remove('hidden');
+
+        // 자동 다운로드 실행
         dlLink.click();
 
         exportBtn.disabled = false;
-        exportBtn.innerHTML = '<span>🎬 실제 동영상 파일 자동 합성 및 추출 (.webm)</span>';
+        exportBtn.innerHTML = '<span>🎬 FHD 실제 동영상 파일 합성 및 추출 (.webm)</span>';
         isRecordingOrPlaying = false;
-        addAgentLog('영상 합성 완료', `동영상 파일 생성 및 자동 다운로드 완료 (${(videoBlob.size / 1024 / 1024).toFixed(2)} MB)`, 'success');
-        showToast('완성 동영상 파일(.webm)이 자동 추출되어 다운로드되었습니다!');
+        addAgentLog('FHD 합성 완료', `완성 동영상(${(videoBlob.size / 1024 / 1024).toFixed(2)} MB) 추출 및 다운로드 완료!`, 'success');
+        showToast('FHD 완성 동영상 파일(.webm)이 자동 추출되어 다운로드되었습니다!');
       };
 
       recorder.start();
 
-      // 5개 장면을 순차 애니메이션 + 한국어 음성으로 렌더링하며 녹화
+      // 5개 장면을 순차 렌더링하며 Google Cloud TTS MP3 오디오를 디코딩해 녹화 트랙 + 스피커로 동시 출력
       for (let i = 0; i < currentProject.scenes.length; i++) {
         if (!isRecordingOrPlaying) break;
         currentSceneIdx = i;
         syncProjectToUI();
-        addAgentLog('렌더링', `장면 ${i + 1}/${currentProject.scenes.length} 프레임 및 자막 인코딩 중...`, 'info');
+        addAgentLog('FHD 렌더링', `장면 ${i + 1}/${currentProject.scenes.length} 프레임 및 성우 오디오 인코딩 중...`, 'info');
 
-        // 프레임 애니메이션 루프
         let frameTick = 0;
         const animTimer = setInterval(() => {
           frameTick = Math.min(1, frameTick + 0.05);
           drawVideoCanvasFrame(i, frameTick);
         }, 120);
 
-        await new Promise(resolve => speakKorean(currentProject.scenes[i].narration, resolve));
+        const base64Mp3 = await synthesizeGoogleCloudTtsBase64(currentProject.scenes[i].narration);
+        if (base64Mp3) {
+          try {
+            const binaryStr = atob(base64Mp3);
+            const len = binaryStr.length;
+            const bytes = new Uint8Array(len);
+            for (let b = 0; b < len; b++) bytes[b] = binaryStr.charCodeAt(b);
+
+            const audioBuffer = await audioCtx.decodeAudioData(bytes.buffer);
+            await new Promise(resolve => {
+              const source = audioCtx.createBufferSource();
+              source.buffer = audioBuffer;
+              source.connect(audioDest); // 녹화 파일 내부 오디오 트랙으로 믹싱
+              source.connect(audioCtx.destination); // 사용자 스피커 모니터링 출력
+              source.onended = resolve;
+              source.start();
+            });
+          } catch {
+            await new Promise(resolve => playBrowserFallbackSpeech(currentProject.scenes[i].narration, resolve));
+          }
+        } else {
+          await new Promise(resolve => playBrowserFallbackSpeech(currentProject.scenes[i].narration, resolve));
+        }
+
         clearInterval(animTimer);
         drawVideoCanvasFrame(i, 1);
-        await sleep(300);
+        await sleep(250);
       }
 
       recorder.stop();
     }
 
-    // ==================== 8. 유튜브 첫화면(썸네일) 1280x720 Canvas 디자이너 ====================
+    // ==================== 9. FHD 1920×1080 유튜브 첫화면(썸네일) 디자이너 ====================
     function renderThumbnailCanvas() {
       const canvas = document.getElementById('thumbnailCanvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
       const W = canvas.width;
       const H = canvas.height;
+      const scale = W / 1280;
+      const isVertical = H > W;
 
       const badge = document.getElementById('thumbBadgeInput')?.value || currentProject.thumbBadge;
       const l1 = document.getElementById('thumbLine1Input')?.value || currentProject.thumbLine1;
@@ -2163,45 +2430,52 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, W, H);
 
+      const borderW = Math.round(16 * scale);
       ctx.strokeStyle = p.badgeBg;
-      ctx.lineWidth = 14;
-      ctx.strokeRect(7, 7, W - 14, H - 14);
+      ctx.lineWidth = borderW;
+      ctx.strokeRect(borderW / 2, borderW / 2, W - borderW, H - borderW);
+
+      const padX = isVertical ? 76 : Math.round(88 * scale);
+      const topY = isVertical ? 140 : Math.round(88 * scale);
 
       // 상단 배지
-      ctx.font = '900 40px "Noto Sans KR", sans-serif';
-      const bW = ctx.measureText(badge).width + 72;
+      ctx.font = `900 ${Math.round(42 * scale)}px "Noto Sans KR", sans-serif`;
+      const bW = ctx.measureText(badge).width + Math.round(76 * scale);
+      const bH = Math.round(78 * scale);
       ctx.fillStyle = p.badgeBg;
-      roundRect(ctx, 84, 84, bW, 74, 18);
+      roundRect(ctx, padX, topY, bW, bH, Math.round(18 * scale));
       ctx.fill();
 
       ctx.fillStyle = p.badgeTxt;
       ctx.textBaseline = 'middle';
-      ctx.fillText(badge, 120, 122);
+      ctx.fillText(badge, padX + Math.round(38 * scale), topY + bH / 2);
 
       // 채널 워터마크
-      ctx.font = '800 32px Inter, "Noto Sans KR", sans-serif';
-      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.font = `800 ${Math.round(34 * scale)}px Inter, "Noto Sans KR", sans-serif`;
+      ctx.fillStyle = 'rgba(255,255,255,0.88)';
       ctx.textAlign = 'right';
-      ctx.fillText('▶ InsysTube', W - 84, 122);
+      ctx.fillText('▶ InsysTube', W - padX, topY + bH / 2);
       ctx.textAlign = 'left';
 
       // 헤드라인 1 & 2
-      ctx.font = '900 94px "Noto Sans KR", sans-serif';
+      ctx.font = `900 ${Math.round((isVertical ? 88 : 96) * scale)}px "Noto Sans KR", sans-serif`;
       ctx.fillStyle = p.l1;
-      ctx.fillText(l1, 84, 275);
+      ctx.fillText(l1, padX, isVertical ? H * 0.36 : Math.round(285 * scale));
 
-      ctx.font = '900 106px "Noto Sans KR", sans-serif';
+      ctx.font = `900 ${Math.round((isVertical ? 96 : 108) * scale)}px "Noto Sans KR", sans-serif`;
       ctx.fillStyle = p.l2;
-      ctx.fillText(l2, 84, 410);
+      ctx.fillText(l2, padX, isVertical ? H * 0.45 : Math.round(420 * scale));
 
       // 하단 보조 바
-      ctx.fillStyle = 'rgba(0,0,0,0.45)';
-      roundRect(ctx, 84, 515, W - 168, 86, 18);
+      const subBarY = isVertical ? H * 0.62 : Math.round(525 * scale);
+      const subBarH = Math.round(90 * scale);
+      ctx.fillStyle = 'rgba(0,0,0,0.48)';
+      roundRect(ctx, padX, subBarY, W - padX * 2, subBarH, Math.round(18 * scale));
       ctx.fill();
 
-      ctx.font = '700 36px "Noto Sans KR", sans-serif';
+      ctx.font = `700 ${Math.round((isVertical ? 34 : 38) * scale)}px "Noto Sans KR", sans-serif`;
       ctx.fillStyle = p.sub;
-      ctx.fillText('✔ ' + sub, 114, 558);
+      ctx.fillText('✔ ' + sub, padX + Math.round(32 * scale), subBarY + subBarH / 2);
     }
 
     function downloadThumbnailPng() {
@@ -2209,9 +2483,9 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       const canvas = document.getElementById('thumbnailCanvas');
       const a = document.createElement('a');
       a.href = canvas.toDataURL('image/png');
-      a.download = `InsysTube_썸네일_${Date.now()}.png`;
+      a.download = `InsysTube_FHD썸네일_${canvas.width}x${canvas.height}_${Date.now()}.png`;
       a.click();
-      showToast('1280×720 고해상도 썸네일 PNG가 저장되었습니다.');
+      showToast(`${canvas.width}×${canvas.height} FHD 썸네일 PNG가 저장되었습니다.`);
     }
 
     function roundRect(ctx, x, y, w, h, r) {
@@ -2228,7 +2502,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       ctx.closePath();
     }
 
-    // ==================== 9. 최종 승인 & InsysTube 업로드 실행 ====================
+    // ==================== 10. 최종 승인 & InsysTube 업로드 실행 ====================
     function copyGoogleSheetRow() {
       const title = document.getElementById('seoTitleInput').value;
       const row = [
@@ -2253,12 +2527,16 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       const tags = document.getElementById('seoTagsInput').value;
       const thumbCanvas = document.getElementById('thumbnailCanvas');
 
+      // 업로드용 제목+설명 클립보드 자동 복사
+      copyText(`${title}\n\n${desc}`, '유튜브 제목과 설명란이 클립보드에 자동 복사되었습니다!');
+
       const payload = {
         channel: 'InsysTube',
         approvedAt: new Date().toISOString(),
         category: currentProject.category,
         visibility: currentProject.visibility,
         aspectRatio: currentProject.aspectRatio,
+        voiceModel: document.getElementById('googleVoiceSelect').value,
         title,
         description: desc,
         tags,
@@ -2276,18 +2554,18 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           });
           addAgentLog('웹훅 전송 성공', 'Make.com 시나리오로 InsysTube 업로드 데이터가 전송되었습니다!', 'success');
         } catch {
-          addAgentLog('웹훅 알림', '브라우저 CORS 정책으로 직접 응답 확인이 제한되었으나 로컬 패키지는 준비 완료되었습니다.', 'warn');
+          addAgentLog('웹훅 알림', '브라우저 CORS 환경으로 직접 응답은 제한되나 웹훅 요청 및 로컬 복사가 완료되었습니다.', 'warn');
         }
       } else {
-        addAgentLog('로컬 패키지 완료', 'Make.com 웹훅 미설정 상태: 구글 시트 1행 데이터 및 설명란을 클립보드로 바로 쓸 수 있습니다.', 'success');
+        addAgentLog('로컬 패키지 완료', 'YouTube Studio에 바로 붙여넣을 수 있도록 제목·설명이 클립보드에 복사되었습니다.', 'success');
       }
 
       updateAgentStep(5, 'done', 100);
+      updateRightDeliverableSummary('최종 승인 완료 ✔');
       addAgentLog('전체 파이프라인 100% 완료', '모든 자율 에이전트 작업이 성공적으로 마무리되었습니다.', 'success');
-      showToast('최종 승인 완료! 우측 파이프라인 100% 달성 및 업로드 준비가 완료되었습니다.');
     }
 
-    // ==================== 10. 설정 모달 (API 키 & 웹훅) ====================
+    // ==================== 11. 설정 모달 (API 키 & 웹훅) ====================
     function openSettingsModal() {
       document.getElementById('geminiApiKeyInput').value = localStorage.getItem('insystube_gemini_key') || '';
       document.getElementById('makeWebhookInput').value = localStorage.getItem('insystube_webhook_url') || '';
@@ -2309,21 +2587,27 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
       localStorage.setItem('insystube_sheet_url', document.getElementById('googleSheetInput').value.trim());
       updateApiIndicator();
       closeSettingsModal();
-      showToast('API 키 및 자동화 웹훅 설정이 저장되었습니다.');
+      showToast('API 키 및 자동화 웹훅 설정이 브라우저에 안전하게 저장되었습니다.');
     }
 
     function updateApiIndicator() {
       const hasKey = !!(localStorage.getItem('insystube_gemini_key') || '').trim();
       const dot = document.getElementById('apiDot');
       const badge = document.getElementById('modeIndicatorBadge');
+      const headerBadge = document.getElementById('headerEngineBadge');
+
       if (hasKey) {
         dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-        badge.textContent = '실행 모드: Gemini 2.5 Flash 실시간 자율 에이전트 활성';
+        badge.textContent = '모드: Gemini + Cloud TTS 실시간 연동 활성';
         badge.className = 'text-xs font-bold px-3 py-1.5 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200';
+        headerBadge.textContent = 'Gemini + Cloud TTS 실시간 연동';
+        headerBadge.className = 'hidden md:inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-0.5 rounded-full bg-blue-500/20 text-blue-200 border border-blue-500/30 shrink-0';
       } else {
         dot.className = 'w-2 h-2 rounded-full bg-amber-400';
-        badge.textContent = '실행 모드: 스마트 내장 엔진 (API 키 등록 시 Gemini 실시간 연동)';
+        badge.textContent = '모드: 스마트 내장 엔진 (API 키 등록 시 Gemini + Cloud TTS 실시간 연동)';
         badge.className = 'text-xs font-bold px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 border border-slate-200';
+        headerBadge.textContent = '스마트 내장 엔진';
+        headerBadge.className = 'hidden md:inline-flex items-center gap-1.5 text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-200 border border-amber-500/30 shrink-0';
       }
     }
   </script>
