@@ -1,832 +1,1369 @@
-<!-- InsysTube AI 자율 제작 에이전트 v2.3 -->
 <!DOCTYPE html>
+<!-- InsysTube AI 유튜브 자동 제작 스튜디오 v3.0 | 인시스 AI혁신 연구개발실 | 2026-12-16 -->
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InsysTube AI 자율 제작 에이전트 v2.3</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://accounts.google.com/gsi/client" async defer></script>
-  <style>
-    body { background-color: #090d16; color: #f8fafc; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif; }
-    .panel { background-color: #111827; border: 1px solid #1f2937; border-radius: 0.75rem; }
-    .sub-card { background-color: #0b1120; border: 1px solid #1e293b; border-radius: 0.625rem; }
-    .input-dark { background-color: #090d16; border: 1px solid #334155; color: #f8fafc; border-radius: 0.5rem; padding: 0.625rem 0.875rem; width: 100%; }
-    .input-dark:focus { outline: none; border-color: #3b82f6; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>InsysTube AI 자동 제작 스튜디오 v3.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5f8;--card:#fff;--line:#dbe2ea;--ink:#1f2937;--navy:#1e3a5f;--sub:#4b5563;--muted:#5b6778;--pri:#1e40af;--pri-h:#1e3a8a;--red:#b91c1c;--red-h:#991b1b;--green:#047857;--soft:#f8fafc;--soft-b:#eef3fa}
+*{box-sizing:border-box}
+html{font-size:14px}
+@media (min-width:768px){html{font-size:16px}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Noto Sans KR',sans-serif;font-size:1rem;line-height:1.5}
+.topbar{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:30}
+.nav-inner{max-width:1100px;margin:0 auto;padding:8px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+body.view-mobile .nav-inner,body.view-mobile .app{max-width:480px}
+.brand{display:flex;gap:8px;align-items:center;min-width:0}
+.logo{background:var(--red);color:#fff;font-weight:900;font-size:.8rem;padding:3px 8px;border-radius:4px;flex-shrink:0}
+.brand h1{font-size:1.05rem;margin:0;color:var(--navy);font-weight:700;line-height:1.3}
+.brand p{margin:0;font-size:.75rem;color:var(--muted)}
+.ver{color:var(--pri);font-weight:700}
+.actions{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.btn{font-family:inherit;font-size:.85rem;font-weight:600;border-radius:8px;border:1px solid transparent;padding:7px 12px;cursor:pointer;line-height:1.3;transition:background .15s}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn-pri{background:var(--pri);color:#fff}.btn-pri:hover:not(:disabled){background:var(--pri-h)}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover:not(:disabled){background:var(--red-h)}
+.btn-green{background:var(--green);color:#fff}.btn-green:hover:not(:disabled){background:#065f46}
+.btn-line{background:#fff;color:var(--navy);border-color:#c5d0dd}.btn-line:hover:not(:disabled){background:var(--soft-b)}
+.btn-ok{background:#e7f6ef;color:#065f46;border-color:#a7dcc2}
+.btn-stop{background:#fdecec;color:#9b1c1c;border-color:#f5b5b5}
+.btn-sm{padding:4px 9px;font-size:.78rem}
+.btn-lg{padding:11px 14px;font-size:.95rem}
+.btn-block{width:100%}
+.seg{display:inline-flex;border:1px solid #c5d0dd;border-radius:8px;overflow:hidden}
+.seg button{border:0;background:#fff;color:var(--sub);padding:6px 10px;font-size:.8rem;font-family:inherit;cursor:pointer}
+.seg button.on{background:var(--navy);color:#fff}
+.app{max-width:1100px;margin:0 auto;padding:10px 12px;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;align-items:start}
+@media (min-width:900px){
+  body.view-pc .app{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+  body.view-pc #rightMonitor{position:sticky;top:64px;max-height:calc(100vh - 74px);overflow-y:auto}
+}
+.col{display:flex;flex-direction:column;gap:10px;min-width:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;container-type:inline-size}
+.card-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px}
+.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.04em;color:var(--pri)}
+.card h2{font-size:1rem;margin:0;color:var(--navy);font-weight:700}
+.sub{background:var(--soft);border:1px solid #e3e9f0;border-radius:10px;padding:10px}
+.stack>*+*{margin-top:8px}
+label.lb{display:block;font-size:.78rem;color:var(--sub);margin:0 0 3px;font-weight:500}
+.inp{width:100%;font-family:inherit;font-size:.9rem;color:var(--ink);background:#fff;border:1px solid #c9d3df;border-radius:8px;padding:7px 9px}
+.inp:focus{outline:2px solid #bfd3f5;border-color:var(--pri)}
+textarea.inp{resize:vertical;line-height:1.45}
+.grid2,.grid3,.chips{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.gridb{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+@container (min-width:520px){.grid2,.chips{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:1fr 1fr 1fr}}
+.chip{text-align:left;background:var(--soft-b);border:1px solid #d3deec;color:var(--navy);border-radius:8px;padding:7px 9px;font-size:.82rem;font-family:inherit;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip:hover{background:#e1eaf6}
+.chk{display:flex;gap:6px;align-items:flex-start;font-size:.85rem;color:var(--ink);cursor:pointer}
+.chk input{margin-top:4px}
+.hint{font-size:.75rem;color:var(--muted)}
+.mono{font-family:ui-monospace,Consolas,monospace}
+.tag{display:inline-block;font-size:.72rem;padding:1px 8px;border-radius:999px;border:1px solid;white-space:nowrap}
+.st-wait{background:#f1f5f9;color:#475569;border-color:#cbd5e1}
+.st-run{background:#e8f0fe;color:#1e40af;border-color:#b7cdf7}
+.st-done{background:#e7f6ef;color:#065f46;border-color:#a7dcc2}
+.st-err{background:#fdecec;color:#9b1c1c;border-color:#f5b5b5}
+.st-hold{background:#fff6e5;color:#92400e;border-color:#f3d19c}
+.bar{height:6px;background:#e5eaf1;border-radius:99px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0;background:var(--pri);transition:width .3s}
+.agent{border:1px solid #e3e9f0;border-radius:10px;padding:8px 10px;background:var(--soft)}
+.agent+.agent{margin-top:6px}
+.agent-h{display:flex;justify-content:space-between;align-items:center;gap:6px}
+.agent-h b{font-size:.85rem;color:var(--navy)}
+.agent p{margin:2px 0 5px;font-size:.75rem;color:var(--muted)}
+.agent .stat{text-align:right;font-size:.72rem;color:var(--muted);margin-top:2px}
+.big-pct{font-size:1.5rem;font-weight:900;color:var(--pri);line-height:1}
+.kv{display:flex;justify-content:space-between;gap:8px;font-size:.82rem;padding:2px 0}
+.kv span:first-child{color:var(--muted);flex-shrink:0}
+.kv span:last-child{color:var(--navy);font-weight:600;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plan3{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+@container (min-width:600px){.plan3{grid-template-columns:1fr 1fr 1fr}}
+.plan3 .sub b{display:block;font-size:.8rem;margin-bottom:2px}
+.plan3 .sub div{font-size:.82rem;color:var(--ink)}
+.c-hook{color:#9b1c1c}.c-ret{color:#065f46}.c-cta{color:#92400e}
+details.trend{font-size:.82rem}
+details.trend summary{cursor:pointer;color:var(--navy);font-weight:600}
+details.trend pre{white-space:pre-wrap;font-family:inherit;margin:6px 0 0;color:var(--ink)}
+.scene{border:1px solid #dfe6ef;border-radius:10px;padding:8px 10px;background:#fbfcfe}
+.scene+.scene{margin-top:8px}
+.scene-h{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:6px;font-size:.82rem}
+.scene-h b{color:var(--pri)}
+.scene .inp{font-size:.85rem;margin-bottom:6px}
+.preview canvas{width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--line);background:#0b1a33}
+.preview.portrait canvas{width:auto;max-width:100%;max-height:520px;margin:0 auto}
+.thumb{width:100%;border-radius:8px;border:1px solid var(--line);display:block;background:#0b1a33}
+video.review{width:100%;max-height:360px;border-radius:8px;background:#000;display:block}
+.log{font-family:ui-monospace,Consolas,monospace;font-size:.75rem;height:170px;overflow-y:auto;background:var(--soft);border:1px solid #e3e9f0;border-radius:8px;padding:6px 8px;line-height:1.5}
+.log div{white-space:pre-wrap;word-break:break-all}
+.l-info{color:#1e3a5f}.l-ok{color:#047857}.l-warn{color:#92400e}.l-err{color:#b91c1c}
+.hist{max-height:240px;overflow-y:auto}
+.hist-item{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid #edf1f6;font-size:.8rem}
+.hist-item .t{min-width:0;flex:1}
+.hist-item .t b{display:block;color:var(--navy);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hist-item .t span{color:var(--muted);font-size:.72rem}
+.result-link{font-size:.85rem;padding:8px;border-radius:8px;background:#e7f6ef;border:1px solid #a7dcc2;color:#065f46;word-break:break-all}
+.result-link a{color:#065f46;font-weight:700}
+.count{font-size:.72rem;color:var(--muted);float:right}
+.modal{position:fixed;inset:0;background:rgba(15,23,42,.5);display:none;align-items:center;justify-content:center;padding:12px;z-index:50}
+.modal.open{display:flex}
+.modal-box{background:#fff;max-width:600px;width:100%;max-height:92vh;overflow-y:auto;border-radius:12px;padding:14px}
+.modal-box h3{margin:0;font-size:1.05rem;color:var(--navy)}
+.foot{max-width:1100px;margin:0 auto;padding:8px 12px 16px;display:flex;justify-content:space-between;gap:8px;font-size:.75rem;color:var(--muted)}
+body.view-mobile .foot{max-width:480px}
+.foot b{color:var(--navy)}
+[hidden]{display:none!important}
+</style>
 </head>
-<body class="min-h-screen w-full">
+<body class="view-mobile">
 
-  <!-- 상단 고정 헤더 -->
-  <header class="w-full bg-[#070b12] border-b border-slate-800 px-6 py-4 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-30">
-    <div class="flex items-center gap-3">
-      <span class="bg-red-600 text-white font-bold px-2.5 py-1 rounded text-sm">InsysTube</span>
-      <div>
-        <div class="flex items-center gap-2 flex-wrap">
-          <h1 class="text-lg font-bold text-white">InsysTube AI 자율 제작 에이전트 <span class="text-emerald-400">v2.3</span></h1>
-          <span class="text-xs bg-emerald-950 text-emerald-300 border border-emerald-800 px-2.5 py-0.5 rounded-full">● 대상 채널: InsysTube</span>
-          <span class="text-xs bg-slate-800 text-slate-300 border border-slate-700 px-2.5 py-0.5 rounded-full">Gemini + Cloud TTS + YouTube 직접 업로드</span>
-        </div>
-        <p class="text-xs text-slate-400 mt-0.5">Google Neural2/WaveNet 성우 8종 · FHD(1920×1080) 렌더링 · 우측 실시간 진행 & 결과 모니터 유지</p>
-      </div>
-    </div>
-
-    <div class="flex flex-wrap items-center gap-2.5">
-      <button onclick="connectYouTube()" id="ytAuthBtn" class="bg-red-600 hover:bg-red-500 text-white text-sm font-semibold px-3.5 py-2 rounded-lg transition">
-        YouTube 계정 연결
-      </button>
-      <button onclick="openSettings()" id="settingsBtn" class="bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold px-3.5 py-2 rounded-lg border border-slate-600 transition">
-        ● [설정] API · OAuth
-      </button>
-      <button onclick="downloadCleanHtml()" class="bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold px-3.5 py-2 rounded-lg transition">
-        ↓ index.html 파일 즉시 저장
-      </button>
-    </div>
-  </header>
-
-  <!-- 2컬럼 메인 레이아웃: 좌측 입력·대본·캔버스 / 우측 실시간 에이전트 진행 상황 & 결과 모니터 -->
-  <main class="w-full px-6 py-6 grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
-
-    <!-- 좌측 작업 영역 (7/12) -->
-    <div class="xl:col-span-7 space-y-6">
-
-      <!-- 1. 주제 입력 · 성우 선택 · FHD 화질 설정 -->
-      <section class="panel p-6 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span class="text-[11px] font-bold tracking-wider text-blue-400 uppercase">Command Center · 자율 실행 지시</span>
-            <h2 class="text-base font-bold text-white">주제 입력 · Google 성우 선택 · FHD 화질 설정</h2>
-          </div>
-          <span class="text-xs px-3 py-1 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-800">모드: Gemini + Cloud TTS 실시간 연동 활성</span>
-        </div>
-
-        <div>
-          <div class="text-xs text-slate-400 mb-2">4대 카테고리 추천 주제 (클릭 시 자동 입력):</div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
-            <button onclick="setTopic('구글 킵(Google Keep) 비밀번호·업무메모 3분 정리법')" class="text-left px-3 py-2 rounded-lg bg-[#0b1120] hover:bg-slate-800 text-slate-200 border border-slate-800 transition">[사내교육] 구글 킵 3분 정보관리</button>
-            <button onclick="setTopic('제미나이로 주간 업무보고서 1분 만에 작성하는 실전 팁')" class="text-left px-3 py-2 rounded-lg bg-[#0b1120] hover:bg-slate-800 text-slate-200 border border-slate-800 transition">[외부공개] 제미나이 보고서 1분 완성</button>
-            <button onclick="setTopic('현장 작업자 필수 지게차·설비 안전수칙 5가지')" class="text-left px-3 py-2 rounded-lg bg-[#0b1120] hover:bg-slate-800 text-slate-200 border border-slate-800 transition">[외부공개] 현장 지게차·설비 안전수칙</button>
-            <button onclick="setTopic('인시스 신규 입사자를 위한 구글 워크스페이스 첫 세팅')" class="text-left px-3 py-2 rounded-lg bg-[#0b1120] hover:bg-slate-800 text-slate-200 border border-slate-800 transition">[사내교육] 인시스 신규 입사자 IT 안내</button>
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs text-slate-400 mb-1.5">제작할 영상 주제 키워드</label>
-          <input type="text" id="topicInput" class="input-dark text-sm font-medium" value="구글 킵(Google Keep) 비밀번호·업무메모 3분 정리법" />
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
-          <div>
-            <label class="block text-xs text-slate-400 mb-1.5">주제 카테고리</label>
-            <select id="categorySelect" class="input-dark text-xs">
-              <option value="구글·IT기초교육" selected>구글·IT기초교육</option>
-              <option value="AI 업무자동화">AI 업무자동화</option>
-              <option value="현장 안전·품질">현장 안전·품질</option>
-              <option value="사내 온보딩">사내 온보딩</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="block text-xs text-slate-400 mb-1.5">유튜브 공개 설정 (InsysTube)</label>
-            <select id="privacySelect" class="input-dark text-xs">
-              <option value="unlisted" selected>일부 공개 (Unlisted) - 사내 교육</option>
-              <option value="private">비공개 (Private) - 검수용</option>
-              <option value="public">전체 공개 (Public) - 즉시 게시</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="block text-xs text-slate-400 mb-1.5">영상 화질 & 화면 비율</label>
-            <select id="resSelect" class="input-dark text-xs">
-              <option value="1920x1080" selected>FHD 16:9 고화질 가로형 (1920×1080) - 추천</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="sub-card p-4 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="bg-rose-600 text-white text-[11px] font-bold px-2 py-0.5 rounded">Google Cloud TTS</span>
-              <span class="text-xs font-semibold text-slate-200">한국어 전문 성우 8종 선택 (자연스러운 방송 아나운서 톤)</span>
-            </div>
-            <button onclick="previewVoice()" class="bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">
-              ▶ 선택한 성우 미리듣기
-            </button>
-          </div>
-
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
-            <div>
-              <label class="block text-[11px] text-slate-400 mb-1">한국어 AI 성우 모델</label>
-              <select id="voiceSelect" class="input-dark text-xs">
-                <option value="ko-KR-Neural2-A" selected>ko-KR-Neural2-A (여성 아나운서 톤 - 추천)</option>
-                <option value="ko-KR-Neural2-B">ko-KR-Neural2-B (여성 차분한 해설 톤)</option>
-                <option value="ko-KR-Neural2-C">ko-KR-Neural2-C (남성 신뢰감 있는 톤 - 추천)</option>
-                <option value="ko-KR-Wavenet-A">ko-KR-Wavenet-A (여성 밝은 안내 톤)</option>
-                <option value="ko-KR-Wavenet-B">ko-KR-Wavenet-B (여성 표준 내레이션)</option>
-                <option value="ko-KR-Wavenet-C">ko-KR-Wavenet-C (남성 뉴스 브리핑 톤)</option>
-                <option value="ko-KR-Wavenet-D">ko-KR-Wavenet-D (남성 중저음 해설 톤)</option>
-                <option value="ko-KR-Standard-A">ko-KR-Standard-A (여성 기본 브리핑 톤)</option>
-              </select>
-            </div>
-
-            <div>
-              <div class="flex justify-between text-[11px] text-slate-400 mb-1">
-                <span>말하기 속도 (0.85x - 1.25x)</span>
-                <span class="text-emerald-400 font-bold" id="rateVal">1.00x</span>
-              </div>
-              <input type="range" id="rateRange" min="0.85" max="1.25" step="0.05" value="1.00" oninput="document.getElementById('rateVal').innerText=parseFloat(this.value).toFixed(2)+'x'" class="w-full accent-blue-500" />
-            </div>
-          </div>
-        </div>
-
-        <button onclick="runFullPipeline()" id="runBtn" class="w-full bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-bold py-3.5 px-5 rounded-lg shadow-lg transition text-sm">
-          ⚡ 에이전트 전체 자동 실행 (트렌드분석 → 기획 → 대본 → FHD영상·성우음성·썸네일 생성)
-        </button>
-      </section>
-
-      <!-- 2. 후킹 기획 & 5장면 대본 · SRT 자막 -->
-      <section class="panel p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <span class="text-[11px] font-bold tracking-wider text-amber-400 uppercase">Agent 1–3 결과</span>
-            <h2 class="text-base font-bold text-white">후킹 기획 & 5장면 대본 · SRT 자막</h2>
-          </div>
-          <div class="flex gap-2">
-            <button onclick="downloadSrt()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-lg border border-slate-700">📄 SRT 자막 다운로드 (.srt)</button>
-            <button onclick="copyMetadata()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-lg border border-slate-700">📋 제목·설명 복사</button>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-          <div class="sub-card p-3">
-            <div class="text-rose-400 font-bold mb-1">⚡ 0~15초 도입부 후킹</div>
-            <div id="hookText" class="text-slate-300 leading-relaxed">"로그인할 때마다 비밀번호 찾기 누르시죠? 딱 3분만 따라 하시면 PC와 스마트폰에서 1초 만에 꺼내 씁니다."</div>
-          </div>
-          <div class="sub-card p-3">
-            <div class="text-emerald-400 font-bold mb-1">◎ 중반 시청 지속 장치</div>
-            <div id="retentionText" class="text-slate-300 leading-relaxed">단계별 핵심 체크리스트 강조 + "여기까지만 해도 절반 성공입니다" 중간 성취감 포인트 배치</div>
-          </div>
-          <div class="sub-card p-3">
-            <div class="text-amber-400 font-bold mb-1">▲ 구독·다음 영상 유도</div>
-            <div id="ctaText" class="text-slate-300 leading-relaxed">후속 시리즈("크롬 즐겨찾기 자동 동기화") 연결 및 InsysTube 채널 구독·알림 유도</div>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-[11px] text-slate-400 mb-1">유튜브 영상 제목</label>
-            <input type="text" id="videoTitle" class="input-dark text-xs" value="비밀번호·메모 아직도 수첩에 적으세요? 구글 킵(Google Keep) 3분 세팅법" />
-          </div>
-          <div>
-            <label class="block text-[11px] text-slate-400 mb-1">검색 태그</label>
-            <input type="text" id="videoTags" class="input-dark text-xs" value="구글킵,업무메모,비밀번호관리,인시스,스마트워크" />
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-[11px] text-slate-400 mb-1">유튜브 설명란</label>
-          <textarea id="videoDesc" rows="2" class="input-dark text-xs">업무 중 자주 쓰는 비밀번호와 메모를 구글 킵(Google Keep)으로 3분 만에 체계화하는 실전 가이드입니다. InsysTube 사내·외 교육 시리즈.</textarea>
-        </div>
-
-        <div id="scenesContainer" class="space-y-2.5">
-          <div class="sub-card p-3.5 space-y-1">
-            <div class="flex justify-between text-xs">
-              <span class="font-bold text-blue-400">STEP 01 · 도입부 후킹</span>
-              <span class="text-slate-500 font-mono">00:00:00,000 --&gt; 00:00:12,000</span>
-            </div>
-            <div class="text-xs font-semibold text-white">비밀번호·메모 아직도 수첩에 적으세요?</div>
-            <div class="text-xs text-slate-400">안녕하세요, InsysTube입니다. 로그인할 때마다 비밀번호 찾기 누르시죠? 딱 3분만 따라 하시면 PC와 스마트폰에서 1초 만에 꺼내 씁니다.</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. FHD 렌더링 캔버스 & YouTube 직접 업로드 -->
-      <section class="panel p-6 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-base font-bold text-white">3. FHD (1920×1080) 렌더링 캔버스 & InsysTube 직접 업로드</h2>
-          <button onclick="uploadToYouTube()" id="ytUploadBtn" disabled class="bg-red-600 disabled:bg-slate-800 disabled:text-slate-500 hover:bg-red-500 text-white text-xs font-bold px-4 py-2 rounded-lg transition">
-            🚀 InsysTube 채널로 즉시 직접 업로드
-          </button>
-        </div>
-        <canvas id="videoCanvas" width="1920" height="1080" class="w-full rounded-lg border border-slate-800 bg-slate-950 aspect-video"></canvas>
-      </section>
-
-    </div>
-
-    <!-- 우측 영역 (5/12): 실시간 에이전트 진행 상황 & 결과 모니터 (항상 유지) -->
-    <aside class="xl:col-span-5 panel p-5 space-y-5 sticky top-24">
-      <div class="flex items-start justify-between border-b border-slate-800 pb-3.5">
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span>
-            <h2 class="text-base font-bold text-white">실시간 에이전트 진행 상황 & 결과 모니터</h2>
-          </div>
-          <p class="text-xs text-slate-400 mt-0.5">Live Progress & Deliverables Hub</p>
-        </div>
-        <div class="text-right">
-          <div class="text-[11px] text-slate-400">총 진행률</div>
-          <div class="text-xl font-extrabold text-emerald-400" id="monitorPercent">0%</div>
-        </div>
-      </div>
-
-      <!-- 5개 에이전트 카드 -->
-      <div class="space-y-2.5">
-        <div class="sub-card p-3.5 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-white">1. 트렌드·후킹 분석 에이전트</span>
-            <span id="ag1Badge" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">대기중</span>
-          </div>
-          <p class="text-[11px] text-slate-400">키워드 분석, 사내/외부 구분 및 0~15초 후킹 도출</p>
-          <div class="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden">
-            <div id="ag1Bar" class="bg-blue-500 h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
-          </div>
-          <div class="text-right text-[11px] text-slate-500" id="ag1Stat">0% (-)</div>
-        </div>
-
-        <div class="sub-card p-3.5 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-white">2. 기획·자료수집 에이전트</span>
-            <span id="ag2Badge" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">대기중</span>
-          </div>
-          <p class="text-[11px] text-slate-400">5단계 구조화 대본, 화면 요약 및 SRT 타임코드 구성</p>
-          <div class="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden">
-            <div id="ag2Bar" class="bg-blue-500 h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
-          </div>
-          <div class="text-right text-[11px] text-slate-500" id="ag2Stat">0% (-)</div>
-        </div>
-
-        <div class="sub-card p-3.5 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-white">3. 대본·SRT자막·SEO 에이전트</span>
-            <span id="ag3Badge" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">대기중</span>
-          </div>
-          <p class="text-[11px] text-slate-400">장면별 편집 대본, .srt 자막, 유튜브 SEO 메타데이터 생성</p>
-          <div class="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden">
-            <div id="ag3Bar" class="bg-blue-500 h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
-          </div>
-          <div class="text-right text-[11px] text-slate-500" id="ag3Stat">0% (-)</div>
-        </div>
-
-        <div class="sub-card p-3.5 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-white">4. FHD 영상·음성·썸네일 합성 에이전트</span>
-            <span id="ag4Badge" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">대기중</span>
-          </div>
-          <p class="text-[11px] text-slate-400">1920×1080 썸네일 & Google TTS 성우 오디오 믹싱 영상</p>
-          <div class="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden">
-            <div id="ag4Bar" class="bg-blue-500 h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
-          </div>
-          <div class="text-right text-[11px] text-slate-500" id="ag4Stat">0% (-)</div>
-        </div>
-
-        <div class="sub-card p-3.5 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-white">5. 승인 및 InsysTube 업로드 에이전트</span>
-            <span id="ag5Badge" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">대기중</span>
-          </div>
-          <p class="text-[11px] text-slate-400">최종 승인 검증, YouTube Data API v3 직접 업로드 및 메타데이터 복사</p>
-          <div class="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden">
-            <div id="ag5Bar" class="bg-blue-500 h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
-          </div>
-          <div class="text-right text-[11px] text-slate-500" id="ag5Stat">0% (-)</div>
-        </div>
-      </div>
-
-      <!-- 최신 생성 결과물 요약 & 즉시 다운로드 -->
-      <div class="rounded-xl bg-indigo-950/35 border border-indigo-800/60 p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold text-white">📦 최신 생성 결과물 요약 & 즉시 다운로드</span>
-          <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-indigo-900/70 text-indigo-200 border border-indigo-700/60" id="sampleBadge">기본 샘플 로드됨</span>
-        </div>
-
-        <div class="sub-card p-3 space-y-1.5 text-xs">
-          <div class="flex justify-between gap-2">
-            <span class="text-slate-400 shrink-0">유튜브 제목:</span>
-            <span class="text-white font-semibold truncate" id="summaryTitle">비밀번호·메모 아직도 수첩에 적으세요? 구글 킵(Google Keep) 3분 세팅 ...</span>
-          </div>
-          <div class="flex justify-between gap-2">
-            <span class="text-slate-400">화질 / 성우:</span>
-            <span class="text-emerald-400 font-bold" id="summaryVoice">FHD 1920×1080 · Neural2-A</span>
-          </div>
-          <div class="flex justify-between gap-2">
-            <span class="text-slate-400">공개 설정:</span>
-            <span class="text-amber-300 font-semibold" id="summaryPrivacy">일부 공개 (Unlisted) - 사내 교육</span>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <button onclick="downloadVideo()" id="dlVideoBtn" disabled class="bg-emerald-600 disabled:bg-emerald-950/50 disabled:text-emerald-400/50 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 px-3 rounded-lg transition">
-            🎬 FHD 동영상 추출
-          </button>
-          <button onclick="downloadThumbnail()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold py-2.5 px-3 rounded-lg transition">
-            🖼️ FHD 썸네일 저장
-          </button>
-          <button onclick="downloadSrt()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold py-2.5 px-3 rounded-lg border border-slate-700 transition">
-            📄 .SRT 자막 저장
-          </button>
-          <button onclick="copyMetadata()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold py-2.5 px-3 rounded-lg border border-slate-700 transition">
-            📋 제목·설명 복사
-          </button>
-        </div>
-      </div>
-
-      <!-- 실시간 에이전트 실행 로그 -->
-      <div class="sub-card p-3.5 space-y-2">
-        <div class="flex items-center justify-between text-xs">
-          <span class="font-bold text-slate-200">실시간 에이전트 실행 로그</span>
-          <span class="text-sky-400 font-mono" id="elapsedText">경과: 0.0초</span>
-        </div>
-        <div id="logBox" class="text-[11px] font-mono h-32 overflow-y-auto whitespace-pre-wrap leading-relaxed text-slate-300">[시스템 준비] v2.3 로드 완료. 키워드를 입력하고 '에이전트 전체 자동 실행'을 눌러주세요.</div>
-      </div>
-    </aside>
-
-  </main>
-
-  <!-- 설정 모달 창 -->
-  <div id="settingsModal" class="fixed inset-0 bg-black/75 hidden items-center justify-center z-50 p-4">
-    <div class="panel max-w-xl w-full p-6 space-y-4 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <h3 class="text-base font-bold text-white">⚙ API 키 및 YouTube OAuth 연동 설정 (v2.3)</h3>
-        <button onclick="closeSettings()" class="text-slate-400 hover:text-white text-xl">&times;</button>
-      </div>
-
-      <div class="space-y-3 text-sm">
-        <div>
-          <label class="block text-xs font-semibold text-blue-400 mb-1">1. Gemini API 키 (AI Studio InsysTube 키: ...pWwQ)</label>
-          <input type="password" id="geminiKeyInput" class="input-dark font-mono text-xs" placeholder="AIzaSy..." />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-emerald-400 mb-1">2. Google Cloud TTS API 키 (AI Studio TTS 키: ...V2CQ)</label>
-          <input type="password" id="ttsKeyInput" class="input-dark font-mono text-xs" placeholder="AIzaSy..." />
-        </div>
-        <div>
-          <label class="block text-xs font-semibold text-red-400 mb-1">3. YouTube OAuth 2.0 클라이언트 ID (InsysTube-Web: 820283579102-...)</label>
-          <input type="text" id="oauthClientInput" class="input-dark font-mono text-xs" placeholder="820283579102-xxxxxxxx.apps.googleusercontent.com" />
-        </div>
-      </div>
-
-      <div class="flex justify-end gap-2 pt-3 border-t border-slate-800">
-        <button onclick="closeSettings()" class="px-4 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs">취소</button>
-        <button onclick="saveSettings()" class="px-5 py-2 rounded-lg bg-blue-600 text-white font-bold hover:bg-blue-500 text-xs">설정 저장</button>
-      </div>
+<header class="topbar"><div class="nav-inner">
+  <div class="brand">
+    <span class="logo">InsysTube</span>
+    <div>
+      <h1>AI 유튜브 자동 제작 스튜디오 <span class="ver" id="verTop">v3.0</span></h1>
+      <p>키워드 → 트렌드 분석 → 대본 → 성우·자막·썸네일 → FHD 영상 → 채널 업로드</p>
     </div>
   </div>
+  <div class="actions">
+    <div class="seg"><button id="vMobile" onclick="setView('mobile')">📱 모바일</button><button id="vPc" onclick="setView('pc')">🖥 PC</button></div>
+    <button class="btn btn-red" id="ytAuthBtn" onclick="connectYouTube().catch(e=>log('YouTube 연결 실패: '+e.message,'err'))">YouTube 연결</button>
+    <button class="btn btn-line" id="settingsBtn" onclick="openSettings()">⚙ 설정</button>
+    <button class="btn btn-line" onclick="downloadCleanHtml()">↓ HTML 저장</button>
+  </div>
+</div></header>
 
-  <script>
-    let generatedScenes = [];
-    let generatedVideoBlob = null;
-    let youtubeAccessToken = null;
-    let tokenClient = null;
-    let startTimeMs = null;
+<main class="app">
+  <!-- ===== 좌측 작업 영역 ===== -->
+  <div class="col">
 
-    const STORAGE_KEYS = {
-      gemini: 'insystube_gemini_key_v23',
-      tts: 'insystube_tts_key_v23',
-      oauth: 'insystube_oauth_client_v23'
-    };
+    <!-- 1. Command Center -->
+    <section class="card stack" id="cmdCard">
+      <div class="card-h">
+        <div><div class="eyebrow">COMMAND CENTER · 자율 실행 지시</div><h2>1. 주제 입력 · 성우 · 영상 설정</h2></div>
+        <span class="tag st-done" id="modeTag">모드 확인 중</span>
+      </div>
 
-    window.addEventListener('DOMContentLoaded', () => {
-      document.getElementById('geminiKeyInput').value = localStorage.getItem(STORAGE_KEYS.gemini) || '';
-      document.getElementById('ttsKeyInput').value = localStorage.getItem(STORAGE_KEYS.tts) || '';
-      document.getElementById('oauthClientInput').value = localStorage.getItem(STORAGE_KEYS.oauth) || '';
-      updateStatusBadge();
-      drawPreviewFrame('비밀번호·메모 아직도 수첩에 적으세요?', '구글 킵(Google Keep) 3분 세팅법', 'SCENE 01 / 05');
-      syncSummaryCard();
-    });
+      <div>
+        <label class="lb">추천 주제 (클릭 시 자동 입력)</label>
+        <div class="chips">
+          <button class="chip" onclick="setTopic('구글 킵(Google Keep)으로 업무메모 3분 정리법','구글·IT기초교육','internal')">[사내교육] 구글 킵 3분 업무메모 정리</button>
+          <button class="chip" onclick="setTopic('제미나이로 주간 업무보고서 1분 만에 작성하는 실전 팁','AI 업무자동화','external')">[외부공개] 제미나이 보고서 1분 완성</button>
+          <button class="chip" onclick="setTopic('현장 작업자 필수 지게차·설비 안전수칙 5가지','현장 안전·품질','external')">[외부공개] 현장 지게차·설비 안전수칙</button>
+          <button class="chip" onclick="setTopic('인시스 신규 입사자를 위한 구글 워크스페이스 첫 세팅','사내 온보딩','internal')">[사내교육] 신규 입사자 IT 첫 세팅</button>
+        </div>
+      </div>
 
-    function log(msg, colorClass = 'text-slate-300') {
-      const box = document.getElementById('logBox');
-      const now = new Date();
-      const time = `${now.getHours()}시 ${now.getMinutes()}분 ${now.getSeconds()}초`;
-      const line = document.createElement('div');
-      line.className = colorClass;
-      line.textContent = `[${time}] ${msg}`;
-      box.appendChild(line);
-      box.scrollTop = box.scrollHeight;
-      if (startTimeMs) {
-        document.getElementById('elapsedText').innerText = `경과: ${((performance.now() - startTimeMs) / 1000).toFixed(1)}초`;
-      }
-    }
+      <div>
+        <label class="lb">제작할 영상 주제 키워드 <span class="hint">— 여러 줄 입력 시 줄마다 순차 일괄 제작</span></label>
+        <textarea id="topicInput" class="inp" rows="2">구글 킵(Google Keep)으로 업무메모 3분 정리법</textarea>
+      </div>
 
-    function setAgentProgress(idx, pct, statusText, badgeClass) {
-      const bar = document.getElementById(`ag${idx}Bar`);
-      const stat = document.getElementById(`ag${idx}Stat`);
-      const badge = document.getElementById(`ag${idx}Badge`);
-      if (bar) bar.style.width = pct + '%';
-      if (stat) stat.innerText = `${pct}% (${statusText})`;
-      if (badge) {
-        badge.innerText = statusText;
-        badge.className = badgeClass;
-      }
-      const total = Math.round(([1,2,3,4,5].reduce((acc, n) => acc + parseFloat(document.getElementById(`ag${n}Bar`).style.width || 0), 0)) / 5);
-      document.getElementById('monitorPercent').innerText = total + '%';
-    }
+      <div class="grid3">
+        <div><label class="lb">주제 카테고리</label>
+          <select id="categorySelect" class="inp">
+            <option selected>구글·IT기초교육</option><option>AI 업무자동화</option><option>현장 안전·품질</option><option>사내 온보딩</option>
+          </select></div>
+        <div><label class="lb">시청 대상</label>
+          <select id="audienceSelect" class="inp">
+            <option value="internal" selected>사내 교육 (임직원)</option><option value="external">외부 공개 (일반 시청자)</option>
+          </select></div>
+        <div><label class="lb">유튜브 공개 설정</label>
+          <select id="privacySelect" class="inp" onchange="syncSummary()">
+            <option value="unlisted" selected>일부 공개 (Unlisted) - 사내 교육</option>
+            <option value="private">비공개 (Private) - 검수용</option>
+            <option value="public">전체 공개 (Public) - 즉시 게시</option>
+          </select></div>
+        <div><label class="lb">영상 형식</label>
+          <select id="formatSelect" class="inp" onchange="onFormatChange()">
+            <option value="169" selected>FHD 16:9 가로형 (1920×1080)</option>
+            <option value="916">Shorts 9:16 세로형 (1080×1920)</option>
+          </select></div>
+        <div><label class="lb">장면 수</label>
+          <select id="sceneCountSelect" class="inp">
+            <option value="5" selected>5장면 (약 1분)</option><option value="7">7장면 (약 1.5분)</option><option value="9">9장면 (약 2분)</option>
+          </select></div>
+        <div><label class="lb">디자인 테마</label>
+          <select id="themeSelect" class="inp" onchange="redrawPreview()">
+            <option value="auto" selected>자동 (카테고리별)</option><option value="navy">비즈니스 네이비</option><option value="white">화이트 클린</option><option value="teal">테크 틸</option><option value="safety">현장 안전 (옐로)</option>
+          </select></div>
+      </div>
 
-    function syncSummaryCard() {
-      const title = document.getElementById('videoTitle').value || document.getElementById('topicInput').value;
-      const voiceVal = document.getElementById('voiceSelect').value.replace('ko-KR-', '');
-      const privText = document.getElementById('privacySelect').options[document.getElementById('privacySelect').selectedIndex].text;
-      document.getElementById('summaryTitle').innerText = title;
-      document.getElementById('summaryVoice').innerText = `FHD 1920×1080 · ${voiceVal}`;
-      document.getElementById('summaryPrivacy').innerText = privText;
-    }
-
-    function updateStatusBadge() {
-      const g = localStorage.getItem(STORAGE_KEYS.gemini);
-      const t = localStorage.getItem(STORAGE_KEYS.tts);
-      const o = localStorage.getItem(STORAGE_KEYS.oauth);
-      const btn = document.getElementById('settingsBtn');
-      if (g && t && o) {
-        btn.innerText = '● [설정] API · OAuth 연결됨';
-        btn.className = 'bg-emerald-950 text-emerald-300 text-sm font-semibold px-3.5 py-2 rounded-lg border border-emerald-700 transition';
-      } else {
-        btn.innerText = '● [설정] API · OAuth';
-        btn.className = 'bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold px-3.5 py-2 rounded-lg border border-slate-600 transition';
-      }
-    }
-
-    function openSettings() {
-      document.getElementById('settingsModal').classList.remove('hidden');
-      document.getElementById('settingsModal').classList.add('flex');
-    }
-
-    function closeSettings() {
-      document.getElementById('settingsModal').classList.add('hidden');
-      document.getElementById('settingsModal').classList.remove('flex');
-    }
-
-    function saveSettings() {
-      localStorage.setItem(STORAGE_KEYS.gemini, document.getElementById('geminiKeyInput').value.trim());
-      localStorage.setItem(STORAGE_KEYS.tts, document.getElementById('ttsKeyInput').value.trim());
-      localStorage.setItem(STORAGE_KEYS.oauth, document.getElementById('oauthClientInput').value.trim());
-      updateStatusBadge();
-      closeSettings();
-      log('API 키 및 OAuth 클라이언트 ID가 저장되었습니다.', 'text-emerald-400');
-    }
-
-    function setTopic(text) {
-      document.getElementById('topicInput').value = text;
-      syncSummaryCard();
-    }
-
-    async function synthesizeSpeech(text) {
-      const ttsKey = localStorage.getItem(STORAGE_KEYS.tts);
-      if (!ttsKey) throw new Error('Google Cloud TTS API 키가 설정되지 않았습니다.');
-      const voiceName = document.getElementById('voiceSelect').value;
-      const speakingRate = parseFloat(document.getElementById('rateRange').value);
-
-      const res = await fetch(`https://texttospeech.googleapis.com/v1/text:synthesize?key=${encodeURIComponent(ttsKey)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          input: { text },
-          voice: { languageCode: 'ko-KR', name: voiceName },
-          audioConfig: { audioEncoding: 'MP3', speakingRate }
-        })
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error?.message || 'Google Cloud TTS 호출 오류');
-      return data.audioContent;
-    }
-
-    async function previewVoice() {
-      try {
-        log('선택한 한국어 성우 음성을 생성 중입니다...', 'text-sky-400');
-        const b64 = await synthesizeSpeech('안녕하세요, 인시스튜브 스튜디오입니다. 자연스러운 한국어 성우 음성으로 자동 영상을 제작합니다.');
-        const audio = new Audio('data:audio/mp3;base64,' + b64);
-        await audio.play();
-        log('성우 미리듣기 재생 완료.', 'text-emerald-400');
-      } catch (e) {
-        alert('성우 미리듣기 오류: ' + e.message);
-        log('오류: ' + e.message, 'text-rose-400');
-      }
-    }
-
-    async function generateScriptWithGemini(topic) {
-      const geminiKey = localStorage.getItem(STORAGE_KEYS.gemini);
-      if (!geminiKey) throw new Error('Gemini API 키가 설정되지 않았습니다.');
-
-      const prompt = `주제: "${topic}"
-위 주제로 유튜브 정보/교육 영상용 JSON을 작성하세요. 반드시 순수 JSON만 출력하세요.
-형식:
-{
-  "hook": "0~15초 도입부 후킹 문구",
-  "retention": "중반 시청 지속 장치 문구",
-  "cta": "구독 및 다음 영상 유도 문구",
-  "title": "클릭을 유도하는 유튜브 제목",
-  "description": "유튜브 영상 설명 2~3줄",
-  "tags": ["태그1", "태그2", "태그3", "인시스"],
-  "scenes": [
-    { "step": "01 도입부 후킹", "headline": "화면 큰 제목(15자 이내)", "subtext": "화면 보조 요약(30자 이내)", "narration": "성우가 읽을 자연스러운 구어체 대본 2문장" },
-    { "step": "02 핵심 포인트 1", "headline": "...", "subtext": "...", "narration": "..." },
-    { "step": "03 핵심 포인트 2", "headline": "...", "subtext": "...", "narration": "..." },
-    { "step": "04 실전 적용 팁", "headline": "...", "subtext": "...", "narration": "..." },
-    { "step": "05 요약 및 마무리", "headline": "...", "subtext": "...", "narration": "..." }
-  ]
-}`;
-
-      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(geminiKey)}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig: { responseMimeType: 'application/json' }
-        })
-      });
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error?.message || 'Gemini API 호출 오류');
-      return JSON.parse(data.candidates[0].content.parts[0].text);
-    }
-
-    function drawPreviewFrame(headline, subtext, badgeText) {
-      const canvas = document.getElementById('videoCanvas');
-      const ctx = canvas.getContext('2d');
-      const grad = ctx.createLinearGradient(0, 0, 1920, 1080);
-      grad.addColorStop(0, '#090d16');
-      grad.addColorStop(1, '#1e293b');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 1920, 1080);
-
-      ctx.strokeStyle = '#3b82f6';
-      ctx.lineWidth = 8;
-      ctx.strokeRect(60, 60, 1800, 960);
-
-      ctx.fillStyle = '#2563eb';
-      ctx.fillRect(120, 120, 260, 64);
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 34px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(badgeText, 250, 164);
-
-      ctx.fillStyle = '#94a3b8';
-      ctx.font = 'bold 32px sans-serif';
-      ctx.textAlign = 'right';
-      ctx.fillText('InsysTube Studio', 1780, 164);
-
-      ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 80px sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(headline, 960, 490);
-
-      ctx.fillStyle = '#38bdf8';
-      ctx.font = '44px sans-serif';
-      ctx.fillText(subtext, 960, 615);
-
-      ctx.fillStyle = '#64748b';
-      ctx.font = '30px sans-serif';
-      ctx.fillText('FHD 1920×1080 · InsysTube 자동 제작', 960, 940);
-    }
-
-    async function renderFhdVideo(scenes) {
-      const canvas = document.getElementById('videoCanvas');
-      const stream = canvas.captureStream(30);
-      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      const dest = audioCtx.createMediaStreamDestination();
-      const combinedStream = new MediaStream([
-        ...stream.getVideoTracks(),
-        ...dest.stream.getAudioTracks()
-      ]);
-
-      const recorder = new MediaRecorder(combinedStream, { mimeType: 'video/webm;codecs=vp9,opus' });
-      const chunks = [];
-      recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
-
-      const stopped = new Promise(resolve => {
-        recorder.onstop = () => {
-          generatedVideoBlob = new Blob(chunks, { type: 'video/webm' });
-          resolve();
-        };
-      });
-
-      recorder.start();
-
-      for (let i = 0; i < scenes.length; i++) {
-        const sc = scenes[i];
-        const pct = Math.round(((i + 1) / scenes.length) * 100);
-        setAgentProgress(4, pct, '합성중', 'text-[11px] px-2 py-0.5 rounded bg-blue-950 text-blue-300');
-        log(`장면 ${i + 1}/5 성우 합성 및 녹화 중...`, 'text-sky-400');
-
-        const b64 = await synthesizeSpeech(sc.narration);
-        const binary = atob(b64);
-        const bytes = new Uint8Array(binary.length);
-        for (let j = 0; j < binary.length; j++) bytes[j] = binary.charCodeAt(j);
-        const audioBuffer = await audioCtx.decodeAudioData(bytes.buffer);
-
-        const source = audioCtx.createBufferSource();
-        source.buffer = audioBuffer;
-        source.connect(dest);
-
-        const durationMs = (audioBuffer.duration + 0.5) * 1000;
-        const startTime = performance.now();
-        source.start();
-
-        await new Promise(resolve => {
-          function frame() {
-            drawPreviewFrame(sc.headline, sc.subtext, `SCENE 0${i + 1} / 05`);
-            if (performance.now() - startTime < durationMs) {
-              requestAnimationFrame(frame);
-            } else {
-              resolve();
-            }
-          }
-          frame();
-        });
-      }
-
-      recorder.stop();
-      await stopped;
-      await audioCtx.close();
-      setAgentProgress(4, 100, '완료', 'text-[11px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-300');
-    }
-
-    async function runFullPipeline() {
-      const topic = document.getElementById('topicInput').value.trim();
-      if (!topic) return alert('주제를 입력하세요.');
-      const btn = document.getElementById('runBtn');
-      btn.disabled = true;
-      startTimeMs = performance.now();
-
-      try {
-        setAgentProgress(1, 100, '완료', 'text-[11px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-300');
-        setAgentProgress(2, 60, '기획중', 'text-[11px] px-2 py-0.5 rounded bg-blue-950 text-blue-300');
-        log(`주제 "${topic}" 기획 및 대본 생성 시작...`, 'text-sky-400');
-
-        const plan = await generateScriptWithGemini(topic);
-        setAgentProgress(2, 100, '완료', 'text-[11px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-300');
-        setAgentProgress(3, 100, '완료', 'text-[11px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-300');
-
-        if (plan.hook) document.getElementById('hookText').innerText = `"${plan.hook}"`;
-        if (plan.retention) document.getElementById('retentionText').innerText = plan.retention;
-        if (plan.cta) document.getElementById('ctaText').innerText = plan.cta;
-
-        document.getElementById('videoTitle').value = plan.title || topic;
-        document.getElementById('videoDesc').value = plan.description || '';
-        document.getElementById('videoTags').value = (plan.tags || []).join(', ');
-        generatedScenes = plan.scenes || [];
-        syncSummaryCard();
-        document.getElementById('sampleBadge').innerText = 'AI 생성 완료';
-
-        document.getElementById('scenesContainer').innerHTML = generatedScenes.map((s, i) => `
-          <div class="sub-card p-3.5 space-y-1">
-            <div class="flex justify-between text-xs">
-              <span class="font-bold text-blue-400">STEP 0${i + 1} · ${s.step}</span>
-              <span class="text-slate-500 font-mono">00:00:${String(i * 12).padStart(2,'0')},000 --&gt; 00:00:${String((i + 1) * 12).padStart(2,'0')},000</span>
-            </div>
-            <div class="text-xs font-semibold text-white">${s.headline}</div>
-            <div class="text-xs text-slate-400">${s.narration}</div>
+      <div class="sub stack">
+        <div class="card-h" style="margin:0">
+          <b style="font-size:.88rem;color:var(--navy)">🎙 Google Cloud TTS 한국어 성우</b>
+          <button class="btn btn-line btn-sm" onclick="previewVoice()">▶ 성우 미리듣기</button>
+        </div>
+        <div class="grid2">
+          <div><label class="lb">AI 성우 모델</label>
+            <select id="voiceSelect" class="inp" onchange="syncSummary()">
+              <option value="ko-KR-Neural2-A" selected>Neural2-A (여성 아나운서 톤 - 추천)</option>
+              <option value="ko-KR-Neural2-B">Neural2-B (여성 차분한 해설 톤)</option>
+              <option value="ko-KR-Neural2-C">Neural2-C (남성 신뢰감 톤 - 추천)</option>
+              <option value="ko-KR-Wavenet-A">Wavenet-A (여성 밝은 안내 톤)</option>
+              <option value="ko-KR-Wavenet-B">Wavenet-B (여성 표준 내레이션)</option>
+              <option value="ko-KR-Wavenet-C">Wavenet-C (남성 뉴스 브리핑 톤)</option>
+              <option value="ko-KR-Wavenet-D">Wavenet-D (남성 중저음 해설 톤)</option>
+              <option value="ko-KR-Standard-A">Standard-A (여성 기본 톤)</option>
+              <option value="ko-KR-Chirp3-HD-Aoede">Chirp3-HD Aoede (여성 고품질·최신)</option>
+              <option value="ko-KR-Chirp3-HD-Charon">Chirp3-HD Charon (남성 고품질·최신)</option>
+            </select></div>
+          <div>
+            <label class="lb">말하기 속도 <b id="rateVal" style="color:var(--pri)">1.00x</b></label>
+            <input type="range" id="rateRange" min="0.85" max="1.25" step="0.05" value="1.00" style="width:100%" oninput="$('rateVal').textContent=parseFloat(this.value).toFixed(2)+'x'">
           </div>
-        `).join('');
+        </div>
+        <div class="grid2">
+          <div>
+            <label class="lb">배경음악 (선택 · mp3/wav 파일)</label>
+            <input type="file" id="bgmFile" accept="audio/*" class="inp" style="padding:4px" onchange="onBgmFile(this)">
+            <div class="hint" id="bgmInfo">없음 — 저작권 무료 음원만 사용하세요</div>
+          </div>
+          <div>
+            <label class="lb">배경음악 볼륨 <b id="bgmVolVal" style="color:var(--pri)">15%</b> <span class="hint">(내레이션 중 자동 감소)</span></label>
+            <input type="range" id="bgmVol" min="0" max="0.5" step="0.01" value="0.15" style="width:100%" oninput="$('bgmVolVal').textContent=Math.round(this.value*100)+'%'">
+          </div>
+        </div>
+      </div>
 
-        await renderFhdVideo(generatedScenes);
+      <div class="sub">
+        <div class="grid2">
+          <label class="chk"><input type="checkbox" id="optTrend" checked> Agent 1 트렌드 분석 (Google 검색 연동)</label>
+          <label class="chk"><input type="checkbox" id="optImages"> 장면별 AI 이미지 생성 (Gemini 이미지, 추가 비용)</label>
+          <label class="chk"><input type="checkbox" id="optBurn" checked onchange="redrawPreview()"> 자막을 영상 화면에 표시</label>
+          <label class="chk"><input type="checkbox" id="optMonitor"> 렌더링 중 소리 함께 듣기</label>
+          <label class="chk"><input type="checkbox" id="optAutoUpload"> 완료 후 YouTube 자동 업로드 (연결 필요)</label>
+        </div>
+      </div>
 
-        document.getElementById('dlVideoBtn').disabled = false;
-        document.getElementById('ytUploadBtn').disabled = false;
-        setAgentProgress(5, 100, '업로드 대기', 'text-[11px] px-2 py-0.5 rounded bg-amber-950 text-amber-300');
-        log('FHD 영상 합성 완료! 다운로드하거나 YouTube 직접 업로드를 진행하세요.', 'text-emerald-400');
-      } catch (e) {
-        alert('실행 오류: ' + e.message);
-        log('오류 발생: ' + e.message, 'text-rose-400');
-      } finally {
-        btn.disabled = false;
-      }
+      <button class="btn btn-pri btn-lg btn-block" id="runBtn" onclick="runAll()">⚡ 전체 자동 실행 (트렌드 → 기획 → 대본 → 성우·자막·썸네일 → FHD 영상)</button>
+      <div class="gridb">
+        <button class="btn btn-line" id="scriptBtn" onclick="runScriptOnly()">① 대본만 생성</button>
+        <button class="btn btn-line" id="renderBtn" onclick="runRenderOnly()">② 수정한 대본으로 영상 렌더링</button>
+      </div>
+      <button class="btn btn-stop btn-block" id="stopBtn" onclick="stopRun()" disabled>■ 작업 중지</button>
+    </section>
+
+    <!-- 2. Agent 1-3 결과 -->
+    <section class="card stack" id="planCard">
+      <div class="card-h">
+        <div><div class="eyebrow">AGENT 1–3 결과 · 검토 및 수정</div><h2>2. 후킹 기획 · SEO · 장면별 대본</h2></div>
+        <div class="actions">
+          <button class="btn btn-line btn-sm" onclick="downloadSrt()">📄 SRT 다운로드</button>
+          <button class="btn btn-line btn-sm" id="copyBtn1" onclick="copyMetadata(this)">📋 제목·설명 복사</button>
+        </div>
+      </div>
+
+      <div class="plan3">
+        <div class="sub"><b class="c-hook">⚡ 0~15초 도입부 후킹</b><div id="hookText">-</div></div>
+        <div class="sub"><b class="c-ret">◎ 중반 시청 지속 장치</b><div id="retentionText">-</div></div>
+        <div class="sub"><b class="c-cta">▲ 구독·다음 영상 유도</b><div id="ctaText">-</div></div>
+      </div>
+
+      <details class="trend sub" id="trendBox" hidden><summary>🔎 Agent 1 트렌드·검색 의도 분석 결과 보기</summary><pre id="trendText"></pre></details>
+
+      <div class="grid2">
+        <div><label class="lb">유튜브 영상 제목 <span class="count" id="titleCount">0/100</span></label>
+          <input type="text" id="videoTitle" class="inp" maxlength="100" oninput="syncSummary()"></div>
+        <div><label class="lb">검색 태그 (쉼표 구분)</label>
+          <input type="text" id="videoTags" class="inp"></div>
+      </div>
+      <div><label class="lb">유튜브 설명란</label>
+        <textarea id="videoDesc" rows="4" class="inp"></textarea>
+        <div class="hint" id="chapterHint">챕터 타임스탬프는 렌더링 후 실제 음성 길이로 자동 계산되어 업로드·복사 시 추가됩니다.</div>
+      </div>
+      <div class="grid2">
+        <div><label class="lb">썸네일 문구 (줄바꿈 = 2줄)</label>
+          <textarea id="thumbText" rows="2" class="inp" oninput="drawThumbnail()"></textarea></div>
+        <div><label class="lb">고정 댓글 추천 문구</label>
+          <textarea id="pinnedComment" rows="2" class="inp"></textarea></div>
+      </div>
+
+      <div>
+        <div class="card-h" style="margin-bottom:4px"><b style="font-size:.88rem;color:var(--navy)">🎬 장면별 대본 (직접 수정 가능)</b><span class="hint" id="sceneDirty"></span></div>
+        <div id="scenesBox"></div>
+      </div>
+    </section>
+
+    <!-- 3. 렌더링 & 업로드 -->
+    <section class="card stack" id="renderCard">
+      <div class="card-h">
+        <div><div class="eyebrow">AGENT 4–5 · 렌더링 & 승인 업로드</div><h2 id="renderTitle">3. FHD (1920×1080) 렌더링 & InsysTube 업로드</h2></div>
+      </div>
+      <div class="preview" id="previewWrap"><canvas id="videoCanvas" width="1920" height="1080"></canvas></div>
+      <div class="sub stack">
+        <div class="grid2">
+          <div><label class="lb">유튜브 카테고리</label>
+            <select id="ytCategory" class="inp">
+              <option value="27" selected>교육 (Education)</option><option value="28">과학기술 (Science & Technology)</option><option value="22">인물/블로그 (People & Blogs)</option>
+            </select></div>
+          <div><label class="lb">예약 공개 일시 (선택 · 비우면 즉시)</label>
+            <input type="datetime-local" id="publishAt" class="inp"></div>
+        </div>
+        <div class="grid2">
+          <label class="chk"><input type="checkbox" id="optThumbUp" checked> 맞춤 썸네일 함께 업로드</label>
+          <label class="chk"><input type="checkbox" id="optCapUp" checked> 한국어 자막(SRT) 함께 업로드</label>
+          <label class="chk"><input type="checkbox" id="optChapters" checked> 설명란에 챕터 타임스탬프 추가</label>
+        </div>
+      </div>
+      <button class="btn btn-red btn-lg btn-block" id="ytUploadBtn" onclick="uploadClick()" disabled>🚀 승인 · InsysTube 채널로 업로드</button>
+      <div class="bar" id="upBarWrap" hidden><i id="upBar"></i></div>
+    </section>
+  </div>
+
+  <!-- ===== 우측 모니터 (항상 표시) ===== -->
+  <aside id="rightMonitor" class="col">
+    <section class="card">
+      <div class="card-h" style="border-bottom:1px solid #edf1f6;padding-bottom:8px">
+        <div><div class="eyebrow">LIVE PROGRESS & DELIVERABLES</div><h2>● 실시간 에이전트 진행 모니터</h2></div>
+        <div style="text-align:right"><div class="hint">총 진행률</div><div class="big-pct" id="monitorPercent">0%</div></div>
+      </div>
+      <div id="agentList"></div>
+    </section>
+
+    <section class="card stack">
+      <div class="card-h" style="margin:0"><h2>📦 최신 결과물 & 다운로드</h2><span class="tag st-wait" id="sampleBadge">대기</span></div>
+      <div class="sub">
+        <div class="kv"><span>유튜브 제목</span><span id="summaryTitle">-</span></div>
+        <div class="kv"><span>화질 / 성우</span><span id="summaryVoice">-</span></div>
+        <div class="kv"><span>공개 설정</span><span id="summaryPrivacy">-</span></div>
+        <div class="kv"><span>영상 길이</span><span id="summaryDur">-</span></div>
+      </div>
+      <video class="review" id="reviewVideo" controls playsinline hidden></video>
+      <div><label class="lb">썸네일 미리보기 (1920×1080)</label><img class="thumb" id="thumbImg" alt="썸네일 미리보기"></div>
+      <div class="gridb">
+        <button class="btn btn-green" id="dlVideoBtn" onclick="downloadVideo()" disabled>🎬 동영상 저장</button>
+        <button class="btn btn-line" onclick="downloadThumb()">🖼 썸네일 저장</button>
+        <button class="btn btn-line" onclick="downloadSrt()">📄 SRT 자막 저장</button>
+        <button class="btn btn-line" id="copyBtn2" onclick="copyMetadata(this)">📋 제목·설명 복사</button>
+      </div>
+      <div class="result-link" id="ytResult" hidden></div>
+    </section>
+
+    <section class="card stack">
+      <div class="card-h" style="margin:0"><h2>🗂 제작 이력</h2>
+        <div class="actions"><span class="tag st-wait" id="fbStatus">로컬 저장</span>
+          <button class="btn btn-line btn-sm" id="fbLoginBtn" onclick="fbLogin()" hidden>Firebase 로그인</button></div>
+      </div>
+      <div class="hist" id="historyBox"><div class="hint">제작 이력이 없습니다.</div></div>
+    </section>
+
+    <section class="card">
+      <div class="card-h" style="margin-bottom:6px"><h2>🧾 실시간 실행 로그</h2><span class="mono hint" id="elapsedText">경과: 0.0초</span></div>
+      <div class="log" id="logBox"></div>
+    </section>
+  </aside>
+</main>
+
+<footer class="foot"><span>인시스 <b>AI혁신 연구개발실</b> · ys.kim@in-sys.co.kr</span><span>InsysTube Studio <b id="verFoot">v3.0</b></span></footer>
+
+<!-- 설정 모달 -->
+<div class="modal" id="settingsModal" onclick="if(event.target===this)closeSettings()">
+  <div class="modal-box stack">
+    <div class="card-h" style="border-bottom:1px solid #edf1f6;padding-bottom:8px;margin:0">
+      <h3>⚙ API · OAuth · Firebase 설정 <span class="ver" id="verModal">v3.0</span></h3>
+      <button class="btn btn-line btn-sm" onclick="closeSettings()">✕ 닫기</button>
+    </div>
+    <div class="hint">모든 키는 이 브라우저(localStorage)에만 저장되며 코드·Firebase에 기록되지 않습니다.</div>
+    <div><label class="lb">1. Gemini API 키 (AI Studio · 대본/분석/이미지)</label><input type="password" id="geminiKeyInput" class="inp mono" placeholder="AIzaSy..." autocomplete="off"></div>
+    <div><label class="lb">2. Google Cloud TTS API 키 (성우 음성)</label><input type="password" id="ttsKeyInput" class="inp mono" placeholder="AIzaSy..." autocomplete="off"></div>
+    <div><label class="lb">3. YouTube OAuth 2.0 클라이언트 ID (InsysTube-Web)</label><input type="text" id="oauthClientInput" class="inp mono" placeholder="820283579102-xxxx.apps.googleusercontent.com" autocomplete="off"></div>
+    <div class="grid2">
+      <div><label class="lb">대본 모델</label><input type="text" id="modelInput" class="inp mono" placeholder="gemini-2.5-flash"></div>
+      <div><label class="lb">이미지 모델</label><input type="text" id="imgModelInput" class="inp mono" placeholder="gemini-2.5-flash-image"></div>
+    </div>
+    <div><label class="lb">채널명 (영상·썸네일 표시)</label><input type="text" id="channelInput" class="inp" placeholder="InsysTube"></div>
+    <div><label class="lb">4. Firebase 설정 (선택 · 제작 이력 저장) — 콘솔의 firebaseConfig 객체 붙여넣기</label>
+      <textarea id="firebaseInput" rows="4" class="inp mono" placeholder='{ apiKey: "...", authDomain: "...", projectId: "...", appId: "..." }'></textarea>
+      <details class="trend"><summary>Firestore 보안 규칙 (로그인 사용자 본인 데이터만 허용)</summary><pre class="mono" style="font-size:.72rem">rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    match /insystube_projects/{id} {
+      allow create: if request.auth != null &amp;&amp; request.resource.data.uid == request.auth.uid;
+      allow read, update, delete: if request.auth != null &amp;&amp; resource.data.uid == request.auth.uid;
     }
+  }
+}</pre></details>
+    </div>
+    <div class="sub hint" id="testResult">[연결 테스트]로 Gemini·TTS 키 유효성을 확인할 수 있습니다.</div>
+    <div class="actions" style="justify-content:flex-end">
+      <button class="btn btn-stop" onclick="clearSettings()">키 전체 삭제</button>
+      <button class="btn btn-line" onclick="testKeys()">연결 테스트</button>
+      <button class="btn btn-pri" onclick="saveSettings()">설정 저장</button>
+    </div>
+  </div>
+</div>
 
-    function downloadVideo() {
-      if (!generatedVideoBlob) return;
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(generatedVideoBlob);
-      a.download = `InsysTube_${Date.now()}.webm`;
-      a.click();
-      log('FHD 동영상을 저장했습니다.', 'text-emerald-400');
+<script>
+'use strict';
+/* ================= 기본 설정 ================= */
+const APP_VERSION = 'v3.0';
+const SK = { gemini:'insystube_gemini_key', tts:'insystube_tts_key', oauth:'insystube_oauth_client', firebase:'insystube_firebase_cfg',
+  model:'insystube_gemini_model', imgModel:'insystube_img_model', channel:'insystube_channel', view:'insystube_view', history:'insystube_history' };
+const LEGACY = { gemini:'insystube_gemini_key_v24', tts:'insystube_tts_key_v24', oauth:'insystube_oauth_client_v24' };
+const DEF_MODEL = 'gemini-2.5-flash', DEF_IMG = 'gemini-2.5-flash-image';
+const YT_SCOPES = 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly https://www.googleapis.com/auth/youtube.force-ssl';
+const GIS_SRC = 'https://accounts.google.com/gsi/client';
+const FB_VER = '10.12.2', FB_COL = 'insystube_projects';
+const CAT_THEME = { '구글·IT기초교육':'navy', 'AI 업무자동화':'teal', '현장 안전·품질':'safety', '사내 온보딩':'white' };
+const THEMES = {
+  navy:  { bg1:'#0b1a33', bg2:'#1e3a5f', fg:'#ffffff', sub:'#c7d2e0', accent:'#f5b301', badgeBg:'#f5b301', badgeFg:'#0b1a33', dot:'#5fb3ff', deco:'rgba(95,179,255,0.10)', stroke:'rgba(0,0,0,0.55)' },
+  white: { bg1:'#ffffff', bg2:'#e6edf7', fg:'#13294b', sub:'#475569', accent:'#1d4ed8', badgeBg:'#13294b', badgeFg:'#ffffff', dot:'#1d4ed8', deco:'rgba(29,78,216,0.07)', stroke:'rgba(255,255,255,0.95)' },
+  teal:  { bg1:'#06302c', bg2:'#0f5c55', fg:'#ffffff', sub:'#cdeee8', accent:'#fde047', badgeBg:'#fde047', badgeFg:'#06302c', dot:'#5eead4', deco:'rgba(94,234,212,0.10)', stroke:'rgba(0,0,0,0.55)' },
+  safety:{ bg1:'#1a1a1a', bg2:'#2f2b23', fg:'#ffffff', sub:'#e7dfcf', accent:'#f59e0b', badgeBg:'#f59e0b', badgeFg:'#1a1a1a', dot:'#f59e0b', deco:'rgba(245,158,11,0.10)', stroke:'rgba(0,0,0,0.6)', stripe:true }
+};
+const AGENTS = [
+  ['트렌드·후킹 분석 에이전트','Google 검색 기반 검색 의도·연관 키워드·0~15초 후킹 도출'],
+  ['기획·대본 에이전트','장면 구조 설계, 성우 대본, 화면 문구 작성 (Gemini)'],
+  ['SEO·자막 에이전트','제목·태그·설명·해시태그·썸네일 문구, SRT 자막 타이밍'],
+  ['FHD 영상·음성·썸네일 합성 에이전트','Cloud TTS 성우 + 배경음악 믹싱, 장면 애니메이션 녹화'],
+  ['승인 및 InsysTube 업로드 에이전트','검토 후 YouTube 업로드 · 썸네일 · 자막 · 예약 공개']
+];
+const SAMPLE = {
+  hook:'메모가 수첩·메신저·포스트잇에 흩어져 있나요? 3분만 투자하면 PC와 스마트폰 어디서든 1초 만에 찾습니다.',
+  retention:'단계별 체크리스트 + "여기까지만 해도 절반 성공" 중간 성취 포인트 배치',
+  cta:'다음 편 "크롬 즐겨찾기 자동 동기화"로 연결 · 구독과 알림 설정 유도',
+  title:'구글 킵(Google Keep) 업무메모 3분 정리법 | 흩어진 메모 1초 만에 찾기',
+  description:'흩어진 업무 메모를 구글 킵(Google Keep)으로 3분 만에 체계화하는 실전 가이드입니다.\n라벨·색상 분류, 체크리스트, 알림까지 한 번에 정리합니다.\n※ 비밀번호는 메모 대신 Google 비밀번호 관리자에 보관하세요.',
+  tags:['구글킵','Google Keep','업무메모','메모정리','스마트워크','구글워크스페이스','업무효율','인시스','InsysTube'],
+  hashtags:['#구글킵','#업무효율','#InsysTube'],
+  thumbnailText:'흩어진 메모\n3분 정리',
+  pinnedComment:'여러분은 업무 메모를 어디에 정리하시나요? 댓글로 나만의 팁을 공유해 주세요!',
+  scenes:[
+    { step:'도입부 후킹', headline:'메모, 아직도 흩어져 있나요?', subtext:'구글 킵 3분 세팅으로 1초 만에 찾기', bullets:['수첩·포스트잇 분실 위험','PC·폰 어디서나 확인','3분이면 세팅 완료'], narration:'안녕하세요, 인시스튜브입니다. 업무 메모가 수첩, 메신저, 포스트잇에 흩어져 있어서 찾느라 시간 쓰신 적 있으시죠? 딱 3분만 따라 하시면 PC와 스마트폰 어디서든 1초 만에 찾을 수 있습니다.', imagePrompt:'office desk with scattered sticky notes and a smartphone showing a tidy notes app' },
+    { step:'핵심 포인트 1', headline:'라벨로 업무별 분류', subtext:'프로젝트·거래처별 라벨 만들기', bullets:['라벨 3~5개로 시작','색상으로 긴급도 구분','검색창에서 라벨 필터'], narration:'먼저 라벨 기능으로 업무별 폴더를 만듭니다. 프로젝트나 거래처 이름으로 라벨을 서너 개 만들고, 급한 메모는 빨간색처럼 색상으로 구분하면 한눈에 들어옵니다.', imagePrompt:'colorful labeled folders organized neatly on a laptop screen' },
+    { step:'핵심 포인트 2', headline:'체크리스트와 알림', subtext:'할 일은 체크박스, 마감은 알림으로', bullets:['체크박스로 진행 관리','시간·장소 알림 설정','팀원과 메모 공유'], narration:'할 일 메모는 체크박스로 바꿔 두면 완료한 항목이 아래로 정리됩니다. 마감이 있는 일은 알림을 걸어 두세요. 여기까지만 해도 절반은 성공입니다.', imagePrompt:'checklist with check marks and a reminder bell icon' },
+    { step:'실전 적용 팁', headline:'비밀번호는 따로 보관', subtext:'메모 대신 Google 비밀번호 관리자', bullets:['메모앱 평문 저장 금지','비밀번호 관리자 자동완성','2단계 인증 함께 설정'], narration:'한 가지 꼭 기억하세요. 비밀번호는 메모에 그대로 적지 말고 구글 비밀번호 관리자에 저장해야 안전합니다. 2단계 인증까지 켜 두면 보안이 훨씬 튼튼해집니다.', imagePrompt:'shield with padlock protecting a laptop, cyber security concept' },
+    { step:'요약 및 마무리', headline:'오늘부터 3가지만', subtext:'라벨 · 체크리스트 · 비밀번호 관리자', bullets:['업무별 라벨 만들기','할 일은 체크박스로','비밀번호는 관리자에'], narration:'오늘 내용을 정리하면 라벨로 분류하고, 할 일은 체크리스트로, 비밀번호는 관리자에 보관하는 것입니다. 도움이 되셨다면 구독과 알림 설정 부탁드리고, 다음 영상에서 크롬 즐겨찾기 동기화로 찾아뵙겠습니다.', imagePrompt:'three simple icons tag, checklist, key on a clean desk' }
+  ]
+};
+
+/* ================= 상태 ================= */
+const S = { topic:'', trend:'', scenes:[], images:[], timeline:null, chapters:'', srt:'', videoBlob:null, videoMime:'', videoUrl:'',
+  ytToken:null, ytTokenExp:0, ytChannel:'', running:false, abort:false, actx:null, bgm:null, bgmName:'',
+  audioCache:new Map(), imgCache:new Map(), projectId:null, lastVideoId:'', clockTimer:null, startMs:0, fb:null, fbUser:null, renderedSig:'' };
+
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const pad2 = n => String(n).padStart(2, '0');
+const getKey = k => (localStorage.getItem(SK[k]) || '').trim();
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ABORT = '__ABORT__';
+function checkAbort(){ if (S.abort) throw new Error(ABORT); }
+function channelName(){ return getKey('channel') || 'InsysTube'; }
+function fmtClock(sec){ sec = Math.max(0, Math.floor(sec)); const m = Math.floor(sec/60), s = sec%60; return `${m}:${pad2(s)}`; }
+function fmtSrt(t){ const ms = Math.max(0, Math.round(t*1000)); const h = Math.floor(ms/3600000), m = Math.floor(ms%3600000/60000), s = Math.floor(ms%60000/1000); return `${pad2(h)}:${pad2(m)}:${pad2(s)},${String(ms%1000).padStart(3,'0')}`; }
+function stamp(){ const d = new Date(); return `${d.getFullYear()}${pad2(d.getMonth()+1)}${pad2(d.getDate())}_${pad2(d.getHours())}${pad2(d.getMinutes())}`; }
+
+/* ================= 초기화 ================= */
+window.addEventListener('DOMContentLoaded', () => {
+  ['verTop','verFoot','verModal'].forEach(id => $(id).textContent = APP_VERSION);
+  Object.keys(LEGACY).forEach(k => { if (!getKey(k) && localStorage.getItem(LEGACY[k])) localStorage.setItem(SK[k], localStorage.getItem(LEGACY[k])); });
+  $('agentList').innerHTML = AGENTS.map((a, i) => `<div class="agent"><div class="agent-h"><b>${i+1}. ${a[0]}</b><span class="tag st-wait" id="ag${i+1}Badge">대기중</span></div><p>${a[1]}</p><div class="bar"><i id="ag${i+1}Bar"></i></div><div class="stat" id="ag${i+1}Stat">0% (-)</div></div>`).join('');
+  setView(localStorage.getItem(SK.view) || 'mobile');
+  loadPlanToUI(SAMPLE, true);
+  updateStatusBadge();
+  onFormatChange();
+  syncSummary();
+  renderHistory();
+  log(`[시스템 준비] InsysTube Studio ${APP_VERSION} 로드 완료. 키워드를 입력하고 '전체 자동 실행'을 눌러주세요.`, 'info');
+  if (!getKey('gemini')) log('Gemini 키가 없으면 샘플 대본(데모)으로, TTS 키가 없으면 무음으로 제작됩니다. [⚙ 설정]에서 키를 등록하세요.', 'warn');
+  if (getKey('oauth')) loadScript(GIS_SRC).catch(() => {});
+  initFirebase();
+  if (document.fonts) document.fonts.ready.then(redrawPreview);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSettings(); });
+  $('scenesBox').addEventListener('input', onSceneEdit);
+});
+
+function setView(v){
+  v = v === 'pc' ? 'pc' : 'mobile';
+  document.body.classList.toggle('view-pc', v === 'pc');
+  document.body.classList.toggle('view-mobile', v === 'mobile');
+  $('vPc').classList.toggle('on', v === 'pc'); $('vMobile').classList.toggle('on', v === 'mobile');
+  localStorage.setItem(SK.view, v);
+}
+
+/* ================= 로그 / 진행 ================= */
+function log(msg, type = 'info'){
+  const box = $('logBox'); const d = new Date();
+  const line = document.createElement('div'); line.className = 'l-' + type;
+  line.textContent = `[${pad2(d.getHours())}:${pad2(d.getMinutes())}:${pad2(d.getSeconds())}] ${msg}`;
+  box.appendChild(line); box.scrollTop = box.scrollHeight;
+  while (box.children.length > 300) box.removeChild(box.firstChild);
+}
+const KIND = { wait:'st-wait', run:'st-run', done:'st-done', err:'st-err', hold:'st-hold' };
+function setAgent(i, pct, label, kind = 'run'){
+  pct = Math.max(0, Math.min(100, Math.round(pct)));
+  $(`ag${i}Bar`).style.width = pct + '%';
+  $(`ag${i}Bar`).style.background = kind === 'err' ? '#b91c1c' : kind === 'done' ? '#047857' : '';
+  $(`ag${i}Stat`).textContent = `${pct}% (${label})`;
+  const b = $(`ag${i}Badge`); b.textContent = label; b.className = 'tag ' + (KIND[kind] || KIND.run);
+  let t = 0; for (let n = 1; n <= 5; n++) t += parseFloat($(`ag${n}Bar`).style.width) || 0;
+  $('monitorPercent').textContent = Math.round(t / 5) + '%';
+}
+function resetAgents(){ for (let i = 1; i <= 5; i++) setAgent(i, 0, '대기중', 'wait'); }
+function failRunningAgents(){ for (let i = 1; i <= 5; i++) if ($(`ag${i}Badge`).className.includes('st-run')) setAgent(i, parseFloat($(`ag${i}Bar`).style.width) || 0, S.abort ? '중지됨' : '오류', S.abort ? 'hold' : 'err'); }
+
+function beginRun(){
+  S.running = true; S.abort = false; S.startMs = performance.now();
+  ['runBtn','scriptBtn','renderBtn','ytUploadBtn'].forEach(id => $(id).disabled = true);
+  $('stopBtn').disabled = false;
+  clearInterval(S.clockTimer);
+  S.clockTimer = setInterval(() => { $('elapsedText').textContent = `경과: ${((performance.now() - S.startMs)/1000).toFixed(1)}초`; }, 200);
+}
+function endRun(){
+  S.running = false;
+  ['runBtn','scriptBtn','renderBtn'].forEach(id => $(id).disabled = false);
+  $('ytUploadBtn').disabled = !S.videoBlob;
+  $('stopBtn').disabled = true;
+  clearInterval(S.clockTimer);
+  $('elapsedText').textContent = `경과: ${((performance.now() - S.startMs)/1000).toFixed(1)}초`;
+}
+function stopRun(){ if (!S.running) return; S.abort = true; log('■ 중지 요청 — 현재 단계를 정리하는 중입니다...', 'warn'); }
+function handleErr(e){
+  failRunningAgents();
+  if (e && e.message === ABORT) { log('작업이 사용자에 의해 중지되었습니다.', 'warn'); return; }
+  log('오류: ' + (e && e.message || e), 'err');
+  alert('실행 오류: ' + (e && e.message || e));
+}
+
+/* ================= 설정 ================= */
+function updateStatusBadge(){
+  const g = getKey('gemini'), t = getKey('tts'), o = getKey('oauth');
+  const btn = $('settingsBtn');
+  btn.textContent = (g && t && o) ? '⚙ 설정 ✓ 연결됨' : '⚙ 설정';
+  btn.className = 'btn ' + ((g && t && o) ? 'btn-ok' : 'btn-line');
+  const tag = $('modeTag');
+  if (g && t) { tag.textContent = '모드: Gemini + Cloud TTS 실시간'; tag.className = 'tag st-done'; }
+  else { tag.textContent = '모드: 데모 (' + (!g ? '샘플 대본' : '') + (!g && !t ? ' · ' : '') + (!t ? '무음' : '') + ')'; tag.className = 'tag st-hold'; }
+}
+function openSettings(){
+  $('geminiKeyInput').value = getKey('gemini'); $('ttsKeyInput').value = getKey('tts'); $('oauthClientInput').value = getKey('oauth');
+  $('modelInput').value = getKey('model'); $('imgModelInput').value = getKey('imgModel'); $('channelInput').value = getKey('channel');
+  $('firebaseInput').value = localStorage.getItem(SK.firebase) || '';
+  $('settingsModal').classList.add('open');
+}
+function closeSettings(){ $('settingsModal').classList.remove('open'); }
+function saveSettings(){
+  const fbTxt = $('firebaseInput').value.trim();
+  if (fbTxt) { try { parseFirebaseConfig(fbTxt); } catch (e) { return alert('Firebase 설정 형식 오류: ' + e.message); } }
+  const map = { gemini:'geminiKeyInput', tts:'ttsKeyInput', oauth:'oauthClientInput', model:'modelInput', imgModel:'imgModelInput', channel:'channelInput', firebase:'firebaseInput' };
+  Object.entries(map).forEach(([k, id]) => { const v = $(id).value.trim(); if (v) localStorage.setItem(SK[k], v); else localStorage.removeItem(SK[k]); });
+  updateStatusBadge(); closeSettings();
+  log('설정이 이 브라우저에 저장되었습니다.', 'ok');
+  if (getKey('oauth')) loadScript(GIS_SRC).catch(() => {});
+  if (fbTxt && !S.fb) initFirebase();
+  redrawPreview();
+}
+function clearSettings(){
+  if (!confirm('이 브라우저에 저장된 API 키·OAuth·Firebase 설정을 모두 삭제할까요?')) return;
+  ['gemini','tts','oauth','firebase'].forEach(k => localStorage.removeItem(SK[k]));
+  Object.values(LEGACY).forEach(k => localStorage.removeItem(k));
+  ['geminiKeyInput','ttsKeyInput','oauthClientInput','firebaseInput'].forEach(id => $(id).value = '');
+  updateStatusBadge(); log('저장된 키를 모두 삭제했습니다.', 'warn');
+}
+async function testKeys(){
+  const out = $('testResult'); const g = $('geminiKeyInput').value.trim(), t = $('ttsKeyInput').value.trim();
+  out.textContent = '테스트 중...'; const res = [];
+  if (g) { try { const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?pageSize=1&key=${encodeURIComponent(g)}`); res.push(r.ok ? '✅ Gemini 키 정상' : `❌ Gemini 키 오류 (HTTP ${r.status})`); } catch (e) { res.push('❌ Gemini 연결 실패: ' + e.message); } } else res.push('— Gemini 키 미입력');
+  if (t) { try { const r = await fetch(`https://texttospeech.googleapis.com/v1/voices?languageCode=ko-KR&key=${encodeURIComponent(t)}`); res.push(r.ok ? '✅ TTS 키 정상' : `❌ TTS 키 오류 (HTTP ${r.status})`); } catch (e) { res.push('❌ TTS 연결 실패: ' + e.message); } } else res.push('— TTS 키 미입력');
+  out.textContent = res.join('  ·  ');
+}
+
+/* ================= 공통 API ================= */
+async function postJson(url, body, retries = 2){
+  for (let a = 0; ; a++) {
+    checkAbort();
+    const res = await fetch(url, { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(body) });
+    let data = {}; try { data = await res.json(); } catch (e) {}
+    if (res.ok) return data;
+    const msg = (data.error && data.error.message) || `HTTP ${res.status}`;
+    if (a < retries && [429, 500, 502, 503, 504].includes(res.status)) { log(`일시 오류(${res.status}) — ${a+1}회 재시도합니다.`, 'warn'); await sleep(2000 * (a + 1)); continue; }
+    const err = new Error(msg); err.status = res.status; throw err;
+  }
+}
+const gemUrl = model => `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(getKey('gemini'))}`;
+const partsText = d => ((d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts) || []).map(p => p.text || '').join('');
+function loadScript(src){
+  return new Promise((resolve, reject) => {
+    const ex = document.querySelector(`script[src="${src}"]`);
+    if (ex) { if (ex.dataset.loaded) return resolve(); ex.addEventListener('load', () => resolve()); ex.addEventListener('error', () => reject(new Error('스크립트 로드 실패'))); return; }
+    const s = document.createElement('script'); s.src = src; s.async = true; s.dataset.dynamic = '1';
+    s.onload = () => { s.dataset.loaded = '1'; resolve(); }; s.onerror = () => reject(new Error('스크립트 로드 실패: ' + src));
+    document.head.appendChild(s);
+  });
+}
+
+/* ================= Agent 1: 트렌드 분석 ================= */
+function ctxInfo(){
+  return { category:$('categorySelect').value, audience:$('audienceSelect').value === 'external' ? '외부 공개 (일반 시청자)' : '사내 교육 (임직원)',
+    n:parseInt($('sceneCountSelect').value, 10) || 5, fmt:$('formatSelect').value };
+}
+async function agentTrend(topic){
+  const c = ctxInfo();
+  const prompt = `당신은 한국 유튜브 교육 채널 기획 분석가입니다.\n주제: "${topic}"\n카테고리: ${c.category} / 시청 대상: ${c.audience}\n최신 검색 동향을 참고해 아래 항목을 한국어로 간결하게 정리하세요(항목당 1~2줄, 총 15줄 이내).\n1) 핵심 시청자와 검색 의도\n2) 지금 관심이 높은 연관 검색 키워드 5개\n3) 0~15초 후킹 아이디어 3개\n4) 시청 지속을 위한 구성 포인트 2개\n5) 피해야 할 오해·주의점`;
+  try { return partsText(await postJson(gemUrl(getKey('model') || DEF_MODEL), { contents:[{ parts:[{ text:prompt }] }], tools:[{ google_search:{} }] }, 1)); }
+  catch (e) {
+    if (e.message === ABORT) throw e;
+    log('검색 연동 분석 실패 → 일반 분석으로 전환: ' + e.message, 'warn');
+    return partsText(await postJson(gemUrl(getKey('model') || DEF_MODEL), { contents:[{ parts:[{ text:prompt }] }] }, 1));
+  }
+}
+
+/* ================= Agent 2·3: 대본 & SEO ================= */
+const SCRIPT_SCHEMA = { type:'OBJECT', properties:{
+  hook:{type:'STRING'}, retention:{type:'STRING'}, cta:{type:'STRING'}, title:{type:'STRING'}, description:{type:'STRING'},
+  tags:{type:'ARRAY', items:{type:'STRING'}}, hashtags:{type:'ARRAY', items:{type:'STRING'}}, thumbnailText:{type:'STRING'}, pinnedComment:{type:'STRING'},
+  scenes:{type:'ARRAY', items:{type:'OBJECT', properties:{ step:{type:'STRING'}, headline:{type:'STRING'}, subtext:{type:'STRING'},
+    bullets:{type:'ARRAY', items:{type:'STRING'}}, narration:{type:'STRING'}, imagePrompt:{type:'STRING'} }, required:['step','headline','subtext','bullets','narration','imagePrompt'] } }
+}, required:['hook','retention','cta','title','description','tags','hashtags','thumbnailText','pinnedComment','scenes'] };
+
+async function agentScript(topic, trend){
+  const c = ctxInfo(), ch = channelName();
+  const prompt = `너는 한국 기업 교육 유튜브 채널 "${ch}"의 전문 PD 겸 작가다.
+주제: "${topic}"
+카테고리: ${c.category} / 시청 대상: ${c.audience} / 형식: ${c.fmt === '916' ? '세로형 쇼츠 (총 60초 내외)' : '가로형 FHD (총 1~2분)'}
+${trend ? '사전 트렌드 분석 결과:\n' + trend + '\n' : ''}
+작성 규칙:
+1. scenes는 정확히 ${c.n}개. 첫 장면은 0~15초 후킹(문제 제기 + 결과 약속), 마지막 장면은 핵심 요약 + 구독·다음 영상 유도.
+2. narration은 성우가 읽는 자연스러운 존댓말 구어체 2~3문장(장면당 70~140자). 기호·괄호·이모지 없이, 숫자는 읽기 쉽게.
+3. headline 18자 이내, subtext 30자 이내, bullets 정확히 3개(각 18자 이내, 명사형 종결).
+4. imagePrompt는 장면을 표현하는 영어 이미지 묘사 1문장(글자·로고 없이).
+5. title은 핵심 검색 키워드를 앞에 둔 60자 이내 (과장·낚시 금지). thumbnailText는 2줄(줄바꿈 \\n), 줄당 9자 이내의 강한 문구.
+6. description은 3~5줄 요약(챕터·해시태그 제외), tags는 10~15개(인시스, ${ch} 포함), hashtags는 #포함 3개.
+7. pinnedComment는 시청자 참여를 유도하는 고정 댓글 1~2문장.
+8. 보안·안전상 위험한 행동(비밀번호 평문 메모 등)은 권장하지 말고 안전한 대안을 제시한다. 확인되지 않은 수치·통계는 쓰지 않는다.
+반드시 지정된 JSON 스키마로만 응답한다.`;
+  const body = { contents:[{ parts:[{ text:prompt }] }], generationConfig:{ responseMimeType:'application/json', responseSchema:SCRIPT_SCHEMA, temperature:0.8 } };
+  const data = await postJson(gemUrl(getKey('model') || DEF_MODEL), body, 2);
+  let txt = partsText(data).trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '');
+  let plan; try { plan = JSON.parse(txt); } catch (e) { throw new Error('Gemini 응답(JSON) 해석 실패 — 다시 실행해 주세요.'); }
+  return normalizePlan(plan, topic);
+}
+function normalizePlan(p, topic){
+  const str = v => String(v ?? '').trim();
+  const scenes = (Array.isArray(p.scenes) ? p.scenes : []).map((s, i) => ({
+    step:str(s.step) || `장면 ${i+1}`, headline:str(s.headline) || topic, subtext:str(s.subtext),
+    bullets:(Array.isArray(s.bullets) ? s.bullets : []).map(str).filter(Boolean).slice(0, 4),
+    narration:str(s.narration) || str(s.headline), imagePrompt:str(s.imagePrompt) || str(s.headline)
+  })).filter(s => s.narration);
+  if (!scenes.length) throw new Error('생성된 장면이 없습니다. 다시 실행해 주세요.');
+  return { hook:str(p.hook), retention:str(p.retention), cta:str(p.cta), title:str(p.title) || topic, description:str(p.description),
+    tags:(p.tags || []).map(str).filter(Boolean), hashtags:(p.hashtags || []).map(t => { t = str(t).replace(/\s+/g, ''); return t && !t.startsWith('#') ? '#' + t : t; }).filter(Boolean).slice(0, 5),
+    thumbnailText:str(p.thumbnailText).replace(/\\n/g, '\n') || scenes[0].headline, pinnedComment:str(p.pinnedComment), scenes };
+}
+function loadPlanToUI(p, isSample){
+  $('hookText').textContent = p.hook ? `"${p.hook}"` : '-';
+  $('retentionText').textContent = p.retention || '-';
+  $('ctaText').textContent = p.cta || '-';
+  $('videoTitle').value = p.title || '';
+  $('videoTags').value = (p.tags || []).join(', ');
+  let desc = p.description || '';
+  if (p.hashtags && p.hashtags.length && !desc.includes(p.hashtags[0])) desc += '\n\n' + p.hashtags.join(' ');
+  $('videoDesc').value = desc;
+  $('thumbText').value = p.thumbnailText || '';
+  $('pinnedComment').value = p.pinnedComment || '';
+  S.scenes = JSON.parse(JSON.stringify(p.scenes || []));
+  S.images = []; S.timeline = null; S.chapters = ''; S.srt = '';
+  renderSceneEditor(); syncSummary(); drawThumbnail(); redrawPreview(0);
+  const b = $('sampleBadge'); b.textContent = isSample ? '기본 샘플' : 'AI 생성 완료'; b.className = 'tag ' + (isSample ? 'st-wait' : 'st-done');
+}
+
+/* ================= 장면 편집기 ================= */
+function sceneTimeLabel(i){
+  const it = S.timeline && S.timeline.items[i];
+  return it ? `${fmtSrt(it.start).slice(3, 8)} → ${fmtSrt(it.end).slice(3, 8)}` : '렌더링 후 확정';
+}
+function renderSceneEditor(){
+  const box = $('scenesBox');
+  if (!S.scenes.length) { box.innerHTML = '<div class="hint">대본이 없습니다. ① 대본만 생성 또는 전체 자동 실행을 눌러주세요.</div>'; return; }
+  box.innerHTML = S.scenes.map((s, i) => `<div class="scene">
+    <div class="scene-h"><b>STEP ${pad2(i+1)} · ${esc(s.step)}</b><span><span class="mono hint" id="sceneTime${i}">${sceneTimeLabel(i)}</span> <button class="btn btn-line btn-sm" onclick="redrawPreview(${i})">👁 미리보기</button></span></div>
+    <div class="grid2"><div><label class="lb">화면 제목</label><input class="inp" data-i="${i}" data-f="headline" value="${esc(s.headline)}"></div>
+    <div><label class="lb">보조 문구</label><input class="inp" data-i="${i}" data-f="subtext" value="${esc(s.subtext)}"></div></div>
+    <label class="lb">화면 핵심 포인트 (줄마다 1개)</label><textarea class="inp" rows="3" data-i="${i}" data-f="bullets">${esc((s.bullets || []).join('\n'))}</textarea>
+    <label class="lb">성우 대본 (자막 원문)</label><textarea class="inp" rows="3" data-i="${i}" data-f="narration">${esc(s.narration)}</textarea>
+  </div>`).join('');
+}
+function onSceneEdit(e){
+  const el = e.target, i = +el.dataset.i, f = el.dataset.f;
+  if (!f || !S.scenes[i]) return;
+  S.scenes[i][f] = f === 'bullets' ? el.value.split('\n').map(t => t.trim()).filter(Boolean) : el.value;
+  if (S.videoBlob) $('sceneDirty').textContent = '⚠ 대본 수정됨 — ② 영상 렌더링을 다시 실행하세요';
+  redrawPreview(i);
+}
+
+/* ================= TTS ================= */
+async function ttsB64(text){
+  const voice = $('voiceSelect').value, rate = parseFloat($('rateRange').value);
+  const url = `https://texttospeech.googleapis.com/v1/text:synthesize?key=${encodeURIComponent(getKey('tts'))}`;
+  const body = { input:{ text }, voice:{ languageCode:'ko-KR', name:voice }, audioConfig:{ audioEncoding:'MP3', speakingRate:rate } };
+  try { return (await postJson(url, body, 2)).audioContent; }
+  catch (e) {
+    if (e.message !== ABORT && /chirp/i.test(voice) && e.status === 400) { delete body.audioConfig.speakingRate; log('Chirp3-HD 성우는 속도 조절 미지원 → 기본 속도로 합성합니다.', 'warn'); return (await postJson(url, body, 1)).audioContent; }
+    throw e;
+  }
+}
+function b64ToBuf(b64){ const bin = atob(b64); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u.buffer; }
+function ensureAudio(){
+  if (!S.actx || S.actx.state === 'closed') S.actx = new (window.AudioContext || window.webkitAudioContext)();
+  if (S.actx.state === 'suspended') S.actx.resume().catch(() => {});
+  return S.actx;
+}
+async function previewVoice(){
+  if (!getKey('tts')) { alert('먼저 [⚙ 설정]에서 Google Cloud TTS API 키를 저장하세요.'); return openSettings(); }
+  try {
+    log(`성우 미리듣기 생성 중 (${$('voiceSelect').value})...`, 'info');
+    const b64 = await ttsB64(`안녕하세요, ${channelName()} 스튜디오입니다. 자연스러운 한국어 성우 음성으로 교육 영상을 자동 제작합니다.`);
+    await new Audio('data:audio/mpeg;base64,' + b64).play();
+    log('성우 미리듣기 재생.', 'ok');
+  } catch (e) { log('성우 미리듣기 오류: ' + e.message, 'err'); alert('성우 미리듣기 오류: ' + e.message); }
+}
+
+/* ================= 배경음악 ================= */
+async function onBgmFile(input){
+  const f = input.files && input.files[0];
+  if (!f) return;
+  try {
+    const buf = await ensureAudio().decodeAudioData(await f.arrayBuffer());
+    S.bgm = buf; S.bgmName = f.name;
+    $('bgmInfo').innerHTML = `✓ ${esc(f.name)} (${buf.duration.toFixed(0)}초, 반복 재생) <button class="btn btn-line btn-sm" onclick="clearBgm()">삭제</button>`;
+    log('배경음악 로드: ' + f.name, 'ok');
+  } catch (e) { S.bgm = null; input.value = ''; alert('오디오 파일을 읽을 수 없습니다: ' + e.message); }
+}
+function clearBgm(){ S.bgm = null; S.bgmName = ''; $('bgmFile').value = ''; $('bgmInfo').textContent = '없음 — 저작권 무료 음원만 사용하세요'; }
+
+/* ================= AI 이미지 ================= */
+function loadImg(src){ return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('이미지 디코딩 실패')); im.src = src; }); }
+async function genImage(prompt){
+  const model = getKey('imgModel') || DEF_IMG;
+  const text = `${prompt}. Clean modern flat illustration for a corporate educational video, soft lighting, professional business colors. No text, no letters, no logos, no watermark.`;
+  const call = cfg => postJson(gemUrl(model), { contents:[{ parts:[{ text }] }], generationConfig:cfg }, 1);
+  let d;
+  try { d = await call({ responseModalities:['IMAGE'], imageConfig:{ aspectRatio:'4:3' } }); }
+  catch (e) { if (e.message === ABORT || e.status !== 400) throw e; d = await call({ responseModalities:['TEXT','IMAGE'] }); }
+  const parts = (d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts) || [];
+  const p = parts.find(x => x.inlineData || x.inline_data);
+  if (!p) throw new Error('이미지 응답 없음');
+  const inl = p.inlineData || p.inline_data;
+  return loadImg(`data:${inl.mimeType || inl.mime_type || 'image/png'};base64,${inl.data}`);
+}
+
+/* ================= 자막 & 타임라인 ================= */
+function splitCaptions(text){
+  const MAX = 32, out = [];
+  const sentences = String(text || '').replace(/\s+/g, ' ').trim().split(/(?<=[.!?…。])\s+/);
+  for (const s0 of sentences) {
+    let rest = s0.trim();
+    while (rest.length > MAX) {
+      let cut = rest.lastIndexOf(',', MAX);
+      if (cut >= 10) { out.push(rest.slice(0, cut + 1).trim()); rest = rest.slice(cut + 1).trim(); continue; }
+      cut = rest.lastIndexOf(' ', MAX);
+      if (cut >= 10) { out.push(rest.slice(0, cut).trim()); rest = rest.slice(cut + 1).trim(); continue; }
+      out.push(rest.slice(0, MAX)); rest = rest.slice(MAX).trim();
     }
+    if (rest) out.push(rest);
+  }
+  return out;
+}
+const PAD_IN = 0.35, PAD_OUT = 0.6, OUTRO = 4;
+function buildTimeline(durations){
+  let t = 0; const items = [], caps = [];
+  S.scenes.forEach((sc, i) => {
+    const d = durations[i], start = t, vStart = start + PAD_IN, end = vStart + d + PAD_OUT;
+    const chunks = splitCaptions(sc.narration);
+    const w = c => c.replace(/\s/g, '').length || 1;
+    const total = chunks.reduce((a, c) => a + w(c), 0) || 1;
+    let ct = vStart;
+    chunks.forEach(c => { const cd = d * w(c) / total; caps.push({ start:ct, end:ct + cd, text:c, scene:i }); ct += cd; });
+    items.push({ i, start, vStart, dur:d, end }); t = end;
+  });
+  return { items, caps, outro:{ start:t, end:t + OUTRO }, total:t + OUTRO };
+}
+function buildSrt(tl){ return tl.caps.map((c, k) => `${k + 1}\n${fmtSrt(c.start)} --> ${fmtSrt(c.end)}\n${c.text}\n`).join('\n'); }
+function buildChapters(tl){ return tl.items.map((it, k) => `${k === 0 ? '0:00' : fmtClock(it.start)} ${S.scenes[it.i].headline}`).join('\n'); }
+const estDur = text => Math.max(2.5, String(text || '').replace(/\s/g, '').length / 7.2 / (parseFloat($('rateRange').value) || 1));
 
-    function downloadThumbnail() {
-      const canvas = document.getElementById('videoCanvas');
-      const a = document.createElement('a');
-      a.href = canvas.toDataURL('image/png');
-      a.download = `InsysTube_Thumb_${Date.now()}.png`;
-      a.click();
-      log('FHD 썸네일(.png)을 저장했습니다.', 'text-emerald-400');
+/* ================= 캔버스 그리기 ================= */
+const fnt = (w, s) => `${w} ${s}px "Noto Sans KR", sans-serif`;
+function rr(ctx, x, y, w, h, r){ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function wrap(ctx, text, maxW, maxLines){
+  const lines = []; let cur = '';
+  const pieces = w => { if (ctx.measureText(w).width <= maxW) return [w]; const a = []; let p = ''; for (const ch of w) { if (p && ctx.measureText(p + ch).width > maxW) { a.push(p); p = ch; } else p += ch; } if (p) a.push(p); return a; };
+  for (const w0 of String(text || '').split(/\s+/).filter(Boolean)) for (const w of pieces(w0)) {
+    const test = cur ? cur + ' ' + w : w;
+    if (ctx.measureText(test).width <= maxW) cur = test; else { if (cur) lines.push(cur); cur = w; }
+  }
+  if (cur) lines.push(cur);
+  if (maxLines && lines.length > maxLines) {
+    const kept = lines.slice(0, maxLines); let last = kept[maxLines - 1];
+    while (last.length > 1 && ctx.measureText(last + '…').width > maxW) last = last.slice(0, -1);
+    kept[maxLines - 1] = last + '…'; return kept;
+  }
+  return lines;
+}
+function themeKey(){ const v = $('themeSelect').value; return v === 'auto' ? (CAT_THEME[$('categorySelect').value] || 'navy') : v; }
+function drawBg(ctx, W, H, th, t){
+  const g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, th.bg1); g.addColorStop(1, th.bg2);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const drift = Math.sin((t || 0) * 0.4) * 20;
+  ctx.fillStyle = th.deco;
+  ctx.beginPath(); ctx.arc(W * 0.92 + drift, H * 0.12, Math.min(W, H) * 0.32, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(W * 0.04 - drift, H * 0.95, Math.min(W, H) * 0.22, 0, Math.PI * 2); ctx.fill();
+  if (th.stripe) { ctx.save(); ctx.beginPath(); ctx.rect(0, 0, W, 16); ctx.clip(); for (let x = -40; x < W + 40; x += 56) { ctx.fillStyle = th.accent; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x + 28, 0); ctx.lineTo(x + 12, 16); ctx.lineTo(x - 16, 16); ctx.fill(); } ctx.restore(); }
+}
+function drawImgCover(ctx, img, x, y, w, h, r, scale){
+  ctx.save(); rr(ctx, x, y, w, h, r); ctx.clip();
+  const s = Math.max(w / img.width, h / img.height) * (scale || 1), dw = img.width * s, dh = img.height * s;
+  ctx.drawImage(img, x + (w - dw) / 2, y + (h - dh) / 2, dw, dh); ctx.restore();
+}
+function drawCaption(ctx, W, H, text, port){
+  const fs = port ? 50 : 52; ctx.font = fnt(700, fs);
+  const lines = wrap(ctx, text, W * (port ? 0.86 : 0.8), 2), lh = fs * 1.35;
+  const bw = Math.max(...lines.map(l => ctx.measureText(l).width)) + 64, bh = lines.length * lh + 28;
+  const by = (port ? H - 330 : H - 60) - bh;
+  ctx.fillStyle = 'rgba(8,15,30,0.78)'; rr(ctx, (W - bw) / 2, by, bw, bh, 16); ctx.fill();
+  ctx.fillStyle = '#ffffff'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  lines.forEach((l, k) => ctx.fillText(l, W / 2, by + 14 + lh * k + lh / 2));
+  ctx.textBaseline = 'alphabetic';
+}
+function drawProgress(ctx, W, H, th, p){ ctx.fillStyle = 'rgba(127,127,127,0.25)'; ctx.fillRect(0, H - 10, W, 10); ctx.fillStyle = th.accent; ctx.fillRect(0, H - 10, W * Math.max(0, Math.min(1, p)), 10); }
+function drawScene(ctx, W, H, o){
+  const th = THEMES[o.theme] || THEMES.navy, port = H > W, sc = o.scene || {};
+  const lt = o.static ? 99 : (o.localT || 0), dur = o.dur || 5;
+  drawBg(ctx, W, H, th, lt);
+  const M = port ? 70 : 100, topY = port ? 110 : 70;
+  const badge = `STEP ${pad2(o.idx + 1)} / ${pad2(o.total)}`;
+  ctx.font = fnt(700, 32); ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+  const bw = ctx.measureText(badge).width + 48;
+  ctx.fillStyle = th.badgeBg; rr(ctx, M, topY, bw, 62, 31); ctx.fill();
+  ctx.fillStyle = th.badgeFg; ctx.fillText(badge, M + 24, topY + 32);
+  ctx.fillStyle = th.sub; ctx.font = fnt(700, 30); ctx.textAlign = 'right'; ctx.fillText('▶ ' + o.channel, W - M, topY + 32);
+  ctx.textBaseline = 'alphabetic'; ctx.textAlign = 'left';
+
+  const a = Math.min(1, lt / 0.45), slide = (1 - a) * 30;
+  ctx.save(); ctx.globalAlpha = a;
+  let tx = M, tw = W - 2 * M, ty, limit;
+  if (o.img) {
+    const z = 1 + 0.06 * Math.min(1, lt / dur);
+    if (port) { const iw = W - 2 * M, ih = Math.round(iw * 0.62); drawImgCover(ctx, o.img, M, 220, iw, ih, 28, z); ty = 220 + ih + 120; }
+    else { const iw = 760, ih = 570; drawImgCover(ctx, o.img, W - M - iw, 250, iw, ih, 28, z); tw = W - M - iw - M - 60; ty = 340; }
+  } else ty = port ? 640 : 330;
+  limit = o.burn ? (port ? H - 470 : H - 210) : H - 90;
+  const hs = port ? 80 : (o.img ? 76 : 90); ctx.font = fnt(900, hs); ctx.fillStyle = th.fg;
+  wrap(ctx, sc.headline, tw, 2).forEach((l, k) => { ctx.fillText(l, tx, ty + slide); ty += hs * 1.22; });
+  ctx.fillStyle = th.accent; ctx.fillRect(tx, ty - hs * 0.55, 120, 8); ty += 50;
+  const ss = port ? 44 : 42; ctx.font = fnt(500, ss); ctx.fillStyle = th.sub;
+  wrap(ctx, sc.subtext, tw, 2).forEach(l => { ctx.fillText(l, tx, ty); ty += ss * 1.35; });
+  ty += 30;
+  const bl = (sc.bullets || []).slice(0, 4), bs = port ? 42 : 40; ctx.font = fnt(500, bs);
+  const gap = Math.max(0.6, dur * 0.55 / Math.max(1, bl.length));
+  bl.forEach((b, k) => {
+    if (ty > limit) return;
+    const ba = Math.max(0, Math.min(1, (lt - 0.5 - k * gap) / 0.35));
+    if (ba > 0) {
+      ctx.globalAlpha = a * ba; const bx = tx + (1 - ba) * 24;
+      ctx.fillStyle = th.dot; ctx.beginPath(); ctx.arc(bx + 12, ty - bs * 0.35, 10, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = th.fg; ctx.fillText(wrap(ctx, b, tw - 50, 1)[0] || '', bx + 40, ty);
     }
+    ty += bs * 1.6;
+  });
+  ctx.restore();
+  if (o.burn && o.caption) drawCaption(ctx, W, H, o.caption, port);
+  drawProgress(ctx, W, H, th, o.progress || 0);
+}
+function drawOutro(ctx, W, H, o){
+  const th = THEMES[o.theme] || THEMES.navy, port = H > W, lt = o.localT || 0;
+  drawBg(ctx, W, H, th, lt);
+  ctx.save(); ctx.globalAlpha = Math.min(1, lt / 0.5); ctx.textAlign = 'center';
+  const cy = H * (port ? 0.38 : 0.36);
+  ctx.font = fnt(900, 44); const cw = ctx.measureText(o.channel).width + 70;
+  ctx.fillStyle = '#c4302b'; rr(ctx, (W - cw) / 2, cy - 190, cw, 76, 14); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.textBaseline = 'middle'; ctx.fillText(o.channel, W / 2, cy - 151); ctx.textBaseline = 'alphabetic';
+  ctx.fillStyle = th.fg; const fs = port ? 84 : 96; ctx.font = fnt(900, fs);
+  let y = cy + 40; wrap(ctx, '구독 · 좋아요 · 알림 설정', W * 0.86, 2).forEach(l => { ctx.fillText(l, W / 2, y); y += fs * 1.2; });
+  ctx.fillStyle = th.sub; ctx.font = fnt(500, 42);
+  y += 10; wrap(ctx, o.cta || '다음 영상에서 만나요!', W * 0.8, 3).forEach(l => { ctx.fillText(l, W / 2, y); y += 58; });
+  const pulse = 1 + Math.sin(lt * 5) * 0.04, bw = 340 * pulse, bh = 96 * pulse;
+  ctx.fillStyle = '#c4302b'; rr(ctx, (W - bw) / 2, y + 30, bw, bh, 48); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.font = fnt(900, 46); ctx.textBaseline = 'middle'; ctx.fillText('▶ 구독하기', W / 2, y + 30 + bh / 2); ctx.textBaseline = 'alphabetic';
+  ctx.restore();
+  drawProgress(ctx, W, H, th, o.progress || 1);
+}
+function canvasDims(){ return $('formatSelect').value === '916' ? [1080, 1920] : [1920, 1080]; }
+function onFormatChange(){
+  const [W, H] = canvasDims(), c = $('videoCanvas');
+  c.width = W; c.height = H;
+  $('previewWrap').classList.toggle('portrait', H > W);
+  $('renderTitle').textContent = H > W ? '3. Shorts (1080×1920) 렌더링 & InsysTube 업로드' : '3. FHD (1920×1080) 렌더링 & InsysTube 업로드';
+  syncSummary(); redrawPreview();
+}
+let previewIdx = 0;
+function redrawPreview(i){
+  if (S.running && S.rendering) return;
+  if (typeof i === 'number') previewIdx = i;
+  if (previewIdx >= S.scenes.length) previewIdx = 0;
+  const c = $('videoCanvas'), ctx = c.getContext('2d'), sc = S.scenes[previewIdx];
+  if (!sc) { drawBg(ctx, c.width, c.height, THEMES[themeKey()], 0); return; }
+  const cap = $('optBurn').checked ? (splitCaptions(sc.narration)[0] || '') : '';
+  drawScene(ctx, c.width, c.height, { scene:sc, idx:previewIdx, total:S.scenes.length, static:true, dur:5, theme:themeKey(), img:S.images[previewIdx], burn:$('optBurn').checked, caption:cap, channel:channelName(), progress:(previewIdx + 0.5) / S.scenes.length });
+  drawThumbnail();
+}
 
-    function downloadSrt() {
-      if (!generatedScenes.length) return alert('먼저 대본을 생성하세요.');
-      let srt = '';
-      generatedScenes.forEach((s, i) => {
-        const start = String(i * 12).padStart(2, '0');
-        const end = String((i + 1) * 12).padStart(2, '0');
-        srt += `${i + 1}
-00:00:${start},000 --> 00:00:${end},000
-${s.narration}
+/* ================= 썸네일 ================= */
+const thumbCanvas = document.createElement('canvas'); thumbCanvas.width = 1920; thumbCanvas.height = 1080;
+function drawThumbnail(){
+  const W = 1920, H = 1080, ctx = thumbCanvas.getContext('2d'), th = THEMES[themeKey()];
+  drawBg(ctx, W, H, th, 0);
+  const img = S.images[0];
+  let maxW = W * 0.86;
+  if (img) {
+    drawImgCover(ctx, img, W * 0.4, 0, W * 0.6, H, 0, 1);
+    const g = ctx.createLinearGradient(W * 0.4, 0, W * 0.72, 0); g.addColorStop(0, th.bg1); g.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = g; ctx.fillRect(W * 0.4, 0, W * 0.32, H); maxW = W * 0.6;
+  }
+  const raw = ($('thumbText').value || (S.scenes[0] && S.scenes[0].headline) || $('topicInput').value.split('\n')[0] || '').trim();
+  let fs = 190, lines = [];
+  for (; fs >= 90; fs -= 10) { ctx.font = fnt(900, fs); lines = raw.split('\n').flatMap(l => wrap(ctx, l, maxW)); if (lines.length <= 3) break; }
+  lines = lines.slice(0, 3);
+  const lh = fs * 1.18; let y = H / 2 - (lines.length * lh) / 2 + fs * 0.85;
+  ctx.textAlign = 'left'; ctx.lineJoin = 'round';
+  lines.forEach((l, k) => {
+    ctx.font = fnt(900, fs); ctx.lineWidth = 18; ctx.strokeStyle = th.stroke; ctx.strokeText(l, 110, y);
+    ctx.fillStyle = (k === lines.length - 1 && lines.length > 1) ? th.accent : th.fg; ctx.fillText(l, 110, y); y += lh;
+  });
+  ctx.font = fnt(700, 40); const cat = $('categorySelect').value, cw = ctx.measureText(cat).width + 56;
+  ctx.fillStyle = th.badgeBg; rr(ctx, 110, 90, cw, 72, 36); ctx.fill();
+  ctx.fillStyle = th.badgeFg; ctx.textBaseline = 'middle'; ctx.fillText(cat, 138, 127);
+  ctx.font = fnt(900, 46); const ch = channelName(), chw = ctx.measureText(ch).width + 60;
+  ctx.fillStyle = '#c4302b'; rr(ctx, 110, H - 160, chw, 82, 14); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.fillText(ch, 140, H - 118); ctx.textBaseline = 'alphabetic';
+  $('thumbImg').src = thumbCanvas.toDataURL('image/jpeg', 0.85);
+}
 
-`;
-      });
-      const blob = new Blob([srt], { type: 'text/plain;charset=utf-8' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `InsysTube_${Date.now()}.srt`;
-      a.click();
-      log('.SRT 자막 파일을 저장했습니다.', 'text-emerald-400');
-    }
-
-    function copyMetadata() {
-      const title = document.getElementById('videoTitle').value;
-      const desc = document.getElementById('videoDesc').value;
-      const tags = document.getElementById('videoTags').value;
-      navigator.clipboard.writeText(`제목: ${title}
-
-설명:
-${desc}
-
-태그: ${tags}`);
-      log('제목·설명·태그가 클립보드에 복사되었습니다.', 'text-emerald-400');
-    }
-
-    function connectYouTube() {
-      const clientId = localStorage.getItem(STORAGE_KEYS.oauth);
-      if (!clientId) {
-        alert('먼저 상단 ● [설정] API · OAuth에서 YouTube OAuth 클라이언트 ID를 저장하세요.');
-        return openSettings();
-      }
-      tokenClient = google.accounts.oauth2.initTokenClient({
-        client_id: clientId,
-        scope: 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly',
-        callback: (resp) => {
-          if (resp.error) {
-            log('YouTube 로그인 오류: ' + resp.error, 'text-rose-400');
-            return alert('로그인 오류: ' + resp.error);
-          }
-          youtubeAccessToken = resp.access_token;
-          const btn = document.getElementById('ytAuthBtn');
-          btn.innerText = '✓ InsysTube 연결됨';
-          btn.className = 'bg-emerald-600 text-white text-sm font-semibold px-3.5 py-2 rounded-lg';
-          log('YouTube 계정 인증 완료! InsysTube 채널로 직접 업로드할 수 있습니다.', 'text-emerald-400');
-        }
-      });
-      tokenClient.requestAccessToken({ prompt: 'consent' });
-    }
-
-    async function uploadToYouTube() {
-      if (!generatedVideoBlob) return alert('먼저 FHD 영상을 생성하세요.');
-      if (!youtubeAccessToken) {
-        alert('먼저 상단 [YouTube 계정 연결] 버튼을 눌러 채널을 인증하세요.');
-        return connectYouTube();
-      }
-
-      const btn = document.getElementById('ytUploadBtn');
-      btn.disabled = true;
-      btn.innerText = '⏳ InsysTube 채널로 업로드 중...';
-      log('YouTube Data API v3로 영상 업로드를 시작합니다...', 'text-sky-400');
-
+/* ================= Agent 4: 렌더링 ================= */
+function pickMime(){
+  const list = ['video/mp4;codecs=avc1.640028,mp4a.40.2', 'video/mp4;codecs=avc1,mp4a.40.2', 'video/webm;codecs=vp9,opus', 'video/webm;codecs=vp8,opus', 'video/webm', 'video/mp4'];
+  return (window.MediaRecorder && list.find(m => MediaRecorder.isTypeSupported(m))) || '';
+}
+function makeTicker(fn, ms){
+  const w = new Worker(URL.createObjectURL(new Blob([`setInterval(()=>postMessage(0),${ms});`], { type:'text/javascript' })));
+  w.onmessage = fn; return () => w.terminate();
+}
+async function prepareAssets(){
+  const n = S.scenes.length, hasTts = !!getKey('tts'), voice = $('voiceSelect').value, rate = $('rateRange').value;
+  const actx = ensureAudio(); const buffers = [], durations = [];
+  if (!hasTts) log('TTS 키 없음 → 무음(예상 길이)으로 렌더링합니다.', 'warn');
+  for (let i = 0; i < n; i++) {
+    checkAbort();
+    const text = S.scenes[i].narration;
+    if (hasTts) {
+      const key = `${voice}|${rate}|${text}`;
+      let buf = S.audioCache.get(key);
+      if (!buf) { log(`장면 ${i+1}/${n} 성우 음성 합성 중...`, 'info'); buf = await actx.decodeAudioData(b64ToBuf(await ttsB64(text))); S.audioCache.set(key, buf); }
+      else log(`장면 ${i+1}/${n} 음성 재사용 (변경 없음)`, 'info');
+      buffers[i] = buf; durations[i] = buf.duration;
+    } else { buffers[i] = null; durations[i] = estDur(text); }
+    setAgent(4, (i + 1) / n * 30, '음성 합성', 'run');
+  }
+  S.images = [];
+  if ($('optImages').checked && getKey('gemini')) {
+    for (let i = 0; i < n; i++) {
+      checkAbort();
+      const p = S.scenes[i].imagePrompt || S.scenes[i].headline;
       try {
-        const metadata = {
-          snippet: {
-            title: document.getElementById('videoTitle').value || 'InsysTube 자동 생성 영상',
-            description: document.getElementById('videoDesc').value || '',
-            tags: document.getElementById('videoTags').value.split(',').map(t => t.trim()).filter(Boolean),
-            categoryId: '28'
-          },
-          status: {
-            privacyStatus: document.getElementById('privacySelect').value
-          }
-        };
-
-        const form = new FormData();
-        form.append('metadata', new Blob([JSON.stringify(metadata)], { type: 'application/json' }));
-        form.append('file', generatedVideoBlob);
-
-        const res = await fetch('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=multipart&part=snippet,status', {
-          method: 'POST',
-          headers: { Authorization: `Bearer ${youtubeAccessToken}` },
-          body: form
-        });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error?.message || 'YouTube 업로드 실패');
-
-        log(`업로드 완료! 영상 주소: https://youtu.be/${data.id}`, 'text-emerald-400');
-        alert(`InsysTube 업로드 완료!
-영상 주소: https://youtu.be/${data.id}`);
-      } catch (e) {
-        log('YouTube 업로드 오류: ' + e.message, 'text-rose-400');
-        alert('업로드 오류: ' + e.message);
-      } finally {
-        btn.disabled = false;
-        btn.innerText = '🚀 InsysTube 채널로 즉시 직접 업로드';
-      }
+        let im = S.imgCache.get(p);
+        if (!im) { log(`장면 ${i+1}/${n} AI 이미지 생성 중...`, 'info'); im = await genImage(p); S.imgCache.set(p, im); }
+        S.images[i] = im;
+      } catch (e) { if (e.message === ABORT) throw e; log(`장면 ${i+1} 이미지 생성 실패 → 텍스트 레이아웃 사용 (${e.message})`, 'warn'); }
+      setAgent(4, 30 + (i + 1) / n * 15, '이미지 생성', 'run');
     }
+  }
+  return { buffers, durations };
+}
+async function recordVideo(buffers, tl){
+  const actx = ensureAudio(); await actx.resume();
+  if (actx.state !== 'running') throw new Error('브라우저가 오디오를 차단했습니다. 화면을 한 번 클릭한 뒤 다시 실행하세요.');
+  const mime = pickMime(); if (!mime) throw new Error('이 브라우저는 영상 녹화(MediaRecorder)를 지원하지 않습니다. 최신 Chrome/Edge를 사용하세요.');
+  const canvas = $('videoCanvas'), ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height;
+  const theme = themeKey(), burn = $('optBurn').checked, ch = channelName(), cta = $('ctaText').textContent.replace(/^"|"$/g, '');
+  const stream = canvas.captureStream(30), dest = actx.createMediaStreamDestination();
+  const master = actx.createGain(); master.connect(dest);
+  if ($('optMonitor').checked) master.connect(actx.destination);
+  const rec = new MediaRecorder(new MediaStream([...stream.getVideoTracks(), ...dest.stream.getAudioTracks()]), { mimeType:mime, videoBitsPerSecond:H > W ? 6000000 : 8000000, audioBitsPerSecond:192000 });
+  const chunks = []; rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+  const stopped = new Promise(r => { rec.onstop = r; });
+  const drawAt = el => {
+    if (el >= tl.outro.start) return drawOutro(ctx, W, H, { theme, channel:ch, cta, localT:el - tl.outro.start, progress:el / tl.total });
+    const it = tl.items.find(x => el < x.end) || tl.items[tl.items.length - 1];
+    const cap = burn ? (tl.caps.find(c => c.scene === it.i && el >= c.start && el < c.end) || {}).text : '';
+    drawScene(ctx, W, H, { scene:S.scenes[it.i], idx:it.i, total:S.scenes.length, localT:el - it.start, dur:it.end - it.start, theme, img:S.images[it.i], burn, caption:cap, channel:ch, progress:el / tl.total });
+  };
+  drawAt(0);
+  rec.start(1000);
+  const t0 = actx.currentTime + 0.25, sources = [];
+  tl.items.forEach(it => { const b = buffers[it.i]; if (!b) return; const s = actx.createBufferSource(); s.buffer = b; s.connect(master); s.start(t0 + it.vStart); sources.push(s); });
+  if (S.bgm) {
+    const vol = parseFloat($('bgmVol').value) || 0, g = actx.createGain(), s = actx.createBufferSource();
+    s.buffer = S.bgm; s.loop = true; s.connect(g); g.connect(master);
+    g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + 1);
+    tl.items.forEach(it => { if (!buffers[it.i]) return; g.gain.setValueAtTime(vol, t0 + it.vStart - 0.3); g.gain.linearRampToValueAtTime(vol * 0.35, t0 + it.vStart); g.gain.setValueAtTime(vol * 0.35, t0 + it.vStart + it.dur); g.gain.linearRampToValueAtTime(vol, t0 + it.vStart + it.dur + 0.4); });
+    g.gain.setValueAtTime(vol, t0 + tl.total - 2); g.gain.linearRampToValueAtTime(0, t0 + tl.total);
+    s.start(t0); s.stop(t0 + tl.total + 0.1); sources.push(s);
+  }
+  S.rendering = true;
+  try {
+    await new Promise(resolve => {
+      let lastLog = -1;
+      const stop = makeTicker(() => {
+        const el = actx.currentTime - t0;
+        if (S.abort || el >= tl.total) { stop(); return resolve(); }
+        drawAt(Math.max(0, el));
+        setAgent(4, 45 + Math.max(0, el) / tl.total * 55, '영상 녹화', 'run');
+        const it = tl.items.findIndex(x => el < x.end);
+        if (it !== lastLog && el >= 0) { lastLog = it; log(it >= 0 ? `장면 ${it+1}/${S.scenes.length} 녹화 중...` : '엔딩(구독 유도) 녹화 중...', 'info'); }
+      }, 33);
+    });
+    await sleep(300);
+  } finally {
+    S.rendering = false;
+    sources.forEach(s => { try { s.stop(); } catch (e) {} });
+    if (rec.state !== 'inactive') rec.stop();
+    await stopped;
+    stream.getTracks().forEach(t => t.stop());
+    master.disconnect();
+  }
+  checkAbort();
+  const type = mime.split(';')[0];
+  return new Blob(chunks, { type });
+}
+async function stepRender(){
+  if (!S.scenes.length) throw new Error('먼저 대본을 생성하세요.');
+  setAgent(4, 1, '준비', 'run'); setAgent(5, 0, '대기중', 'wait');
+  const allText = S.scenes.map(s => [s.headline, s.subtext, (s.bullets || []).join(' '), s.narration].join(' ')).join(' ') + ' 구독 좋아요 알림 설정 하기 STEP ' + channelName() + $('ctaText').textContent;
+  try { await Promise.race([Promise.all([900, 700, 500].map(w => document.fonts.load(fnt(w, 60), allText))), sleep(4000)]); } catch (e) {}
+  const { buffers, durations } = await prepareAssets();
+  const tl = buildTimeline(durations); S.timeline = tl;
+  S.srt = buildSrt(tl); S.chapters = buildChapters(tl);
+  S.scenes.forEach((_, i) => { const el = $('sceneTime' + i); if (el) el.textContent = sceneTimeLabel(i); });
+  $('chapterHint').textContent = chaptersOk() ? '자동 챕터: ' + S.chapters.replace(/\n/g, ' / ') : '챕터 미적용: YouTube 규칙상 모든 장면이 10초 이상이어야 합니다.';
+  setAgent(3, 100, '완료', 'done');
+  drawThumbnail();
+  log(`타임라인 확정: 총 ${tl.total.toFixed(1)}초 · 자막 ${tl.caps.length}줄 · 영상 녹화 시작 (실시간, 이 탭을 닫지 마세요)`, 'info');
+  const blob = await recordVideo(buffers, tl);
+  if (S.videoUrl) URL.revokeObjectURL(S.videoUrl);
+  S.videoBlob = blob; S.videoMime = blob.type; S.videoUrl = URL.createObjectURL(blob);
+  S.renderedSig = JSON.stringify(S.scenes);
+  const v = $('reviewVideo'); v.hidden = false;
+  v.onloadedmetadata = () => { if (!isFinite(v.duration)) { v.ontimeupdate = () => { v.ontimeupdate = null; v.currentTime = 0; }; v.currentTime = 1e7; } };
+  v.src = S.videoUrl;
+  $('dlVideoBtn').disabled = false; $('sceneDirty').textContent = '';
+  $('summaryDur').textContent = `${fmtClock(tl.total)} (${(blob.size / 1048576).toFixed(1)}MB)`;
+  setAgent(4, 100, '완료', 'done'); setAgent(5, 50, '승인 대기', 'hold');
+  log(`영상 생성 완료: ${(blob.size / 1048576).toFixed(1)}MB, ${fmtClock(tl.total)} — 우측에서 재생 검토 후 업로드하세요.`, 'ok');
+  redrawPreview(0);
+  await saveProject('rendered');
+}
 
-    function downloadCleanHtml() {
-      const clone = document.documentElement.cloneNode(true);
-      clone.querySelectorAll('input[type="password"], input[type="text"]#oauthClientInput').forEach(el => el.value = '');
-      const html = '<!DOCTYPE html>
-' + clone.outerHTML;
-      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'index.html';
-      a.click();
-      log('API 키가 제외된 깨끗한 index.html 파일이 즉시 저장되었습니다.', 'text-emerald-400');
+/* ================= 파이프라인 ================= */
+async function stepScript(topic){
+  S.topic = topic; S.projectId = null; S.lastVideoId = ''; S.trend = '';
+  $('ytResult').hidden = true;
+  const demo = !getKey('gemini');
+  if (demo) {
+    log('Gemini 키 없음 → 샘플 대본(데모)으로 진행합니다.', 'warn');
+    setAgent(1, 100, '건너뜀(데모)', 'hold'); setAgent(2, 100, '샘플', 'hold');
+    loadPlanToUI(SAMPLE, true); $('trendBox').hidden = true;
+  } else {
+    if ($('optTrend').checked) {
+      setAgent(1, 30, '검색 분석중', 'run'); log(`Agent 1: "${topic}" 트렌드·검색 의도 분석 중...`, 'info');
+      try { S.trend = (await agentTrend(topic)).trim(); setAgent(1, 100, '완료', 'done'); $('trendText').textContent = S.trend; $('trendBox').hidden = !S.trend; log('트렌드 분석 완료.', 'ok'); }
+      catch (e) { if (e.message === ABORT) throw e; setAgent(1, 100, '건너뜀', 'hold'); log('트렌드 분석 실패 → 건너뜀: ' + e.message, 'warn'); }
+    } else { setAgent(1, 100, '건너뜀', 'hold'); $('trendBox').hidden = true; }
+    checkAbort();
+    setAgent(2, 40, '기획·대본 작성', 'run'); log('Agent 2: Gemini 기획·장면 대본 작성 중...', 'info');
+    const plan = await agentScript(topic, S.trend);
+    setAgent(2, 100, '완료', 'done');
+    setAgent(3, 60, 'SEO 정리', 'run');
+    loadPlanToUI(plan, false);
+    log(`대본 생성 완료: ${plan.scenes.length}장면 · 제목 "${plan.title}"`, 'ok');
+  }
+  setAgent(3, 60, '자막 대기', 'run');
+  await saveProject('script');
+}
+async function runAll(){
+  if (S.running) return;
+  const topics = $('topicInput').value.split('\n').map(t => t.trim()).filter(Boolean);
+  if (!topics.length) return alert('주제를 입력하세요.');
+  ensureAudio(); beginRun();
+  try {
+    for (let k = 0; k < topics.length; k++) {
+      if (topics.length > 1) log(`📚 일괄 제작 ${k+1}/${topics.length}: ${topics[k]}`, 'info');
+      resetAgents();
+      await stepScript(topics[k]);
+      await stepRender();
+      if ($('optAutoUpload').checked) {
+        if (tokenValid()) await uploadAll();
+        else { setAgent(5, 50, '연결 필요', 'hold'); log('YouTube 미연결(또는 토큰 만료) → 자동 업로드를 건너뜁니다. 상단 [YouTube 연결] 후 업로드하세요.', 'warn'); }
+      } else if (topics.length > 1) { downloadVideo(); downloadSrt(); downloadThumb(); }
     }
-  </script>
+    log(topics.length > 1 ? `✅ 일괄 제작 ${topics.length}건 완료` : '✅ 전체 작업 완료', 'ok');
+  } catch (e) { handleErr(e); }
+  finally { endRun(); }
+}
+async function runScriptOnly(){
+  if (S.running) return;
+  const topic = $('topicInput').value.split('\n').map(t => t.trim()).filter(Boolean)[0];
+  if (!topic) return alert('주제를 입력하세요.');
+  beginRun(); resetAgents();
+  try { await stepScript(topic); log('대본을 검토·수정한 뒤 [② 영상 렌더링]을 누르세요.', 'ok'); }
+  catch (e) { handleErr(e); } finally { endRun(); }
+}
+async function runRenderOnly(){
+  if (S.running) return;
+  if (!S.scenes.length) return alert('먼저 대본을 생성하세요.');
+  ensureAudio(); beginRun();
+  if (!S.topic) S.topic = $('topicInput').value.split('\n')[0].trim();
+  try { await stepRender(); if ($('optAutoUpload').checked && tokenValid()) await uploadAll(); }
+  catch (e) { handleErr(e); } finally { endRun(); }
+}
+
+/* ================= YouTube ================= */
+const tokenValid = () => !!S.ytToken && Date.now() < S.ytTokenExp;
+async function connectYouTube(){
+  const clientId = getKey('oauth');
+  if (!clientId) { alert('먼저 [⚙ 설정]에서 YouTube OAuth 클라이언트 ID를 저장하세요.'); openSettings(); return; }
+  if (!(window.google && google.accounts && google.accounts.oauth2)) { log('Google 로그인 모듈을 불러오는 중...', 'info'); await loadScript(GIS_SRC); }
+  await new Promise((resolve, reject) => {
+    const tc = google.accounts.oauth2.initTokenClient({
+      client_id:clientId, scope:YT_SCOPES,
+      callback:r => { if (r.error) return reject(new Error(r.error_description || r.error)); S.ytToken = r.access_token; S.ytTokenExp = Date.now() + ((+r.expires_in || 3600) - 60) * 1000; resolve(); },
+      error_callback:e => reject(new Error(e && (e.message || e.type) || '로그인 창이 닫혔습니다'))
+    });
+    tc.requestAccessToken({ prompt:S.ytToken ? '' : 'consent' });
+  });
+  let name = '';
+  try { const r = await fetch('https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true', { headers:{ Authorization:'Bearer ' + S.ytToken } }); const d = await r.json(); name = (d.items && d.items[0] && d.items[0].snippet.title) || ''; } catch (e) {}
+  S.ytChannel = name;
+  const btn = $('ytAuthBtn'); btn.textContent = '✓ ' + (name || 'YouTube') + ' 연결됨'; btn.className = 'btn btn-ok';
+  log(`YouTube 인증 완료${name ? ' — 채널: ' + name : ''}`, 'ok');
+  if (name && !name.toLowerCase().includes(channelName().toLowerCase())) log(`⚠ 연결된 채널(${name})이 설정 채널명(${channelName()})과 다릅니다. 업로드 대상 계정을 확인하세요.`, 'warn');
+}
+function composeDescription(){
+  let d = $('videoDesc').value.trim();
+  if ($('optChapters').checked && chaptersOk()) d += '\n\n⏱ 챕터\n' + S.chapters;
+  if ($('formatSelect').value === '916' && !/#shorts/i.test(d)) d += '\n#Shorts';
+  return d.replace(/[<>]/g, '').slice(0, 4900);
+}
+function chaptersOk(){ return !!(S.chapters && S.timeline && S.timeline.items.length >= 3 && S.timeline.items.every(it => it.end - it.start >= 10)); }
+function buildYtMeta(){
+  const tags = []; let len = 0;
+  for (const t of $('videoTags').value.split(',').map(x => x.trim().replace(/[<>"]/g, '')).filter(Boolean)) { if (len + t.length + 2 > 460) break; tags.push(t); len += t.length + 2; }
+  const status = { privacyStatus:$('privacySelect').value, selfDeclaredMadeForKids:false, embeddable:true };
+  const pa = $('publishAt').value;
+  if (pa) { const d = new Date(pa); if (d.getTime() > Date.now() + 60000) { status.privacyStatus = 'private'; status.publishAt = d.toISOString(); } else log('예약 일시가 과거여서 무시합니다.', 'warn'); }
+  return { snippet:{ title:($('videoTitle').value.trim() || S.topic || 'InsysTube 교육 영상').replace(/[<>]/g, '').slice(0, 100), description:composeDescription(), tags, categoryId:$('ytCategory').value, defaultLanguage:'ko', defaultAudioLanguage:'ko' }, status };
+}
+async function ytError(res){ let m = `HTTP ${res.status}`; try { const d = await res.json(); m = (d.error && d.error.message) || m; } catch (e) {} if (res.status === 401) { S.ytToken = null; m += ' (인증 만료 — YouTube 다시 연결)'; } return new Error(m); }
+async function ytUploadVideo(meta, blob, onProg){
+  const init = await fetch('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', {
+    method:'POST', headers:{ Authorization:'Bearer ' + S.ytToken, 'Content-Type':'application/json; charset=UTF-8', 'X-Upload-Content-Type':blob.type || 'video/webm', 'X-Upload-Content-Length':String(blob.size) }, body:JSON.stringify(meta) });
+  if (!init.ok) throw await ytError(init);
+  const loc = init.headers.get('Location');
+  if (!loc) throw new Error('업로드 세션 주소를 받지 못했습니다.');
+  return new Promise((resolve, reject) => {
+    const x = new XMLHttpRequest(); x.open('PUT', loc); x.setRequestHeader('Content-Type', blob.type || 'video/webm');
+    x.upload.onprogress = e => { if (e.lengthComputable) onProg(e.loaded / e.total); };
+    x.onload = () => { let d = {}; try { d = JSON.parse(x.responseText); } catch (e) {} if (x.status >= 200 && x.status < 300 && d.id) resolve(d.id); else reject(new Error((d.error && d.error.message) || `업로드 실패 HTTP ${x.status}`)); };
+    x.onerror = () => reject(new Error('네트워크 오류로 업로드에 실패했습니다.'));
+    x.send(blob);
+  });
+}
+async function ytSetThumb(id){
+  const blob = await new Promise(r => thumbCanvas.toBlob(r, 'image/jpeg', 0.88));
+  const res = await fetch(`https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${encodeURIComponent(id)}&uploadType=media`, { method:'POST', headers:{ Authorization:'Bearer ' + S.ytToken, 'Content-Type':'image/jpeg' }, body:blob });
+  if (!res.ok) throw await ytError(res);
+}
+async function ytCaption(id){
+  const b = 'insys' + Date.now(), meta = { snippet:{ videoId:id, language:'ko', name:'한국어', isDraft:false } };
+  const body = new Blob([`--${b}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${b}\r\nContent-Type: application/octet-stream\r\n\r\n`, S.srt, `\r\n--${b}--`]);
+  const res = await fetch('https://www.googleapis.com/upload/youtube/v3/captions?part=snippet&uploadType=multipart', { method:'POST', headers:{ Authorization:'Bearer ' + S.ytToken, 'Content-Type':`multipart/related; boundary=${b}` }, body });
+  if (!res.ok) throw await ytError(res);
+}
+async function uploadAll(){
+  if (!S.videoBlob) throw new Error('먼저 영상을 렌더링하세요.');
+  if (!tokenValid()) throw new Error('YouTube 연결이 필요합니다. 상단 [YouTube 연결]을 눌러주세요.');
+  if (S.renderedSig && S.renderedSig !== JSON.stringify(S.scenes)) log('⚠ 렌더링 이후 대본이 수정되었습니다. 업로드되는 영상은 수정 전 버전입니다.', 'warn');
+  const meta = buildYtMeta();
+  $('upBarWrap').hidden = false; $('upBar').style.width = '0%';
+  setAgent(5, 55, '업로드중', 'run'); log(`YouTube 업로드 시작 (${meta.status.privacyStatus}${meta.status.publishAt ? ', 예약 ' + new Date(meta.status.publishAt).toLocaleString('ko-KR') : ''})...`, 'info');
+  const id = await ytUploadVideo(meta, S.videoBlob, p => { $('upBar').style.width = Math.round(p * 100) + '%'; setAgent(5, 55 + p * 35, '업로드 ' + Math.round(p * 100) + '%', 'run'); });
+  S.lastVideoId = id;
+  const url = 'https://youtu.be/' + id;
+  log('영상 업로드 완료: ' + url, 'ok');
+  if ($('optThumbUp').checked) { try { await ytSetThumb(id); log('맞춤 썸네일 적용 완료.', 'ok'); } catch (e) { log('썸네일 적용 실패(채널 전화번호 인증 필요할 수 있음): ' + e.message, 'warn'); } }
+  if ($('optCapUp').checked && S.srt) { try { await ytCaption(id); log('한국어 자막 업로드 완료.', 'ok'); } catch (e) { log('자막 업로드 실패(OAuth 범위 youtube.force-ssl 확인): ' + e.message, 'warn'); } }
+  setAgent(5, 100, '업로드 완료', 'done');
+  const r = $('ytResult'); r.hidden = false;
+  r.innerHTML = `✅ 업로드 완료 — <a href="${url}" target="_blank" rel="noopener">${url}</a> · <a href="https://studio.youtube.com/video/${encodeURIComponent(id)}/edit" target="_blank" rel="noopener">YouTube Studio에서 열기</a>`;
+  await saveProject('uploaded');
+}
+async function uploadClick(){
+  if (S.running) return;
+  if (!S.videoBlob) return alert('먼저 영상을 렌더링하세요.');
+  try { if (!tokenValid()) await connectYouTube(); if (!tokenValid()) return; }
+  catch (e) { log('YouTube 연결 실패: ' + e.message, 'err'); return alert('YouTube 연결 실패: ' + e.message); }
+  beginRun();
+  try { await uploadAll(); } catch (e) { handleErr(e); setAgent(5, 50, '업로드 실패', 'err'); } finally { endRun(); }
+}
+
+/* ================= 다운로드 / 복사 ================= */
+function dl(href, name){ const a = document.createElement('a'); a.href = href; a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
+function downloadVideo(){
+  if (!S.videoBlob) return alert('먼저 영상을 렌더링하세요.');
+  dl(S.videoUrl, `tube_${stamp()}.${/mp4/.test(S.videoMime) ? 'mp4' : 'webm'}`); log('동영상 파일을 저장했습니다.', 'ok');
+}
+function downloadThumb(){ drawThumbnail(); dl(thumbCanvas.toDataURL('image/png'), `thumb_${stamp()}.png`); log('썸네일(1920×1080 PNG)을 저장했습니다.', 'ok'); }
+function downloadSrt(){
+  if (!S.scenes.length) return alert('먼저 대본을 생성하세요.');
+  let srt = S.srt;
+  if (!srt || !S.timeline) { srt = buildSrt(buildTimeline(S.scenes.map(s => estDur(s.narration)))); log('렌더링 전이라 예상 타이밍으로 SRT를 만들었습니다 (렌더링 후 정확한 타이밍).', 'warn'); }
+  const url = URL.createObjectURL(new Blob(['﻿' + srt], { type:'text/plain;charset=utf-8' }));
+  dl(url, `sub_${stamp()}.srt`); setTimeout(() => URL.revokeObjectURL(url), 5000); log('.SRT 자막을 저장했습니다.', 'ok');
+}
+async function copyText(text){
+  try { await navigator.clipboard.writeText(text); return true; }
+  catch (e) { const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e2) {} t.remove(); return ok; }
+}
+async function copyMetadata(btn){
+  const text = `제목: ${$('videoTitle').value}\n\n설명:\n${composeDescription()}\n\n태그: ${$('videoTags').value}\n\n고정 댓글: ${$('pinnedComment').value}`;
+  const ok = await copyText(text);
+  log(ok ? '제목·설명·태그·고정댓글을 클립보드에 복사했습니다.' : '복사 실패 — 브라우저 권한을 확인하세요.', ok ? 'ok' : 'err');
+  if (btn && ok) { const o = btn.textContent; btn.textContent = '✓ 복사됨'; setTimeout(() => btn.textContent = o, 1500); }
+}
+async function downloadCleanHtml(){
+  let html = '';
+  try { const r = await fetch(location.href.split('#')[0], { cache:'no-store' }); if (r.ok) html = await r.text(); } catch (e) {}
+  if (!html || !html.includes('InsysTube')) {
+    const clone = document.documentElement.cloneNode(true);
+    clone.querySelectorAll('input[type=password],#oauthClientInput').forEach(el => el.removeAttribute('value'));
+    clone.querySelectorAll('#firebaseInput').forEach(el => el.textContent = '');
+    clone.querySelectorAll('script[data-dynamic]').forEach(el => el.remove());
+    html = '<!DOCTYPE html>\n' + clone.outerHTML;
+  }
+  const url = URL.createObjectURL(new Blob([html], { type:'text/html;charset=utf-8' }));
+  dl(url, 'index.html'); setTimeout(() => URL.revokeObjectURL(url), 5000);
+  log('API 키가 포함되지 않은 깨끗한 index.html을 저장했습니다.', 'ok');
+}
+function syncSummary(){
+  const t = $('videoTitle').value || $('topicInput').value.split('\n')[0];
+  $('summaryTitle').textContent = t || '-'; $('summaryTitle').title = t;
+  $('titleCount').textContent = `${$('videoTitle').value.length}/100`;
+  const [W, H] = canvasDims();
+  $('summaryVoice').textContent = `${H > W ? 'Shorts' : 'FHD'} ${W}×${H} · ${$('voiceSelect').value.replace('ko-KR-', '')}`;
+  $('summaryPrivacy').textContent = $('privacySelect').options[$('privacySelect').selectedIndex].text;
+}
+function setTopic(text, cat, aud){
+  $('topicInput').value = text;
+  if (cat) $('categorySelect').value = cat;
+  if (aud) $('audienceSelect').value = aud;
+  $('privacySelect').value = aud === 'external' ? 'public' : 'unlisted';
+  syncSummary(); redrawPreview();
+  log(`주제 선택: ${text} (${cat || ''})`, 'info');
+}
+
+/* ================= Firebase / 이력 ================= */
+function parseFirebaseConfig(txt){
+  const m = txt.match(/\{[\s\S]*\}/); if (!m) throw new Error('{ } 객체를 찾을 수 없습니다');
+  const json = m[0].replace(/([{,]\s*)([A-Za-z_]\w*)\s*:/g, '$1"$2":').replace(/'/g, '"').replace(/,\s*}/g, '}');
+  const cfg = JSON.parse(json);
+  if (!cfg.apiKey || !cfg.projectId) throw new Error('apiKey, projectId가 필요합니다');
+  return cfg;
+}
+const fbReady = () => !!(S.fb && S.fbUser);
+async function initFirebase(){
+  const txt = localStorage.getItem(SK.firebase);
+  if (!txt) { $('fbStatus').textContent = '로컬 저장'; $('fbStatus').className = 'tag st-wait'; return; }
+  try {
+    const cfg = parseFirebaseConfig(txt);
+    const base = `https://www.gstatic.com/firebasejs/${FB_VER}/`;
+    await loadScript(base + 'firebase-app-compat.js');
+    await Promise.all([loadScript(base + 'firebase-auth-compat.js'), loadScript(base + 'firebase-firestore-compat.js')]);
+    if (!firebase.apps.length) firebase.initializeApp(cfg);
+    S.fb = { auth:firebase.auth(), db:firebase.firestore() };
+    S.fb.auth.onAuthStateChanged(u => {
+      S.fbUser = u || null;
+      $('fbLoginBtn').hidden = !!u;
+      $('fbStatus').textContent = u ? 'Firebase 연결' : 'Firebase 로그인 필요'; $('fbStatus').className = 'tag ' + (u ? 'st-done' : 'st-hold');
+      if (u) log('Firebase 로그인 완료 — 제작 이력이 클라우드에 저장됩니다.', 'ok');
+      renderHistory();
+    });
+  } catch (e) { $('fbStatus').textContent = 'Firebase 오류'; $('fbStatus').className = 'tag st-err'; log('Firebase 초기화 실패 → 로컬 저장 사용: ' + e.message, 'warn'); }
+}
+async function fbLogin(){
+  if (!S.fb) return alert('먼저 [⚙ 설정]에 Firebase 설정을 저장하세요.');
+  try { await S.fb.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()); }
+  catch (e) { log('Firebase 로그인 실패: ' + e.message, 'err'); alert('Firebase 로그인 실패: ' + e.message); }
+}
+function projectDoc(status){
+  return { appVersion:APP_VERSION, topic:S.topic || $('topicInput').value.split('\n')[0].trim(), status,
+    title:$('videoTitle').value, description:$('videoDesc').value, tags:$('videoTags').value, thumbnailText:$('thumbText').value, pinnedComment:$('pinnedComment').value,
+    hook:$('hookText').textContent.replace(/^"|"$/g, ''), retention:$('retentionText').textContent, cta:$('ctaText').textContent, trend:S.trend || '',
+    scenes:S.scenes.map(s => ({ step:s.step, headline:s.headline, subtext:s.subtext, bullets:s.bullets || [], narration:s.narration, imagePrompt:s.imagePrompt || '' })),
+    category:$('categorySelect').value, voice:$('voiceSelect').value, format:$('formatSelect').value, theme:themeKey(),
+    duration:S.timeline ? Math.round(S.timeline.total) : 0, youtubeId:S.lastVideoId || '', updatedAt:Date.now() };
+}
+function localHist(){ try { return JSON.parse(localStorage.getItem(SK.history) || '[]'); } catch (e) { return []; } }
+async function saveProject(status){
+  const doc = projectDoc(status);
+  try {
+    if (fbReady()) {
+      const col = S.fb.db.collection(FB_COL);
+      if (S.projectId && !S.projectId.startsWith('local_')) await col.doc(S.projectId).set(doc, { merge:true });
+      else { doc.uid = S.fbUser.uid; doc.createdAt = Date.now(); S.projectId = (await col.add(doc)).id; }
+    } else {
+      const arr = localHist(); const idx = arr.findIndex(x => x.id === S.projectId);
+      if (idx >= 0) arr[idx] = { ...arr[idx], ...doc };
+      else { S.projectId = 'local_' + Date.now(); arr.unshift({ id:S.projectId, createdAt:Date.now(), ...doc }); }
+      localStorage.setItem(SK.history, JSON.stringify(arr.slice(0, 30)));
+    }
+  } catch (e) { log('이력 저장 실패: ' + e.message, 'warn'); }
+  renderHistory();
+}
+let histCache = [];
+const ST_LABEL = { script:['대본', 'st-run'], rendered:['영상완료', 'st-hold'], uploaded:['업로드', 'st-done'] };
+async function renderHistory(){
+  try {
+    if (fbReady()) { const snap = await S.fb.db.collection(FB_COL).where('uid', '==', S.fbUser.uid).get(); histCache = snap.docs.map(d => ({ id:d.id, ...d.data() })).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0)).slice(0, 30); }
+    else histCache = localHist();
+  } catch (e) { log('이력 불러오기 실패: ' + e.message, 'warn'); histCache = localHist(); }
+  const box = $('historyBox');
+  if (!histCache.length) { box.innerHTML = '<div class="hint">제작 이력이 없습니다.</div>'; return; }
+  box.innerHTML = histCache.map((h, k) => { const st = ST_LABEL[h.status] || ['-', 'st-wait']; const d = new Date(h.updatedAt || h.createdAt || Date.now());
+    return `<div class="hist-item"><div class="t"><b title="${esc(h.title)}">${esc(h.title || h.topic)}</b><span>${d.toLocaleString('ko-KR', { month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' })} · ${esc(h.category || '')}${h.youtubeId ? ` · <a href="https://youtu.be/${esc(h.youtubeId)}" target="_blank" rel="noopener">youtu.be/${esc(h.youtubeId)}</a>` : ''}</span></div>
+    <span class="tag ${st[1]}">${st[0]}</span><button class="btn btn-line btn-sm" onclick="loadProject(${k})">불러오기</button></div>`; }).join('');
+}
+function loadProject(k){
+  const h = histCache[k]; if (!h || S.running) return;
+  if (!confirm(`"${h.title || h.topic}" 대본을 불러올까요? (현재 편집 내용은 대체됩니다)`)) return;
+  $('topicInput').value = h.topic || '';
+  if (h.category) $('categorySelect').value = h.category;
+  if (h.format) $('formatSelect').value = h.format;
+  if (h.voice) $('voiceSelect').value = h.voice;
+  loadPlanToUI({ hook:h.hook, retention:h.retention, cta:h.cta, title:h.title, description:h.description, tags:String(h.tags || '').split(',').map(t => t.trim()).filter(Boolean), hashtags:[], thumbnailText:h.thumbnailText, pinnedComment:h.pinnedComment, scenes:h.scenes || [] }, false);
+  S.topic = h.topic || ''; S.projectId = h.id; S.lastVideoId = h.youtubeId || ''; S.trend = h.trend || '';
+  $('trendText').textContent = S.trend; $('trendBox').hidden = !S.trend;
+  S.videoBlob = null; $('dlVideoBtn').disabled = true; $('ytUploadBtn').disabled = true; $('reviewVideo').hidden = true; $('summaryDur').textContent = '-';
+  onFormatChange(); resetAgents();
+  setAgent(1, 100, '불러옴', 'done'); setAgent(2, 100, '불러옴', 'done'); setAgent(3, 60, '자막 대기', 'run');
+  log(`이력 불러오기: ${h.title || h.topic} — [② 영상 렌더링]으로 다시 제작할 수 있습니다.`, 'ok');
+}
+</script>
 </body>
 </html>
