@@ -1,200 +1,352 @@
-<!-- InsysTube AI 자율 제작 에이전트 v2.2 -->
+<!-- InsysTube AI 자율 제작 에이전트 v2.3 -->
 <!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>InsysTube AI 자율 제작 에이전트 v2.2</title>
+  <title>InsysTube AI 자율 제작 에이전트 v2.3</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
-    body { background-color: #0f172a; color: #f8fafc; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif; }
-    .card { background-color: #1e293b; border: 1px solid #334155; border-radius: 0.75rem; }
-    .input-dark { background-color: #0f172a; border: 1px solid #475569; color: #f8fafc; border-radius: 0.5rem; padding: 0.625rem 0.875rem; width: 100%; }
+    body { background-color: #090d16; color: #f8fafc; font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif; }
+    .panel { background-color: #111827; border: 1px solid #1f2937; border-radius: 0.75rem; }
+    .sub-card { background-color: #0b1120; border: 1px solid #1e293b; border-radius: 0.625rem; }
+    .input-dark { background-color: #090d16; border: 1px solid #334155; color: #f8fafc; border-radius: 0.5rem; padding: 0.625rem 0.875rem; width: 100%; }
     .input-dark:focus { outline: none; border-color: #3b82f6; }
   </style>
 </head>
 <body class="min-h-screen w-full">
 
-  <!-- 상단 고정 헤더 (100% Full-Width) -->
-  <header class="w-full bg-slate-950 border-b border-slate-800 px-6 py-4 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-30">
+  <!-- 상단 고정 헤더 -->
+  <header class="w-full bg-[#070b12] border-b border-slate-800 px-6 py-4 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-30">
     <div class="flex items-center gap-3">
-      <span class="bg-red-600 text-white font-bold px-2.5 py-1 rounded text-sm">YouTube</span>
+      <span class="bg-red-600 text-white font-bold px-2.5 py-1 rounded text-sm">InsysTube</span>
       <div>
-        <div class="flex items-center gap-2">
-          <h1 class="text-lg font-bold text-white">InsysTube AI 자율 제작 에이전트 <span class="text-emerald-400">v2.2</span></h1>
-          <span class="text-xs bg-slate-800 text-slate-300 px-2 py-0.5 rounded border border-slate-700">대상 채널: InsysTube</span>
+        <div class="flex items-center gap-2 flex-wrap">
+          <h1 class="text-lg font-bold text-white">InsysTube AI 자율 제작 에이전트 <span class="text-emerald-400">v2.3</span></h1>
+          <span class="text-xs bg-emerald-950 text-emerald-300 border border-emerald-800 px-2.5 py-0.5 rounded-full">● 대상 채널: InsysTube</span>
+          <span class="text-xs bg-slate-800 text-slate-300 border border-slate-700 px-2.5 py-0.5 rounded-full">Gemini + Cloud TTS + YouTube 직접 업로드</span>
         </div>
-        <p class="text-xs text-slate-400">Gemini 대본 · Google Cloud Neural2/WaveNet 성우 · FHD(1920×1080) 렌더링 · YouTube 직접 업로드</p>
+        <p class="text-xs text-slate-400 mt-0.5">Google Neural2/WaveNet 성우 8종 · FHD(1920×1080) 렌더링 · 우측 실시간 진행 & 결과 모니터 유지</p>
       </div>
     </div>
 
     <div class="flex flex-wrap items-center gap-2.5">
-      <span id="statusBadge" class="text-xs px-3 py-1.5 rounded-full bg-slate-800 text-amber-300 border border-slate-700">● 설정 확인 필요</span>
       <button onclick="connectYouTube()" id="ytAuthBtn" class="bg-red-600 hover:bg-red-500 text-white text-sm font-semibold px-3.5 py-2 rounded-lg transition">
         YouTube 계정 연결
       </button>
-      <button onclick="openSettings()" class="bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold px-3.5 py-2 rounded-lg border border-slate-600 transition">
-        ⚙ [설정] API · OAuth
+      <button onclick="openSettings()" id="settingsBtn" class="bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold px-3.5 py-2 rounded-lg border border-slate-600 transition">
+        ● [설정] API · OAuth
       </button>
-      <button onclick="downloadSelfHtml()" class="bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold px-3.5 py-2 rounded-lg transition">
-        ↓ index.html 저장
+      <button onclick="downloadCleanHtml()" class="bg-blue-600 hover:bg-blue-500 text-white text-sm font-semibold px-3.5 py-2 rounded-lg transition">
+        ↓ index.html 파일 즉시 저장
       </button>
     </div>
   </header>
 
-  <!-- 메인 작업 영역 (사이드바 없는 100% 단일 컬럼) -->
-  <main class="w-full px-6 py-6 space-y-6">
+  <!-- 2컬럼 메인 레이아웃: 좌측 입력·대본·캔버스 / 우측 실시간 에이전트 진행 상황 & 결과 모니터 -->
+  <main class="w-full px-6 py-6 grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
 
-    <!-- 상단 슬림 5단계 진행 바 -->
-    <section class="card p-4">
-      <div class="flex items-center justify-between mb-2">
-        <span class="text-xs font-semibold text-slate-300" id="progressLabel">대기 중 — 키워드를 입력하고 자동 실행을 눌러주세요.</span>
-        <span class="text-xs font-bold text-emerald-400" id="progressPercent">0%</span>
-      </div>
-      <div class="w-full bg-slate-900 rounded-full h-2.5 overflow-hidden">
-        <div id="progressBar" class="bg-gradient-to-r from-blue-500 to-emerald-400 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
-      </div>
-      <div class="grid grid-cols-5 gap-2 mt-3 text-center text-xs">
-        <div id="step1Tag" class="py-1 rounded bg-slate-900 text-slate-400">1. 후킹 분석</div>
-        <div id="step2Tag" class="py-1 rounded bg-slate-900 text-slate-400">2. 5장면 기획</div>
-        <div id="step3Tag" class="py-1 rounded bg-slate-900 text-slate-400">3. 대본·SRT·SEO</div>
-        <div id="step4Tag" class="py-1 rounded bg-slate-900 text-slate-400">4. TTS·FHD 합성</div>
-        <div id="step5Tag" class="py-1 rounded bg-slate-900 text-slate-400">5. YouTube 업로드</div>
-      </div>
-    </section>
+    <!-- 좌측 작업 영역 (7/12) -->
+    <div class="xl:col-span-7 space-y-6">
 
-    <!-- 1. 주제 입력 및 옵션 설정 -->
-    <section class="card p-6 space-y-5">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-base font-bold text-white">1. 주제 입력 · Google 성우 선택 · FHD 화질 설정</h2>
-        <div class="flex flex-wrap gap-2 text-xs">
-          <button onclick="setTopic('구글 킵(Google Keep) 비밀번호·업무메모 3분 정리법')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">[사내교육] 구글 킵 3분 정리</button>
-          <button onclick="setTopic('제미나이로 주간 업무보고서 1분 만에 작성하는 실전 팁')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">[외부공개] 제미나이 보고서</button>
-          <button onclick="setTopic('현장 작업자 필수 지게차·설비 안전수칙 5가지')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">[외부공개] 현장 안전수칙</button>
-          <button onclick="setTopic('인시스 신규 입사자를 위한 구글 워크스페이스 첫 세팅')" class="px-2.5 py-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700">[사내교육] 신규 입사자 안내</button>
-        </div>
-      </div>
-
-      <div>
-        <label class="block text-xs text-slate-400 mb-1.5">제작할 영상 주제 키워드</label>
-        <input type="text" id="topicInput" class="input-dark text-base font-medium" value="구글 킵(Google Keep) 비밀번호·업무메모 3분 정리법" placeholder="예: 제미나이로 엑셀 데이터 3분 정리하는 법" />
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <div>
-          <label class="block text-xs text-slate-400 mb-1.5">Google Cloud 한국어 성우 (Neural2 / WaveNet)</label>
-          <select id="voiceSelect" class="input-dark">
-            <option value="ko-KR-Neural2-A">ko-KR-Neural2-A (여성 아나운서 톤 - 추천)</option>
-            <option value="ko-KR-Neural2-B">ko-KR-Neural2-B (여성 차분한 해설 톤)</option>
-            <option value="ko-KR-Neural2-C">ko-KR-Neural2-C (남성 신뢰감 있는 톤 - 추천)</option>
-            <option value="ko-KR-Wavenet-A">ko-KR-Wavenet-A (여성 밝은 안내 톤)</option>
-            <option value="ko-KR-Wavenet-B">ko-KR-Wavenet-B (여성 표준 내레이션)</option>
-            <option value="ko-KR-Wavenet-C">ko-KR-Wavenet-C (남성 뉴스 브리핑 톤)</option>
-            <option value="ko-KR-Wavenet-D">ko-KR-Wavenet-D (남성 중저음 해설 톤)</option>
-          </select>
+      <!-- 1. 주제 입력 · 성우 선택 · FHD 화질 설정 -->
+      <section class="panel p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold tracking-wider text-blue-400 uppercase">Command Center · 자율 실행 지시</span>
+            <h2 class="text-base font-bold text-white">주제 입력 · Google 성우 선택 · FHD 화질 설정</h2>
+          </div>
+          <span class="text-xs px-3 py-1 rounded-full bg-emerald-950/80 text-emerald-300 border border-emerald-800">모드: Gemini + Cloud TTS 실시간 연동 활성</span>
         </div>
 
         <div>
-          <label class="block text-xs text-slate-400 mb-1.5">말하기 속도 (<span id="rateVal">1.00</span>x)</label>
-          <input type="range" id="rateRange" min="0.85" max="1.25" step="0.05" value="1.00" oninput="document.getElementById('rateVal').innerText=parseFloat(this.value).toFixed(2)" class="w-full mt-2.5 accent-blue-500" />
+          <div class="text-xs text-slate-400 mb-2">4대 카테고리 추천 주제 (클릭 시 자동 입력):</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <button onclick="setTopic('구글 킵(Google Keep) 비밀번호·업무메모 3분 정리법')" class="text-left px-3 py-2 rounded-lg bg-[#0b1120] hover:bg-slate-800 text-slate-200 border border-slate-800 transition">[사내교육] 구글 킵 3분 정보관리</button>
+            <button onclick="setTopic('제미나이로 주간 업무보고서 1분 만에 작성하는 실전 팁')" class="text-left px-3 py-2 rounded-lg bg-[#0b1120] hover:bg-slate-800 text-slate-200 border border-slate-800 transition">[외부공개] 제미나이 보고서 1분 완성</button>
+            <button onclick="setTopic('현장 작업자 필수 지게차·설비 안전수칙 5가지')" class="text-left px-3 py-2 rounded-lg bg-[#0b1120] hover:bg-slate-800 text-slate-200 border border-slate-800 transition">[외부공개] 현장 지게차·설비 안전수칙</button>
+            <button onclick="setTopic('인시스 신규 입사자를 위한 구글 워크스페이스 첫 세팅')" class="text-left px-3 py-2 rounded-lg bg-[#0b1120] hover:bg-slate-800 text-slate-200 border border-slate-800 transition">[사내교육] 인시스 신규 입사자 IT 안내</button>
+          </div>
         </div>
 
         <div>
-          <label class="block text-xs text-slate-400 mb-1.5">유튜브 공개 설정 (InsysTube)</label>
-          <select id="privacySelect" class="input-dark">
-            <option value="unlisted">일부 공개 (Unlisted) - 사내 교육/검수용</option>
-            <option value="private">비공개 (Private) - 본인만 확인</option>
-            <option value="public">전체 공개 (Public) - 즉시 게시</option>
-          </select>
-        </div>
-      </div>
-
-      <div class="flex flex-wrap gap-3 pt-1">
-        <button onclick="previewVoice()" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold px-4 py-3 rounded-lg border border-slate-600 transition">
-          🔊 선택한 성우 미리듣기
-        </button>
-        <button onclick="runFullPipeline()" id="runBtn" class="flex-1 bg-gradient-to-r from-blue-600 to-emerald-600 hover:from-blue-500 hover:to-emerald-500 text-white font-bold px-6 py-3 rounded-lg shadow-lg transition">
-          ⚡ 에이전트 전체 자동 실행 (대본 생성 → 성우 음성 → FHD 1920×1080 영상 합성)
-        </button>
-      </div>
-    </section>
-
-    <!-- 2. 생성된 대본 및 5장면 구성 결과 -->
-    <section class="card p-6 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-base font-bold text-white">2. 생성된 유튜브 메타데이터 & 5장면 대본</h2>
-        <div class="flex flex-wrap gap-2">
-          <button onclick="downloadSrt()" class="text-xs bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded border border-slate-600">📄 .SRT 자막 저장</button>
-          <button onclick="copyMetadata()" class="text-xs bg-slate-800 hover:bg-slate-700 px-3 py-1.5 rounded border border-slate-600">📋 제목·설명 복사</button>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">유튜브 영상 제목</label>
-          <input type="text" id="videoTitle" class="input-dark text-sm" placeholder="자동 생성된 제목이 여기에 표시됩니다" />
-        </div>
-        <div>
-          <label class="block text-xs text-slate-400 mb-1">검색 태그 (쉼표 구분)</label>
-          <input type="text" id="videoTags" class="input-dark text-sm" placeholder="인시스,업무자동화,구글킵" />
-        </div>
-      </div>
-
-      <div>
-        <label class="block text-xs text-slate-400 mb-1">유튜브 설명란</label>
-        <textarea id="videoDesc" rows="2" class="input-dark text-sm" placeholder="자동 생성된 영상 설명이 여기에 표시됩니다"></textarea>
-      </div>
-
-      <div id="scenesContainer" class="space-y-3">
-        <div class="p-4 rounded-lg bg-slate-900 border border-slate-800 text-sm text-slate-400">
-          상단의 <strong>[에이전트 전체 자동 실행]</strong>을 누르면 5장면 슬라이드 자막과 나레이션 대본이 자동으로 채워집니다.
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. FHD 렌더링 미리보기 & 다운로드 & YouTube 직접 업로드 -->
-    <section class="card p-6 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 class="text-base font-bold text-white">3. FHD (1920×1080) 렌더링 결과 & InsysTube 직접 업로드</h2>
-        <span class="text-xs text-slate-400" id="renderInfo">해상도: 1920×1080 (16:9 FHD) · 오디오: Google Cloud TTS</span>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-        <div class="space-y-2">
-          <div class="text-xs text-slate-400">실시간 FHD 렌더링 캔버스 미리보기</div>
-          <canvas id="videoCanvas" width="1920" height="1080" class="w-full rounded-lg border border-slate-700 bg-slate-950 aspect-video"></canvas>
+          <label class="block text-xs text-slate-400 mb-1.5">제작할 영상 주제 키워드</label>
+          <input type="text" id="topicInput" class="input-dark text-sm font-medium" value="구글 킵(Google Keep) 비밀번호·업무메모 3분 정리법" />
         </div>
 
-        <div class="space-y-4">
-          <div class="p-4 rounded-lg bg-slate-900 border border-slate-800 space-y-2">
-            <div class="text-xs font-semibold text-emerald-400">실행 로그</div>
-            <div id="logBox" class="text-xs text-slate-300 font-mono h-36 overflow-y-auto whitespace-pre-wrap leading-relaxed">[시스템 준비] v2.2 로드 완료. 상단 ⚙ [설정]에서 API 키 2종과 YouTube OAuth ID를 확인하세요.</div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1.5">주제 카테고리</label>
+            <select id="categorySelect" class="input-dark text-xs">
+              <option value="구글·IT기초교육" selected>구글·IT기초교육</option>
+              <option value="AI 업무자동화">AI 업무자동화</option>
+              <option value="현장 안전·품질">현장 안전·품질</option>
+              <option value="사내 온보딩">사내 온보딩</option>
+            </select>
           </div>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <button onclick="downloadVideo()" id="dlVideoBtn" disabled class="bg-emerald-600 disabled:bg-slate-800 disabled:text-slate-500 hover:bg-emerald-500 text-white font-bold py-3 px-4 rounded-lg transition">
-              ⬇ FHD 동영상 저장 (.webm)
-            </button>
-            <button onclick="downloadThumbnail()" class="bg-slate-800 hover:bg-slate-700 text-white font-semibold py-3 px-4 rounded-lg border border-slate-600 transition">
-              🖼 FHD 썸네일 저장 (.png)
+          <div>
+            <label class="block text-xs text-slate-400 mb-1.5">유튜브 공개 설정 (InsysTube)</label>
+            <select id="privacySelect" class="input-dark text-xs">
+              <option value="unlisted" selected>일부 공개 (Unlisted) - 사내 교육</option>
+              <option value="private">비공개 (Private) - 검수용</option>
+              <option value="public">전체 공개 (Public) - 즉시 게시</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs text-slate-400 mb-1.5">영상 화질 & 화면 비율</label>
+            <select id="resSelect" class="input-dark text-xs">
+              <option value="1920x1080" selected>FHD 16:9 고화질 가로형 (1920×1080) - 추천</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="sub-card p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="bg-rose-600 text-white text-[11px] font-bold px-2 py-0.5 rounded">Google Cloud TTS</span>
+              <span class="text-xs font-semibold text-slate-200">한국어 전문 성우 8종 선택 (자연스러운 방송 아나운서 톤)</span>
+            </div>
+            <button onclick="previewVoice()" class="bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">
+              ▶ 선택한 성우 미리듣기
             </button>
           </div>
 
-          <button onclick="uploadToYouTube()" id="ytUploadBtn" disabled class="w-full bg-red-600 disabled:bg-slate-800 disabled:text-slate-500 hover:bg-red-500 text-white font-bold py-3.5 px-4 rounded-lg shadow-lg transition">
-            🚀 InsysTube 채널로 즉시 직접 업로드 (YouTube Data API v3)
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+            <div>
+              <label class="block text-[11px] text-slate-400 mb-1">한국어 AI 성우 모델</label>
+              <select id="voiceSelect" class="input-dark text-xs">
+                <option value="ko-KR-Neural2-A" selected>ko-KR-Neural2-A (여성 아나운서 톤 - 추천)</option>
+                <option value="ko-KR-Neural2-B">ko-KR-Neural2-B (여성 차분한 해설 톤)</option>
+                <option value="ko-KR-Neural2-C">ko-KR-Neural2-C (남성 신뢰감 있는 톤 - 추천)</option>
+                <option value="ko-KR-Wavenet-A">ko-KR-Wavenet-A (여성 밝은 안내 톤)</option>
+                <option value="ko-KR-Wavenet-B">ko-KR-Wavenet-B (여성 표준 내레이션)</option>
+                <option value="ko-KR-Wavenet-C">ko-KR-Wavenet-C (남성 뉴스 브리핑 톤)</option>
+                <option value="ko-KR-Wavenet-D">ko-KR-Wavenet-D (남성 중저음 해설 톤)</option>
+                <option value="ko-KR-Standard-A">ko-KR-Standard-A (여성 기본 브리핑 톤)</option>
+              </select>
+            </div>
+
+            <div>
+              <div class="flex justify-between text-[11px] text-slate-400 mb-1">
+                <span>말하기 속도 (0.85x - 1.25x)</span>
+                <span class="text-emerald-400 font-bold" id="rateVal">1.00x</span>
+              </div>
+              <input type="range" id="rateRange" min="0.85" max="1.25" step="0.05" value="1.00" oninput="document.getElementById('rateVal').innerText=parseFloat(this.value).toFixed(2)+'x'" class="w-full accent-blue-500" />
+            </div>
+          </div>
+        </div>
+
+        <button onclick="runFullPipeline()" id="runBtn" class="w-full bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white font-bold py-3.5 px-5 rounded-lg shadow-lg transition text-sm">
+          ⚡ 에이전트 전체 자동 실행 (트렌드분석 → 기획 → 대본 → FHD영상·성우음성·썸네일 생성)
+        </button>
+      </section>
+
+      <!-- 2. 후킹 기획 & 5장면 대본 · SRT 자막 -->
+      <section class="panel p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold tracking-wider text-amber-400 uppercase">Agent 1–3 결과</span>
+            <h2 class="text-base font-bold text-white">후킹 기획 & 5장면 대본 · SRT 자막</h2>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="downloadSrt()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-lg border border-slate-700">📄 SRT 자막 다운로드 (.srt)</button>
+            <button onclick="copyMetadata()" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-3 py-1.5 rounded-lg border border-slate-700">📋 제목·설명 복사</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+          <div class="sub-card p-3">
+            <div class="text-rose-400 font-bold mb-1">⚡ 0~15초 도입부 후킹</div>
+            <div id="hookText" class="text-slate-300 leading-relaxed">"로그인할 때마다 비밀번호 찾기 누르시죠? 딱 3분만 따라 하시면 PC와 스마트폰에서 1초 만에 꺼내 씁니다."</div>
+          </div>
+          <div class="sub-card p-3">
+            <div class="text-emerald-400 font-bold mb-1">◎ 중반 시청 지속 장치</div>
+            <div id="retentionText" class="text-slate-300 leading-relaxed">단계별 핵심 체크리스트 강조 + "여기까지만 해도 절반 성공입니다" 중간 성취감 포인트 배치</div>
+          </div>
+          <div class="sub-card p-3">
+            <div class="text-amber-400 font-bold mb-1">▲ 구독·다음 영상 유도</div>
+            <div id="ctaText" class="text-slate-300 leading-relaxed">후속 시리즈("크롬 즐겨찾기 자동 동기화") 연결 및 InsysTube 채널 구독·알림 유도</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">유튜브 영상 제목</label>
+            <input type="text" id="videoTitle" class="input-dark text-xs" value="비밀번호·메모 아직도 수첩에 적으세요? 구글 킵(Google Keep) 3분 세팅법" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-400 mb-1">검색 태그</label>
+            <input type="text" id="videoTags" class="input-dark text-xs" value="구글킵,업무메모,비밀번호관리,인시스,스마트워크" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] text-slate-400 mb-1">유튜브 설명란</label>
+          <textarea id="videoDesc" rows="2" class="input-dark text-xs">업무 중 자주 쓰는 비밀번호와 메모를 구글 킵(Google Keep)으로 3분 만에 체계화하는 실전 가이드입니다. InsysTube 사내·외 교육 시리즈.</textarea>
+        </div>
+
+        <div id="scenesContainer" class="space-y-2.5">
+          <div class="sub-card p-3.5 space-y-1">
+            <div class="flex justify-between text-xs">
+              <span class="font-bold text-blue-400">STEP 01 · 도입부 후킹</span>
+              <span class="text-slate-500 font-mono">00:00:00,000 --&gt; 00:00:12,000</span>
+            </div>
+            <div class="text-xs font-semibold text-white">비밀번호·메모 아직도 수첩에 적으세요?</div>
+            <div class="text-xs text-slate-400">안녕하세요, InsysTube입니다. 로그인할 때마다 비밀번호 찾기 누르시죠? 딱 3분만 따라 하시면 PC와 스마트폰에서 1초 만에 꺼내 씁니다.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. FHD 렌더링 캔버스 & YouTube 직접 업로드 -->
+      <section class="panel p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <h2 class="text-base font-bold text-white">3. FHD (1920×1080) 렌더링 캔버스 & InsysTube 직접 업로드</h2>
+          <button onclick="uploadToYouTube()" id="ytUploadBtn" disabled class="bg-red-600 disabled:bg-slate-800 disabled:text-slate-500 hover:bg-red-500 text-white text-xs font-bold px-4 py-2 rounded-lg transition">
+            🚀 InsysTube 채널로 즉시 직접 업로드
+          </button>
+        </div>
+        <canvas id="videoCanvas" width="1920" height="1080" class="w-full rounded-lg border border-slate-800 bg-slate-950 aspect-video"></canvas>
+      </section>
+
+    </div>
+
+    <!-- 우측 영역 (5/12): 실시간 에이전트 진행 상황 & 결과 모니터 (항상 유지) -->
+    <aside class="xl:col-span-5 panel p-5 space-y-5 sticky top-24">
+      <div class="flex items-start justify-between border-b border-slate-800 pb-3.5">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 inline-block"></span>
+            <h2 class="text-base font-bold text-white">실시간 에이전트 진행 상황 & 결과 모니터</h2>
+          </div>
+          <p class="text-xs text-slate-400 mt-0.5">Live Progress & Deliverables Hub</p>
+        </div>
+        <div class="text-right">
+          <div class="text-[11px] text-slate-400">총 진행률</div>
+          <div class="text-xl font-extrabold text-emerald-400" id="monitorPercent">0%</div>
+        </div>
+      </div>
+
+      <!-- 5개 에이전트 카드 -->
+      <div class="space-y-2.5">
+        <div class="sub-card p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-white">1. 트렌드·후킹 분석 에이전트</span>
+            <span id="ag1Badge" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">대기중</span>
+          </div>
+          <p class="text-[11px] text-slate-400">키워드 분석, 사내/외부 구분 및 0~15초 후킹 도출</p>
+          <div class="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden">
+            <div id="ag1Bar" class="bg-blue-500 h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="text-right text-[11px] text-slate-500" id="ag1Stat">0% (-)</div>
+        </div>
+
+        <div class="sub-card p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-white">2. 기획·자료수집 에이전트</span>
+            <span id="ag2Badge" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">대기중</span>
+          </div>
+          <p class="text-[11px] text-slate-400">5단계 구조화 대본, 화면 요약 및 SRT 타임코드 구성</p>
+          <div class="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden">
+            <div id="ag2Bar" class="bg-blue-500 h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="text-right text-[11px] text-slate-500" id="ag2Stat">0% (-)</div>
+        </div>
+
+        <div class="sub-card p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-white">3. 대본·SRT자막·SEO 에이전트</span>
+            <span id="ag3Badge" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">대기중</span>
+          </div>
+          <p class="text-[11px] text-slate-400">장면별 편집 대본, .srt 자막, 유튜브 SEO 메타데이터 생성</p>
+          <div class="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden">
+            <div id="ag3Bar" class="bg-blue-500 h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="text-right text-[11px] text-slate-500" id="ag3Stat">0% (-)</div>
+        </div>
+
+        <div class="sub-card p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-white">4. FHD 영상·음성·썸네일 합성 에이전트</span>
+            <span id="ag4Badge" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">대기중</span>
+          </div>
+          <p class="text-[11px] text-slate-400">1920×1080 썸네일 & Google TTS 성우 오디오 믹싱 영상</p>
+          <div class="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden">
+            <div id="ag4Bar" class="bg-blue-500 h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="text-right text-[11px] text-slate-500" id="ag4Stat">0% (-)</div>
+        </div>
+
+        <div class="sub-card p-3.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-white">5. 승인 및 InsysTube 업로드 에이전트</span>
+            <span id="ag5Badge" class="text-[11px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">대기중</span>
+          </div>
+          <p class="text-[11px] text-slate-400">최종 승인 검증, YouTube Data API v3 직접 업로드 및 메타데이터 복사</p>
+          <div class="w-full bg-slate-900 h-1.5 rounded-full overflow-hidden">
+            <div id="ag5Bar" class="bg-blue-500 h-1.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
+          <div class="text-right text-[11px] text-slate-500" id="ag5Stat">0% (-)</div>
+        </div>
+      </div>
+
+      <!-- 최신 생성 결과물 요약 & 즉시 다운로드 -->
+      <div class="rounded-xl bg-indigo-950/35 border border-indigo-800/60 p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-white">📦 최신 생성 결과물 요약 & 즉시 다운로드</span>
+          <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-indigo-900/70 text-indigo-200 border border-indigo-700/60" id="sampleBadge">기본 샘플 로드됨</span>
+        </div>
+
+        <div class="sub-card p-3 space-y-1.5 text-xs">
+          <div class="flex justify-between gap-2">
+            <span class="text-slate-400 shrink-0">유튜브 제목:</span>
+            <span class="text-white font-semibold truncate" id="summaryTitle">비밀번호·메모 아직도 수첩에 적으세요? 구글 킵(Google Keep) 3분 세팅 ...</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-slate-400">화질 / 성우:</span>
+            <span class="text-emerald-400 font-bold" id="summaryVoice">FHD 1920×1080 · Neural2-A</span>
+          </div>
+          <div class="flex justify-between gap-2">
+            <span class="text-slate-400">공개 설정:</span>
+            <span class="text-amber-300 font-semibold" id="summaryPrivacy">일부 공개 (Unlisted) - 사내 교육</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="downloadVideo()" id="dlVideoBtn" disabled class="bg-emerald-600 disabled:bg-emerald-950/50 disabled:text-emerald-400/50 hover:bg-emerald-500 text-white text-xs font-bold py-2.5 px-3 rounded-lg transition">
+            🎬 FHD 동영상 추출
+          </button>
+          <button onclick="downloadThumbnail()" class="bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold py-2.5 px-3 rounded-lg transition">
+            🖼️ FHD 썸네일 저장
+          </button>
+          <button onclick="downloadSrt()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold py-2.5 px-3 rounded-lg border border-slate-700 transition">
+            📄 .SRT 자막 저장
+          </button>
+          <button onclick="copyMetadata()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold py-2.5 px-3 rounded-lg border border-slate-700 transition">
+            📋 제목·설명 복사
           </button>
         </div>
       </div>
-    </section>
+
+      <!-- 실시간 에이전트 실행 로그 -->
+      <div class="sub-card p-3.5 space-y-2">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-bold text-slate-200">실시간 에이전트 실행 로그</span>
+          <span class="text-sky-400 font-mono" id="elapsedText">경과: 0.0초</span>
+        </div>
+        <div id="logBox" class="text-[11px] font-mono h-32 overflow-y-auto whitespace-pre-wrap leading-relaxed text-slate-300">[시스템 준비] v2.3 로드 완료. 키워드를 입력하고 '에이전트 전체 자동 실행'을 눌러주세요.</div>
+      </div>
+    </aside>
 
   </main>
 
   <!-- 설정 모달 창 -->
   <div id="settingsModal" class="fixed inset-0 bg-black/75 hidden items-center justify-center z-50 p-4">
-    <div class="card max-w-xl w-full p-6 space-y-4 shadow-2xl">
-      <div class="flex items-center justify-between border-b border-slate-700 pb-3">
-        <h3 class="text-lg font-bold text-white">⚙ API 키 및 YouTube OAuth 연동 설정 (v2.2)</h3>
+    <div class="panel max-w-xl w-full p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+        <h3 class="text-base font-bold text-white">⚙ API 키 및 YouTube OAuth 연동 설정 (v2.3)</h3>
         <button onclick="closeSettings()" class="text-slate-400 hover:text-white text-xl">&times;</button>
       </div>
 
@@ -203,21 +355,19 @@
           <label class="block text-xs font-semibold text-blue-400 mb-1">1. Gemini API 키 (AI Studio InsysTube 키: ...pWwQ)</label>
           <input type="password" id="geminiKeyInput" class="input-dark font-mono text-xs" placeholder="AIzaSy..." />
         </div>
-
         <div>
           <label class="block text-xs font-semibold text-emerald-400 mb-1">2. Google Cloud TTS API 키 (AI Studio TTS 키: ...V2CQ)</label>
           <input type="password" id="ttsKeyInput" class="input-dark font-mono text-xs" placeholder="AIzaSy..." />
         </div>
-
         <div>
           <label class="block text-xs font-semibold text-red-400 mb-1">3. YouTube OAuth 2.0 클라이언트 ID (InsysTube-Web: 820283579102-...)</label>
           <input type="text" id="oauthClientInput" class="input-dark font-mono text-xs" placeholder="820283579102-xxxxxxxx.apps.googleusercontent.com" />
         </div>
       </div>
 
-      <div class="flex justify-end gap-2 pt-3 border-t border-slate-700">
-        <button onclick="closeSettings()" class="px-4 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 text-sm">취소</button>
-        <button onclick="saveSettings()" class="px-5 py-2 rounded-lg bg-blue-600 text-white font-bold hover:bg-blue-500 text-sm">설정 저장</button>
+      <div class="flex justify-end gap-2 pt-3 border-t border-slate-800">
+        <button onclick="closeSettings()" class="px-4 py-2 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 text-xs">취소</button>
+        <button onclick="saveSettings()" class="px-5 py-2 rounded-lg bg-blue-600 text-white font-bold hover:bg-blue-500 text-xs">설정 저장</button>
       </div>
     </div>
   </div>
@@ -227,11 +377,12 @@
     let generatedVideoBlob = null;
     let youtubeAccessToken = null;
     let tokenClient = null;
+    let startTimeMs = null;
 
     const STORAGE_KEYS = {
-      gemini: 'insystube_gemini_key_v22',
-      tts: 'insystube_tts_key_v22',
-      oauth: 'insystube_oauth_client_v22'
+      gemini: 'insystube_gemini_key_v23',
+      tts: 'insystube_tts_key_v23',
+      oauth: 'insystube_oauth_client_v23'
     };
 
     window.addEventListener('DOMContentLoaded', () => {
@@ -239,40 +390,58 @@
       document.getElementById('ttsKeyInput').value = localStorage.getItem(STORAGE_KEYS.tts) || '';
       document.getElementById('oauthClientInput').value = localStorage.getItem(STORAGE_KEYS.oauth) || '';
       updateStatusBadge();
-      drawPreviewFrame('InsysTube AI 자율 제작 스튜디오 v2.2', '주제를 입력하고 자동 실행 버튼을 누르세요', '1 / 5');
+      drawPreviewFrame('비밀번호·메모 아직도 수첩에 적으세요?', '구글 킵(Google Keep) 3분 세팅법', 'SCENE 01 / 05');
+      syncSummaryCard();
     });
 
-    function log(msg) {
+    function log(msg, colorClass = 'text-slate-300') {
       const box = document.getElementById('logBox');
-      const time = new Date().toLocaleTimeString('ko-KR', { hour12: false });
-      box.textContent += `
-[${time}] ${msg}`;
+      const now = new Date();
+      const time = `${now.getHours()}시 ${now.getMinutes()}분 ${now.getSeconds()}초`;
+      const line = document.createElement('div');
+      line.className = colorClass;
+      line.textContent = `[${time}] ${msg}`;
+      box.appendChild(line);
       box.scrollTop = box.scrollHeight;
+      if (startTimeMs) {
+        document.getElementById('elapsedText').innerText = `경과: ${((performance.now() - startTimeMs) / 1000).toFixed(1)}초`;
+      }
     }
 
-    function setProgress(pct, label, stepNum) {
-      document.getElementById('progressBar').style.width = pct + '%';
-      document.getElementById('progressPercent').innerText = pct + '%';
-      document.getElementById('progressLabel').innerText = label;
-      for (let i = 1; i <= 5; i++) {
-        const el = document.getElementById(`step${i}Tag`);
-        if (i < stepNum) el.className = 'py-1 rounded bg-emerald-900/60 text-emerald-300 font-semibold';
-        else if (i === stepNum) el.className = 'py-1 rounded bg-blue-600 text-white font-bold';
-        else el.className = 'py-1 rounded bg-slate-900 text-slate-400';
+    function setAgentProgress(idx, pct, statusText, badgeClass) {
+      const bar = document.getElementById(`ag${idx}Bar`);
+      const stat = document.getElementById(`ag${idx}Stat`);
+      const badge = document.getElementById(`ag${idx}Badge`);
+      if (bar) bar.style.width = pct + '%';
+      if (stat) stat.innerText = `${pct}% (${statusText})`;
+      if (badge) {
+        badge.innerText = statusText;
+        badge.className = badgeClass;
       }
+      const total = Math.round(([1,2,3,4,5].reduce((acc, n) => acc + parseFloat(document.getElementById(`ag${n}Bar`).style.width || 0), 0)) / 5);
+      document.getElementById('monitorPercent').innerText = total + '%';
+    }
+
+    function syncSummaryCard() {
+      const title = document.getElementById('videoTitle').value || document.getElementById('topicInput').value;
+      const voiceVal = document.getElementById('voiceSelect').value.replace('ko-KR-', '');
+      const privText = document.getElementById('privacySelect').options[document.getElementById('privacySelect').selectedIndex].text;
+      document.getElementById('summaryTitle').innerText = title;
+      document.getElementById('summaryVoice').innerText = `FHD 1920×1080 · ${voiceVal}`;
+      document.getElementById('summaryPrivacy').innerText = privText;
     }
 
     function updateStatusBadge() {
       const g = localStorage.getItem(STORAGE_KEYS.gemini);
       const t = localStorage.getItem(STORAGE_KEYS.tts);
       const o = localStorage.getItem(STORAGE_KEYS.oauth);
-      const badge = document.getElementById('statusBadge');
+      const btn = document.getElementById('settingsBtn');
       if (g && t && o) {
-        badge.innerText = '● API 2종 · OAuth 설정 완료';
-        badge.className = 'text-xs px-3 py-1.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-700';
+        btn.innerText = '● [설정] API · OAuth 연결됨';
+        btn.className = 'bg-emerald-950 text-emerald-300 text-sm font-semibold px-3.5 py-2 rounded-lg border border-emerald-700 transition';
       } else {
-        badge.innerText = '● 설정 입력 필요 (우측 ⚙ 클릭)';
-        badge.className = 'text-xs px-3 py-1.5 rounded-full bg-slate-800 text-amber-300 border border-slate-700';
+        btn.innerText = '● [설정] API · OAuth';
+        btn.className = 'bg-slate-800 hover:bg-slate-700 text-white text-sm font-semibold px-3.5 py-2 rounded-lg border border-slate-600 transition';
       }
     }
 
@@ -292,11 +461,12 @@
       localStorage.setItem(STORAGE_KEYS.oauth, document.getElementById('oauthClientInput').value.trim());
       updateStatusBadge();
       closeSettings();
-      log('API 키 및 OAuth 클라이언트 ID가 브라우저에 저장되었습니다.');
+      log('API 키 및 OAuth 클라이언트 ID가 저장되었습니다.', 'text-emerald-400');
     }
 
     function setTopic(text) {
       document.getElementById('topicInput').value = text;
+      syncSummaryCard();
     }
 
     async function synthesizeSpeech(text) {
@@ -321,14 +491,14 @@
 
     async function previewVoice() {
       try {
-        log('선택한 Google Cloud 한국어 성우 음성을 불러오는 중...');
+        log('선택한 한국어 성우 음성을 생성 중입니다...', 'text-sky-400');
         const b64 = await synthesizeSpeech('안녕하세요, 인시스튜브 스튜디오입니다. 자연스러운 한국어 성우 음성으로 자동 영상을 제작합니다.');
         const audio = new Audio('data:audio/mp3;base64,' + b64);
         await audio.play();
-        log('성우 미리듣기 재생 완료.');
+        log('성우 미리듣기 재생 완료.', 'text-emerald-400');
       } catch (e) {
         alert('성우 미리듣기 오류: ' + e.message);
-        log('오류: ' + e.message);
+        log('오류: ' + e.message, 'text-rose-400');
       }
     }
 
@@ -340,6 +510,9 @@
 위 주제로 유튜브 정보/교육 영상용 JSON을 작성하세요. 반드시 순수 JSON만 출력하세요.
 형식:
 {
+  "hook": "0~15초 도입부 후킹 문구",
+  "retention": "중반 시청 지속 장치 문구",
+  "cta": "구독 및 다음 영상 유도 문구",
   "title": "클릭을 유도하는 유튜브 제목",
   "description": "유튜브 영상 설명 2~3줄",
   "tags": ["태그1", "태그2", "태그3", "인시스"],
@@ -362,16 +535,14 @@
       });
       const data = await res.json();
       if (!res.ok) throw new Error(data.error?.message || 'Gemini API 호출 오류');
-      const rawText = data.candidates[0].content.parts[0].text;
-      return JSON.parse(rawText);
+      return JSON.parse(data.candidates[0].content.parts[0].text);
     }
 
     function drawPreviewFrame(headline, subtext, badgeText) {
       const canvas = document.getElementById('videoCanvas');
       const ctx = canvas.getContext('2d');
-
       const grad = ctx.createLinearGradient(0, 0, 1920, 1080);
-      grad.addColorStop(0, '#0f172a');
+      grad.addColorStop(0, '#090d16');
       grad.addColorStop(1, '#1e293b');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, 1920, 1080);
@@ -393,17 +564,17 @@
       ctx.fillText('InsysTube Studio', 1780, 164);
 
       ctx.fillStyle = '#ffffff';
-      ctx.font = 'bold 84px sans-serif';
+      ctx.font = 'bold 80px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(headline, 960, 500);
+      ctx.fillText(headline, 960, 490);
 
       ctx.fillStyle = '#38bdf8';
-      ctx.font = '46px sans-serif';
-      ctx.fillText(subtext, 960, 620);
+      ctx.font = '44px sans-serif';
+      ctx.fillText(subtext, 960, 615);
 
       ctx.fillStyle = '#64748b';
       ctx.font = '30px sans-serif';
-      ctx.fillText('FHD 1920×1080 · 자동 생성 콘텐츠', 960, 940);
+      ctx.fillText('FHD 1920×1080 · InsysTube 자동 제작', 960, 940);
     }
 
     async function renderFhdVideo(scenes) {
@@ -431,7 +602,10 @@
 
       for (let i = 0; i < scenes.length; i++) {
         const sc = scenes[i];
-        log(`장면 ${i + 1}/5 성우 합성 및 녹화 중...`);
+        const pct = Math.round(((i + 1) / scenes.length) * 100);
+        setAgentProgress(4, pct, '합성중', 'text-[11px] px-2 py-0.5 rounded bg-blue-950 text-blue-300');
+        log(`장면 ${i + 1}/5 성우 합성 및 녹화 중...`, 'text-sky-400');
+
         const b64 = await synthesizeSpeech(sc.narration);
         const binary = atob(b64);
         const bytes = new Uint8Array(binary.length);
@@ -462,6 +636,7 @@
       recorder.stop();
       await stopped;
       await audioCtx.close();
+      setAgentProgress(4, 100, '완료', 'text-[11px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-300');
     }
 
     async function runFullPipeline() {
@@ -469,37 +644,48 @@
       if (!topic) return alert('주제를 입력하세요.');
       const btn = document.getElementById('runBtn');
       btn.disabled = true;
+      startTimeMs = performance.now();
 
       try {
-        setProgress(20, '1~3단계: Gemini가 5장면 대본과 유튜브 SEO 메타데이터를 생성하는 중...', 2);
-        log(`주제 "${topic}" 기획 및 대본 생성 시작...`);
+        setAgentProgress(1, 100, '완료', 'text-[11px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-300');
+        setAgentProgress(2, 60, '기획중', 'text-[11px] px-2 py-0.5 rounded bg-blue-950 text-blue-300');
+        log(`주제 "${topic}" 기획 및 대본 생성 시작...`, 'text-sky-400');
+
         const plan = await generateScriptWithGemini(topic);
+        setAgentProgress(2, 100, '완료', 'text-[11px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-300');
+        setAgentProgress(3, 100, '완료', 'text-[11px] px-2 py-0.5 rounded bg-emerald-950 text-emerald-300');
+
+        if (plan.hook) document.getElementById('hookText').innerText = `"${plan.hook}"`;
+        if (plan.retention) document.getElementById('retentionText').innerText = plan.retention;
+        if (plan.cta) document.getElementById('ctaText').innerText = plan.cta;
 
         document.getElementById('videoTitle').value = plan.title || topic;
         document.getElementById('videoDesc').value = plan.description || '';
         document.getElementById('videoTags').value = (plan.tags || []).join(', ');
         generatedScenes = plan.scenes || [];
+        syncSummaryCard();
+        document.getElementById('sampleBadge').innerText = 'AI 생성 완료';
 
-        const container = document.getElementById('scenesContainer');
-        container.innerHTML = generatedScenes.map((s, idx) => `
-          <div class="p-4 rounded-lg bg-slate-900 border border-slate-700 space-y-1">
-            <div class="text-xs font-bold text-blue-400">${s.step} — ${s.headline}</div>
-            <div class="text-xs text-slate-400">${s.subtext}</div>
-            <div class="text-sm text-slate-200 pt-1">${s.narration}</div>
+        document.getElementById('scenesContainer').innerHTML = generatedScenes.map((s, i) => `
+          <div class="sub-card p-3.5 space-y-1">
+            <div class="flex justify-between text-xs">
+              <span class="font-bold text-blue-400">STEP 0${i + 1} · ${s.step}</span>
+              <span class="text-slate-500 font-mono">00:00:${String(i * 12).padStart(2,'0')},000 --&gt; 00:00:${String((i + 1) * 12).padStart(2,'0')},000</span>
+            </div>
+            <div class="text-xs font-semibold text-white">${s.headline}</div>
+            <div class="text-xs text-slate-400">${s.narration}</div>
           </div>
         `).join('');
 
-        setProgress(55, '4단계: Google Cloud TTS 성우 음성 및 FHD(1920×1080) 영상 합성 중...', 4);
         await renderFhdVideo(generatedScenes);
 
         document.getElementById('dlVideoBtn').disabled = false;
         document.getElementById('ytUploadBtn').disabled = false;
-        setProgress(100, '완료 — FHD 동영상 저장 또는 InsysTube 채널 직접 업로드가 가능합니다.', 5);
-        log('FHD 영상 합성 완료! 저장하거나 YouTube 직접 업로드를 진행하세요.');
+        setAgentProgress(5, 100, '업로드 대기', 'text-[11px] px-2 py-0.5 rounded bg-amber-950 text-amber-300');
+        log('FHD 영상 합성 완료! 다운로드하거나 YouTube 직접 업로드를 진행하세요.', 'text-emerald-400');
       } catch (e) {
         alert('실행 오류: ' + e.message);
-        log('오류 발생: ' + e.message);
-        setProgress(0, '오류 발생 — 로그와 설정값을 확인하세요.', 1);
+        log('오류 발생: ' + e.message, 'text-rose-400');
       } finally {
         btn.disabled = false;
       }
@@ -511,6 +697,7 @@
       a.href = URL.createObjectURL(generatedVideoBlob);
       a.download = `InsysTube_${Date.now()}.webm`;
       a.click();
+      log('FHD 동영상을 저장했습니다.', 'text-emerald-400');
     }
 
     function downloadThumbnail() {
@@ -519,14 +706,15 @@
       a.href = canvas.toDataURL('image/png');
       a.download = `InsysTube_Thumb_${Date.now()}.png`;
       a.click();
+      log('FHD 썸네일(.png)을 저장했습니다.', 'text-emerald-400');
     }
 
     function downloadSrt() {
       if (!generatedScenes.length) return alert('먼저 대본을 생성하세요.');
       let srt = '';
       generatedScenes.forEach((s, i) => {
-        const start = String(i * 10).padStart(2, '0');
-        const end = String((i + 1) * 10).padStart(2, '0');
+        const start = String(i * 12).padStart(2, '0');
+        const end = String((i + 1) * 12).padStart(2, '0');
         srt += `${i + 1}
 00:00:${start},000 --> 00:00:${end},000
 ${s.narration}
@@ -538,6 +726,7 @@ ${s.narration}
       a.href = URL.createObjectURL(blob);
       a.download = `InsysTube_${Date.now()}.srt`;
       a.click();
+      log('.SRT 자막 파일을 저장했습니다.', 'text-emerald-400');
     }
 
     function copyMetadata() {
@@ -550,13 +739,13 @@ ${s.narration}
 ${desc}
 
 태그: ${tags}`);
-      log('제목·설명·태그가 클립보드에 복사되었습니다.');
+      log('제목·설명·태그가 클립보드에 복사되었습니다.', 'text-emerald-400');
     }
 
     function connectYouTube() {
       const clientId = localStorage.getItem(STORAGE_KEYS.oauth);
       if (!clientId) {
-        alert('먼저 상단 ⚙ [설정]에서 YouTube OAuth 클라이언트 ID를 저장하세요.');
+        alert('먼저 상단 ● [설정] API · OAuth에서 YouTube OAuth 클라이언트 ID를 저장하세요.');
         return openSettings();
       }
       tokenClient = google.accounts.oauth2.initTokenClient({
@@ -564,14 +753,14 @@ ${desc}
         scope: 'https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/youtube.readonly',
         callback: (resp) => {
           if (resp.error) {
-            log('YouTube 로그인 오류: ' + resp.error);
+            log('YouTube 로그인 오류: ' + resp.error, 'text-rose-400');
             return alert('로그인 오류: ' + resp.error);
           }
           youtubeAccessToken = resp.access_token;
           const btn = document.getElementById('ytAuthBtn');
           btn.innerText = '✓ InsysTube 연결됨';
           btn.className = 'bg-emerald-600 text-white text-sm font-semibold px-3.5 py-2 rounded-lg';
-          log('YouTube 계정 인증 완료! InsysTube 채널로 직접 업로드할 수 있습니다.');
+          log('YouTube 계정 인증 완료! InsysTube 채널로 직접 업로드할 수 있습니다.', 'text-emerald-400');
         }
       });
       tokenClient.requestAccessToken({ prompt: 'consent' });
@@ -587,7 +776,7 @@ ${desc}
       const btn = document.getElementById('ytUploadBtn');
       btn.disabled = true;
       btn.innerText = '⏳ InsysTube 채널로 업로드 중...';
-      log('YouTube Data API v3로 영상 업로드를 시작합니다...');
+      log('YouTube Data API v3로 영상 업로드를 시작합니다...', 'text-sky-400');
 
       try {
         const metadata = {
@@ -614,26 +803,29 @@ ${desc}
         const data = await res.json();
         if (!res.ok) throw new Error(data.error?.message || 'YouTube 업로드 실패');
 
-        log(`업로드 완료! 영상 ID: ${data.id} (https://youtu.be/${data.id})`);
+        log(`업로드 완료! 영상 주소: https://youtu.be/${data.id}`, 'text-emerald-400');
         alert(`InsysTube 업로드 완료!
 영상 주소: https://youtu.be/${data.id}`);
       } catch (e) {
-        log('YouTube 업로드 오류: ' + e.message);
+        log('YouTube 업로드 오류: ' + e.message, 'text-rose-400');
         alert('업로드 오류: ' + e.message);
       } finally {
         btn.disabled = false;
-        btn.innerText = '🚀 InsysTube 채널로 즉시 직접 업로드 (YouTube Data API v3)';
+        btn.innerText = '🚀 InsysTube 채널로 즉시 직접 업로드';
       }
     }
 
-    function downloadSelfHtml() {
+    function downloadCleanHtml() {
+      const clone = document.documentElement.cloneNode(true);
+      clone.querySelectorAll('input[type="password"], input[type="text"]#oauthClientInput').forEach(el => el.value = '');
       const html = '<!DOCTYPE html>
-' + document.documentElement.outerHTML;
+' + clone.outerHTML;
       const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
       const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
       a.download = 'index.html';
       a.click();
+      log('API 키가 제외된 깨끗한 index.html 파일이 즉시 저장되었습니다.', 'text-emerald-400');
     }
   </script>
 </body>
