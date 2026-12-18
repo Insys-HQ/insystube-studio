@@ -1,0 +1,4 @@
+# GitHub Pages 설정 v1.0 — 지침·스킬 파일은 웹사이트에 공개하지 않음
+exclude:
+  - CLAUDE.md
+  - .claude
